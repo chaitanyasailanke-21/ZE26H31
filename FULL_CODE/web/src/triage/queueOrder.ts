@@ -13,9 +13,9 @@ export const QUEUE_STAGES: Array<{ id: QueueStage; label: string }> = [
 ];
 
 export function queueLevel(level: QueueVisit['level']): number {
-  if (String(level).toUpperCase() === 'ABSTAIN') return 2;
+  // ABSTAIN and untriaged visits wait with Level 2, so an unknown patient is never treated as routine.
   const parsed = Number(level);
-  return Number.isFinite(parsed) && parsed >= 1 && parsed <= 5 ? parsed : 5;
+  return Number.isFinite(parsed) && parsed >= 1 && parsed <= 5 ? parsed : 2;
 }
 
 export function waitCapMinutes(level: QueueVisit['level'], caps: QueueWaitCaps = DEFAULT_WAIT_CAPS): number {

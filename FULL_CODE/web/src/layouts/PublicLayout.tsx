@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "About",       to: "/about"       },
   { label: "FAQs",        to: "/faqs"        },
   { label: "Contact",     to: "/contact"     },
+  { label: "I am on my way", to: "/arriving" },
 ];
 
 const FOOTER_LINKS = [
@@ -41,14 +42,14 @@ export const PublicLayout: React.FC = () => {
 
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-[#D1D5DB] bg-white dark:border-[#2E3330] dark:bg-[#181B19]">
-        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-6">
+        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
 
           {/* Logo */}
-          <Link to="/" aria-label="Chandrapuri Government Hospital — home" className="flex shrink-0 items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] dark:focus-visible:ring-[#4ADE80]">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded bg-[#14532D] text-white dark:bg-[#14532D]">
+          <Link to="/" aria-label="Chandrapuri Government Hospital — home" className="flex min-w-0 items-center gap-3 rounded md:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] dark:focus-visible:ring-[#4ADE80]">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded bg-[#14532D] text-white dark:bg-[#14532D]">
               <Hospital className="h-[22px] w-[22px]" aria-hidden="true" />
             </span>
-            <span style={{ fontFamily: 'Poppins, sans-serif' }} className="text-sm font-semibold leading-6 text-[#111827] dark:text-[#F3F4F6]">Chandrapuri Government Hospital</span>
+            <span style={{ fontFamily: 'Poppins, sans-serif' }} className="text-sm font-semibold leading-5 text-[#111827] dark:text-[#F3F4F6]">Chandrapuri Government Hospital</span>
           </Link>
 
           {/* Desktop nav */}

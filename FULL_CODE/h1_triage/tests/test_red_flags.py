@@ -3,7 +3,7 @@ import numpy as np
 
 from FULL_CODE.h1_triage.models.rules_engine import evaluate
 from FULL_CODE.h1_triage.utils.red_flags import evaluate_red_flags
-from FULL_CODE.h1_triage.utils.red_flag_text import apply_red_flag_policies
+from FULL_CODE.h1_triage.utils.red_flag_text import apply_red_flag_policies, keyword_flags
 from FULL_CODE.h1_triage.utils.text_features import extract
 from FULL_CODE.h1_triage.utils.vitals import clean
 
@@ -199,3 +199,36 @@ def test_text_model_cannot_emit_symptom_flags_without_the_symptom():
     assert "RF_ECLAMPSIA_SIGNS" not in flags[0]
     assert "RF_RESP_DISTRESS" in flags[1]
     assert "RF_ECLAMPSIA_SIGNS" in flags[2]
+
+
+def test_critical_red_flag_union_covers_emergencies_and_respects_negation():
+    rows = [
+        {"chief_complaint": "severe difficulty breathing", "age_years": 35},
+        {"chief_complaint": "pesticide ingestion", "age_years": 35},
+        {"chief_complaint": "uncontrolled major bleeding", "age_years": 35},
+        {"chief_complaint": "no breathing difficulty; no pesticide ingestion; history of major bleeding", "age_years": 35},
+    ]
+    keywords = [keyword_flags(row) for row in rows]
+    assert "RF_RESP_DISTRESS" in keywords[0]
+    assert "RF_POISONING" in keywords[1]
+    assert "RF_SEVERE_BLEEDING" in keywords[2]
+    assert not keywords[3].intersection({"RF_RESP_DISTRESS", "RF_POISONING", "RF_SEVERE_BLEEDING"})
+
+    frame = pd.DataFrame(rows)
+    none_bundle = {"rf": {
+        "RF_RESP_DISTRESS": {"mode": "none"},
+        "RF_POISONING": {"mode": "none"},
+        "RF_SEVERE_BLEEDING": {"mode": "none"},
+    }}
+    outputs = apply_red_flag_policies(frame, none_bundle)
+    assert "RF_RESP_DISTRESS" in outputs[0]
+    assert "RF_POISONING" in outputs[1]
+    assert "RF_SEVERE_BLEEDING" in outputs[2]
+    assert not set(outputs[3]).intersection({"RF_RESP_DISTRESS", "RF_POISONING", "RF_SEVERE_BLEEDING"})
+
+
+def test_plain_words_for_heavy_blood_loss_raise_severe_bleeding():
+    for complaint in ("bleeding a lot", "bleeding a lot not stopping", "lot of blood from leg wound"):
+        assert "RF_SEVERE_BLEEDING" in keyword_flags({"chief_complaint": complaint, "age_years": 40})
+    for complaint in ("not bleeding a lot", "no bleeding"):
+        assert "RF_SEVERE_BLEEDING" not in keyword_flags({"chief_complaint": complaint, "age_years": 40})

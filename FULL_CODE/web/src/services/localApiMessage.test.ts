@@ -11,6 +11,9 @@ describe('local API error guidance', () => {
   it('explains that the local service must be running', () => {
     expect(localApiMessage({ code: 'LOCAL_API_OFFLINE', message: 'private detail' })).toContain('Start the local hospital app');
   });
+  it('shows why a workflow action was refused', () => {
+    expect(localApiMessage({ code: '409', message: 'All doctors are occupied.' })).toBe('All doctors are occupied.');
+  });
   it('does not classify unrelated failures', () => {
     expect(localApiMessage({ code: '500', message: 'private detail' })).toBeNull();
   });

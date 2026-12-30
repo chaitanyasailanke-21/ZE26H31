@@ -1,6 +1,8 @@
 # H1 — Group 1 honest validation report
 
-Generated 2026-12-19T06:38:12.995872+05:30 (synthetic data)
+> **Historical detailed report — not the source of truth for current metrics.** Some diagnostics below (including the 0.4438 red-flag F1 and policy-fit figures) belong to an earlier model/report version. For current score, workload, hashes, and limitations, use [`FULL_CODE/h1_triage/reports/H1_CURRENT_METRICS.md`](../../h1_triage/reports/H1_CURRENT_METRICS.md) and [`FULL_CODE/docs/project/H1_RESULTS.md`](../../docs/project/H1_RESULTS.md). Do not cite the older diagnostic values as current.
+
+Generated 2026-12-19T07:42:52.934471+05:30 (synthetic data)
 
 ## Time-split
 - TRAIN rows: 15922 (2026-08-03..22)
@@ -8,24 +10,24 @@ Generated 2026-12-19T06:38:12.995872+05:30 (synthetic data)
 - P(assessable) prior: 0.9803
 
 ## VALID score (official evaluate.py)
-- primary_score: 0.571363
+- primary_score: 0.554419
 - inclusive emergency recall: 0.827907 (178/215)
 - strict emergency recall (explicit Level 1/2 only): 0.720930 (155/215)
 - explicit Level 1/2 precision: 0.159959 (155/969)
 - normalised_safety: 0.464246  team_cost=4383.0 vs ref=8181.0
 - department_accuracy: 0.668252
-- red_flag_micro_f1: 0.604082 (P=0.627119 R=0.582677)
+- red_flag_micro_f1: 0.434650 (P=0.353960 R=0.562992)
 - exact level accuracy: 0.537189
 - missed emergencies: 37
 - over-triage cost: 2728.0
 - abstained: 276 (unassessable: 99; assessable: 177)
 
 ## Same-period baseline (official scorer)
-- baseline primary: 0.456895 (ours 0.571363)
+- baseline primary: 0.456895 (ours 0.554419)
 - baseline emergency recall: 0.539535 (ours 0.827907)
 - baseline normalised safety: 0.416208 (ours 0.464246)
 - baseline department accuracy: 0.643909 (ours 0.668252)
-- baseline red-flag micro-F1: 0.348718 (ours 0.604082; target > 0.365)
+- baseline red-flag micro-F1: 0.348718 (ours 0.434650; target > 0.365)
 
 ## Rates
 - predicted strict L1-2 rate: 0.1751 (17.5%)
@@ -36,9 +38,9 @@ Generated 2026-12-19T06:38:12.995872+05:30 (synthetic data)
 - text + age model accuracy: 0.7329; rules routing accuracy: 0.5727; policy: model
 
 ## Red-flag policy
-- training OOF micro-F1 used for policy selection: 0.6342
-- VALID micro-F1 (single retrospective time-split result): 0.6041
-- per-code policy mix: rule:7, model:12, union:7, none:4
+- training OOF micro-F1 used for policy selection: 0.6308
+- VALID micro-F1 (retrospective time split): 0.4438
+- per-code policy mix: rule:8, model:13, union:5, none:4
 
 ## Fairness — emergency recall and over-triage on VALID
 | group | visits | emergencies | emergency recall | over-triage rate |

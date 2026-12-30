@@ -7,6 +7,12 @@ describe('staff route access mapping', () => {
     expect(canAccessTab('Nurse', getTabForPath('/staff/patients/visit-123'))).toBe(true);
   });
 
+  it('lets both roles open alerts and the waiting display', () => {
+    for (const role of ['Nurse', 'Admin'] as const) {
+      for (const route of ['/staff/alerts', '/staff/display']) expect(canAccessTab(role, getTabForPath(route))).toBe(true);
+    }
+  });
+
   it('keeps admin tabs out of the Nurse role', () => {
     for (const route of ['/staff/metrics', '/staff/analytics', '/staff/audit-log', '/staff/settings']) {
       expect(canAccessTab('Nurse', getTabForPath(route))).toBe(false);

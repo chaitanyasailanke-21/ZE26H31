@@ -9,6 +9,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowLeft, Maximize2, Minimize2, Tv, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useHospital } from '../../context/HospitalContext';
+import { BRAND } from '../../config/hospital';
 
 interface WaitingDisplayPageProps {
   onBackToCommandCentre?: () => void;
@@ -18,7 +19,8 @@ interface WaitingDisplayPageProps {
 function groupByStation(queues: ReturnType<typeof useHospital>['queues']) {
   const map = new Map<string, typeof queues>();
   for (const q of queues) {
-    if (q.stage === 'Completed' || q.stage === 'Cancelled') continue;
+    // Patients already in a bed, finished or gone are not called from the waiting room.
+    if (q.stage !== 'Waiting Call' && q.stage !== 'In Consultation') continue;
     const key = q.assignedDoctorOrStation ?? q.queueType ?? 'General';
     if (!map.has(key)) map.set(key, []);
     map.get(key)!.push(q);
@@ -28,8 +30,8 @@ function groupByStation(queues: ReturnType<typeof useHospital>['queues']) {
 
 export const WaitingDisplayPage: React.FC<WaitingDisplayPageProps> = ({ onBackToCommandCentre }) => {
   const navigate = useNavigate();
-  const { queues } = useHospital();
-  const _back = onBackToCommandCentre ?? (() => navigate('/staff'));
+  const { queues, queueSourceMeta } = useHospital();
+  const _back = onBackToCommandCentre ?? (() => navigate('/staff/queues'));
 
   const [currentTime, setCurrentTime] = useState(
     new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
@@ -68,10 +70,10 @@ export const WaitingDisplayPage: React.FC<WaitingDisplayPageProps> = ({ onBackTo
             className="min-h-[44px] flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Return to Command Centre
+            Back to queue
           </button>
           <div>
-            <h1 className="text-lg font-black text-white tracking-tight">GOVERNMENT HOSPITAL</h1>
+            <h1 className="text-lg font-black text-white tracking-tight">{BRAND.hospitalName}</h1>
             <p className="text-xs text-slate-400">Queue Display · Tokens shown · No patient names</p>
           </div>
         </div>
@@ -93,7 +95,9 @@ export const WaitingDisplayPage: React.FC<WaitingDisplayPageProps> = ({ onBackTo
 
       {/* Main content */}
       <div className="flex-1 p-6 overflow-y-auto">
-        {!hasQueues ? (
+        {!queueSourceMeta.isLive ? (
+          <p role="alert" className="pt-16 text-center text-2xl font-bold text-amber-300">Queue updates are unavailable. Please ask staff at the desk.</p>
+        ) : !hasQueues ? (
           <div className="h-full flex flex-col items-center justify-center gap-4 text-center">
             <Tv className="w-16 h-16 text-slate-700" aria-hidden="true" />
             <p className="text-2xl font-bold text-slate-400">No patients waiting</p>
@@ -102,11 +106,11 @@ export const WaitingDisplayPage: React.FC<WaitingDisplayPageProps> = ({ onBackTo
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from(stationMap.entries()).map(([station, items]) => {
-              // Sort by priority then arrival
-              const sorted = [...items].sort((a, b) => (a.priority ?? 5) - (b.priority ?? 5));
-              const now = sorted[0];
-              const next = sorted.slice(1, 4);
-              const avgWait = now?.estimatedWaitMins ?? null;
+              // Only called patients are being served; the rest wait by urgency, then arrival.
+              const serving = items.filter(q => q.stage === 'In Consultation');
+              const waiting = items.filter(q => q.stage === 'Waiting Call')
+                .sort((a, b) => a.priority - b.priority || Date.parse(a.arrivalTime) - Date.parse(b.arrivalTime));
+              const next = waiting.slice(0, 4);
 
               return (
                 <div
@@ -119,7 +123,7 @@ export const WaitingDisplayPage: React.FC<WaitingDisplayPageProps> = ({ onBackTo
                     {/* Now serving */}
                     <div className="bg-[#091526] rounded-xl p-6 border-2 border-slate-700 text-center mb-6">
                       <span className="text-xs uppercase font-extrabold tracking-widest text-green-400 block mb-2">NOW SERVING</span>
-                      <div className="text-5xl font-mono font-black text-white tracking-wider">{now.token}</div>
+                      <div className="text-5xl font-mono font-black text-white tracking-wider">{serving.length > 0 ? serving.map(q => <div key={q.id}>{q.token}</div>) : '—'}</div>
                     </div>
                   </div>
 
@@ -137,12 +141,7 @@ export const WaitingDisplayPage: React.FC<WaitingDisplayPageProps> = ({ onBackTo
                         }
                       </div>
                     </div>
-                    {avgWait !== null && (
-                      <div className="text-right">
-                        <span className="text-slate-400 block">Estimated wait:</span>
-                        <span className="font-bold text-green-300 text-sm">~{avgWait} min</span>
-                      </div>
-                    )}
+                    <span className="shrink-0 text-slate-400">{waiting.length} waiting</span>
                   </div>
                 </div>
               );

@@ -104,7 +104,7 @@ export const AuditLogPage: React.FC = () => {
         <button
           type="button"
           onClick={handleExportCSV}
-          className="min-h-[44px] flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-lg text-xs font-semibold shadow-xs transition-colors self-start md:self-auto cursor-pointer"
+          className="min-h-[44px] flex items-center gap-1.5 px-4 py-2 bg-primary hover:bg-primary-hover text-primary-contrast rounded-lg text-xs font-semibold shadow-xs transition-colors self-start md:self-auto cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Export Audit Log (CSV)</span>
@@ -192,7 +192,7 @@ export const AuditLogPage: React.FC = () => {
                       setRoleFilter('All');
                       setActionFilter('All');
                     }}
-                    className="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary-hover transition-colors cursor-pointer"
+                    className="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-primary-contrast text-xs font-semibold hover:bg-primary-hover transition-colors cursor-pointer"
                   >
                     Reset audit filters
                   </button>

@@ -23,7 +23,7 @@ OPD-U1MEJPII,2,General Medicine,,0.301
 OPD-J99VK63L,4,General Medicine,,0.353
 OPD-JNZGYAFJ,5,General Medicine,,0.748
 OPD-NDKVK8IH,4,General Medicine,,0.672
-OPD-5V7KIIGF,2,Emergency/Casualty,,0.061
+OPD-5V7KIIGF,2,Emergency/Casualty,RF_RESP_DISTRESS,0.061
 OPD-UKD2YE3H,4,Paediatrics,,0.864
 OPD-1QL7V17I,4,General Medicine,,0.365
 OPD-H0VS4J96,5,General Medicine,,0.706
@@ -81,7 +81,7 @@ OPD-50065TUS,4,Ophthalmology,,0.504
 OPD-YW6WF0DO,4,General Medicine,,0.27
 OPD-CHH06JXO,4,General Medicine,,0.852
 OPD-6YE5DRSK,2,Emergency/Casualty,,0.024
-OPD-FZNVU2KU,ABSTAIN,,,0.3
+OPD-FZNVU2KU,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-D6Z1QLC0,3,General Medicine,,0.999
 OPD-7Y143M5D,4,General Medicine,,0.797
 OPD-6JW8W5F2,5,General Medicine,,0.72
@@ -157,7 +157,7 @@ OPD-8E0H4SI6,3,General Medicine,,0.456
 OPD-MS1EJCS1,4,General Medicine,,0.846
 OPD-39L0OJ9F,4,Obstetrics & Gynaecology,,0.763
 OPD-OTUK2XEE,1,Emergency/Casualty,RF_DENGUE_WARNING;RF_SEPSIS_SIGNS,0.895
-OPD-04X59HWT,2,Emergency/Casualty,,0.012
+OPD-04X59HWT,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-T2S3W1RU,5,Dental,,0.652
 OPD-AIBTWSP7,4,General Surgery,,0.341
 OPD-Q351VX3L,4,Dental,,0.376
@@ -174,7 +174,7 @@ OPD-7BSJ2XLK,5,Dermatology,,0.996
 OPD-HZQK3XZR,4,ENT,,0.377
 OPD-EZWF8PH8,4,Ophthalmology,,0.437
 OPD-QDWO27WU,ABSTAIN,,,0.3
-OPD-U0N8430V,ABSTAIN,,,0.3
+OPD-U0N8430V,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-PDCFBKXP,3,Paediatrics,,0.991
 OPD-E0JT1DH9,4,Orthopaedics,,0.69
 OPD-HLEI1C0U,4,General Medicine,,0.407
@@ -187,7 +187,7 @@ OPD-6SI9SKZX,2,Paediatrics,,0.061
 OPD-LDPUV4EP,2,Paediatrics,,0.063
 OPD-BFV1ONPM,4,General Medicine,,0.926
 OPD-DAA4G06U,4,General Medicine,,0.34
-OPD-CBGBR4HI,2,Emergency/Casualty,,0.011
+OPD-CBGBR4HI,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-3JHKPSH5,5,General Medicine,,0.683
 OPD-923RUEGC,3,Pulmonology/Chest & TB,,0.416
 OPD-WW7F51T3,4,General Surgery,,0.353
@@ -227,7 +227,7 @@ OPD-LT2S5WCM,3,Paediatrics,,0.03
 OPD-6E8YKIYT,4,Paediatrics,,0.352
 OPD-2P970ZYX,2,Emergency/Casualty,,0.025
 OPD-TC6V1UIC,4,Dental,,0.376
-OPD-3VWFVBQ8,2,Emergency/Casualty,,0.026
+OPD-3VWFVBQ8,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-TZT8O3VX,4,General Medicine,,0.941
 OPD-KL2ODODK,2,Emergency/Casualty,,0.334
 OPD-UBBMZZ2Z,4,General Medicine,,0.432
@@ -241,7 +241,7 @@ OPD-CAG0ZMWL,4,General Medicine,,0.342
 OPD-5VWT73QH,2,Emergency/Casualty,,0.052
 OPD-9WVJ6NKO,3,General Surgery,,0.029
 OPD-5VKRWREL,2,Emergency/Casualty,,0.953
-OPD-ZYFPWJFV,4,General Medicine,RF_POISONING,0.249
+OPD-ZYFPWJFV,4,General Medicine,,0.249
 OPD-BHZQ7EUA,ABSTAIN,,,0.3
 OPD-5NCIV54S,3,Paediatrics,,0.982
 OPD-249C41XT,ABSTAIN,,,0.3
@@ -257,7 +257,7 @@ OPD-VNHVRV6V,5,General Medicine,,0.874
 OPD-BZCE1XIL,5,Dermatology,,0.997
 OPD-W4E6URLE,5,ENT,,0.682
 OPD-U1HILWKO,4,General Medicine,,0.621
-OPD-C5AC2XU3,2,Emergency/Casualty,,0.026
+OPD-C5AC2XU3,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-F3DOUC15,4,Dental,,0.673
 OPD-P8KXFUBL,ABSTAIN,,,0.3
 OPD-8QU4FSNQ,4,Orthopaedics,,0.506
@@ -335,7 +335,7 @@ OPD-THV972B6,2,General Medicine,,0.397
 OPD-4BBBB2BM,5,Dermatology,,0.997
 OPD-JSEVJRQE,4,General Medicine,,0.371
 OPD-08UNI0D6,4,Paediatrics,,0.962
-OPD-TCBEALIE,2,Emergency/Casualty,,0.023
+OPD-TCBEALIE,2,Emergency/Casualty,RF_RESP_DISTRESS,0.023
 OPD-8IQYPTXP,2,Emergency/Casualty,,0.012
 OPD-RKUH4MX7,4,General Medicine,,0.629
 OPD-T5FRRQUS,4,General Surgery,,0.365
@@ -439,10 +439,10 @@ OPD-7V3N88ST,4,General Medicine,,0.569
 OPD-JTSPSMGS,4,General Medicine,,0.358
 OPD-557HGTFC,ABSTAIN,,,0.3
 OPD-WMLHLG3R,ABSTAIN,,,0.3
-OPD-EVF82OEK,2,Emergency/Casualty,,0.406
+OPD-EVF82OEK,2,Emergency/Casualty,RF_POISONING,0.406
 OPD-2EW7YMXR,4,Obstetrics & Gynaecology,,0.384
 OPD-KVHLDD3S,4,Paediatrics,,0.75
-OPD-JTHMR5LM,2,Emergency/Casualty,,0.027
+OPD-JTHMR5LM,2,Emergency/Casualty,RF_RESP_DISTRESS,0.027
 OPD-FDE1GGLF,3,General Medicine,,0.484
 OPD-FAL1EXT3,4,General Medicine,,0.813
 OPD-3W55GR6S,3,General Medicine,,0.066
@@ -461,10 +461,10 @@ OPD-C990K97P,4,Orthopaedics,,0.627
 OPD-IEDL5W24,4,General Medicine,,0.416
 OPD-QX8NRFVW,4,General Medicine,,0.389
 OPD-7WGL502A,4,General Medicine,,0.98
-OPD-2KA6DWCW,2,Emergency/Casualty,,0.039
+OPD-2KA6DWCW,2,Emergency/Casualty,RF_RESP_DISTRESS,0.039
 OPD-Q5PHM48X,3,Orthopaedics,,0.319
 OPD-K54J1PZ6,4,General Medicine,,0.398
-OPD-K4SHW82H,2,Emergency/Casualty,,0.192
+OPD-K4SHW82H,2,Emergency/Casualty,RF_RESP_DISTRESS,0.192
 OPD-0IH3FMVT,ABSTAIN,,,0.3
 OPD-IE9ABLPY,4,General Medicine,,0.347
 OPD-XZ8KSMOM,2,General Medicine,,0.076
@@ -490,7 +490,7 @@ OPD-HP8SQK7K,4,Obstetrics & Gynaecology,,0.504
 OPD-MY2VHWTG,4,Paediatrics,,0.858
 OPD-6BN65MBC,2,General Surgery,,0.062
 OPD-RP589XL6,4,General Medicine,,0.261
-OPD-9S7UVRIN,2,Emergency/Casualty,,0.009
+OPD-9S7UVRIN,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-6G0FFSBF,5,Paediatrics,,0.704
 OPD-XGNQQ5KW,2,General Surgery,,0.085
 OPD-4KDJJQZX,4,General Surgery,,0.43
@@ -549,7 +549,7 @@ OPD-NTPZH4L0,4,General Medicine,,0.921
 OPD-HNPO340F,4,General Medicine,,0.926
 OPD-QYKOJC0V,2,Emergency/Casualty,RF_HIGH_FEVER_INFANT,0.961
 OPD-7SGX8A7K,4,General Medicine,,0.687
-OPD-7SJ0BNV1,2,Emergency/Casualty,,0.023
+OPD-7SJ0BNV1,2,Emergency/Casualty,RF_RESP_DISTRESS,0.023
 OPD-R0O9LKGV,3,General Medicine,RF_SEPSIS_SIGNS,0.361
 OPD-SS0HOM4T,4,General Medicine,,0.375
 OPD-7HV4D95U,4,General Medicine,,0.341
@@ -590,7 +590,7 @@ OPD-KHWM2Q7K,4,General Medicine,,0.349
 OPD-AT7R05CG,5,General Medicine,,0.67
 OPD-AVJ2EZCF,4,General Medicine,,0.385
 OPD-A3CZZTPP,4,Orthopaedics,,0.566
-OPD-SQV3F5JC,2,Emergency/Casualty,,0.024
+OPD-SQV3F5JC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-1EQP285G,4,General Medicine,,0.358
 OPD-TMF95O9Z,4,General Medicine,,0.881
 OPD-QJ03DFBI,5,ENT,,0.948
@@ -663,7 +663,7 @@ OPD-EGSERHWN,4,Dental,,0.53
 OPD-ACKSYM7D,4,General Medicine,,0.365
 OPD-UQETM6GU,5,Orthopaedics,,0.724
 OPD-VECBAWR2,2,General Surgery,,0.215
-OPD-C09X19MG,2,Emergency/Casualty,,0.024
+OPD-C09X19MG,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-JMVTNBZ3,3,Pulmonology/Chest & TB,,0.11
 OPD-WCJFJKY2,ABSTAIN,,,0.3
 OPD-BH1O6FKR,4,General Medicine,,0.416
@@ -727,7 +727,7 @@ OPD-IB3B6LM8,4,General Medicine,,0.865
 OPD-DW6AQGI2,4,General Medicine,,0.595
 OPD-U4NW3XLI,3,Pulmonology/Chest & TB,,0.815
 OPD-JG1MPEOA,2,General Surgery,,0.058
-OPD-H0Y2PE78,2,Emergency/Casualty,,0.011
+OPD-H0Y2PE78,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-DQODBR42,4,General Medicine,,0.865
 OPD-EVFXM56H,4,General Medicine,,0.547
 OPD-KV5WNNB8,4,Paediatrics,,0.957
@@ -745,13 +745,13 @@ OPD-CV4B9C13,4,General Medicine,,0.535
 OPD-816UYFBS,4,Obstetrics & Gynaecology,,0.368
 OPD-LVMK6ZNB,4,Paediatrics,,0.794
 OPD-WAVOZVNL,4,General Medicine,,0.851
-OPD-PM7MI6IX,ABSTAIN,,RF_ALTERED_SENSORIUM;RF_SEPSIS_SIGNS,0.3
+OPD-PM7MI6IX,ABSTAIN,,RF_SEPSIS_SIGNS,0.3
 OPD-HTRC7AXI,4,General Surgery,,0.947
 OPD-VLT8D0U3,3,General Medicine,,0.991
 OPD-8P5VEWAC,2,Emergency/Casualty,,0.045
 OPD-J7FHVLNI,4,General Medicine,,0.753
 OPD-8RE9JI02,4,General Medicine,,0.472
-OPD-8Q8MRT81,2,Emergency/Casualty,,0.013
+OPD-8Q8MRT81,2,Emergency/Casualty,RF_RESP_DISTRESS,0.013
 OPD-0HOG28S5,2,General Medicine,,0.055
 OPD-L8WAXW58,4,General Medicine,,0.343
 OPD-5O1WRQ7O,4,Obstetrics & Gynaecology,,0.585
@@ -784,18 +784,18 @@ OPD-UVGMSST9,4,General Medicine,,0.616
 OPD-NHQ2FO8Z,4,General Medicine,,0.91
 OPD-M0OCOZ6K,2,Emergency/Casualty,,0.023
 OPD-NIIQY8A1,2,Emergency/Casualty,,0.009
-OPD-O5PAXDTL,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.155
+OPD-O5PAXDTL,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.155
 OPD-DGNHN06D,4,Paediatrics,,0.358
 OPD-3QQH8T1K,4,General Medicine,,0.352
 OPD-WOQ5TP82,1,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_POISONING,0.905
 OPD-F59X98KQ,ABSTAIN,,,0.3
 OPD-CWC9GWWB,4,General Surgery,,0.63
 OPD-E0NHOKG5,2,Emergency/Casualty,,0.995
-OPD-B2X5W0P4,ABSTAIN,,,0.3
+OPD-B2X5W0P4,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-17BNA8N0,4,General Medicine,,0.361
 OPD-ZCFILMNP,4,General Medicine,,0.825
 OPD-YKXBWWF5,4,General Medicine,,0.337
-OPD-D0AI8L83,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.681
+OPD-D0AI8L83,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.681
 OPD-IU2TN9B7,ABSTAIN,,,0.3
 OPD-OTO6ZO1I,3,General Medicine,,0.33
 OPD-IT4SO26T,2,Emergency/Casualty,RF_SEPSIS_SIGNS;RF_SEVERE_DEHYDRATION,0.954
@@ -815,8 +815,8 @@ OPD-MZDR5QN7,2,General Medicine,,0.059
 OPD-BHGEP7H7,5,Dental,,0.759
 OPD-8JYPVRRE,3,General Medicine,,0.997
 OPD-MWCTLDL2,4,Dental,,0.36
-OPD-HSVXI467,2,Emergency/Casualty,,0.011
-OPD-K4LD3LY7,ABSTAIN,,,0.3
+OPD-HSVXI467,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
+OPD-K4LD3LY7,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-79MRUAWP,4,General Medicine,,0.76
 OPD-ONRV3X63,2,General Medicine,,0.141
 OPD-PW5GTMUF,4,General Medicine,,0.416
@@ -871,8 +871,8 @@ OPD-1XEDTG38,3,General Medicine,,0.359
 OPD-QSYVIRE2,4,Orthopaedics,,0.336
 OPD-GRBEQLX1,5,Dermatology,,0.991
 OPD-41FOGDFH,4,Orthopaedics,,0.363
-OPD-ITKV5TUZ,2,Emergency/Casualty,,0.099
-OPD-7300JV6N,4,General Medicine,RF_POISONING;RF_SUICIDAL,0.495
+OPD-ITKV5TUZ,2,Emergency/Casualty,RF_SEVERE_BLEEDING,0.099
+OPD-7300JV6N,4,General Medicine,RF_SUICIDAL,0.495
 OPD-RBTFJJ29,4,General Surgery,,0.874
 OPD-7I4RR7TE,2,General Surgery,RF_EYE_EMERGENCY,0.116
 OPD-O39DXDB5,4,Obstetrics & Gynaecology,,0.353
@@ -890,7 +890,7 @@ OPD-89CTF8YA,4,Orthopaedics,,0.36
 OPD-6PXBKG2J,4,General Medicine,,0.371
 OPD-2WPVFF2E,4,General Medicine,,0.457
 OPD-81GK629A,5,Dermatology,,0.997
-OPD-3KJRRB51,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.737
+OPD-3KJRRB51,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.737
 OPD-MA6ZHMSS,2,Emergency/Casualty,RF_REDUCED_FETAL_MOVEMENT,0.872
 OPD-WHO7Y8WZ,2,General Medicine,,0.059
 OPD-R6K2ESWF,4,General Medicine,,0.509
@@ -902,7 +902,7 @@ OPD-GUGGTFNR,3,General Medicine,,0.988
 OPD-0UTPV1BJ,4,Paediatrics,,0.855
 OPD-N9JCAIT4,4,General Surgery,,0.441
 OPD-Z44RM63E,4,General Medicine,,0.926
-OPD-IXE8N6QH,2,Emergency/Casualty,,0.027
+OPD-IXE8N6QH,2,Emergency/Casualty,RF_SEVERE_BLEEDING,0.027
 OPD-QADIIEGP,4,Obstetrics & Gynaecology,,0.525
 OPD-C9C5UPBK,2,Emergency/Casualty,,0.009
 OPD-HXGG4DZ9,ABSTAIN,,,0.3
@@ -947,15 +947,15 @@ OPD-3AM8RCHQ,5,Dermatology,,0.999
 OPD-JIAL5XSQ,4,General Medicine,,0.926
 OPD-DMB065RO,5,General Medicine,,0.743
 OPD-1AB2GEJ2,4,General Medicine,,0.848
-OPD-U42LLOA1,2,Emergency/Casualty,,0.101
+OPD-U42LLOA1,2,Emergency/Casualty,RF_RESP_DISTRESS,0.101
 OPD-3TN15UM8,ABSTAIN,,,0.3
 OPD-LNBC9WJR,4,General Medicine,,0.343
 OPD-97AL7BZ2,4,General Medicine,,0.932
 OPD-7X0MXGRG,4,ENT,,0.375
-OPD-3BGW2GBM,2,Emergency/Casualty,,0.091
+OPD-3BGW2GBM,2,Emergency/Casualty,RF_RESP_DISTRESS,0.091
 OPD-TMHARV4J,2,General Surgery,,0.067
 OPD-W7WV1MH7,2,Emergency/Casualty,,0.064
-OPD-5RWRDGWC,2,Emergency/Casualty,,0.003
+OPD-5RWRDGWC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.003
 OPD-3CEJOKU7,4,General Medicine,,0.587
 OPD-SSHN6WJO,4,General Medicine,,0.851
 OPD-66GARBED,2,General Medicine,,0.147
@@ -974,7 +974,7 @@ OPD-5PPCPS6H,4,General Medicine,,0.871
 OPD-JAQWH8T6,4,General Medicine,,0.423
 OPD-BUFA68DG,5,General Medicine,,0.664
 OPD-5BVJRRP4,4,ENT,,0.633
-OPD-Q45GNG0G,2,Emergency/Casualty,,0.029
+OPD-Q45GNG0G,2,Emergency/Casualty,RF_RESP_DISTRESS,0.029
 OPD-2VV5C7ND,4,General Medicine,,0.935
 OPD-M3S10SK9,4,General Medicine,,0.815
 OPD-6LLIHXI7,4,General Medicine,,0.321
@@ -992,7 +992,7 @@ OPD-RCMFKMMM,4,Dental,,0.389
 OPD-WB3IHMQA,4,Orthopaedics,,0.347
 OPD-GOR0G7E1,4,General Medicine,,0.371
 OPD-UMMS98F4,4,General Medicine,RF_SEPSIS_SIGNS,0.387
-OPD-EZJ6TKRN,2,Emergency/Casualty,,0.038
+OPD-EZJ6TKRN,2,Emergency/Casualty,RF_RESP_DISTRESS,0.038
 OPD-IH2ENVTF,3,General Medicine,,0.997
 OPD-UEUSH4GF,2,Emergency/Casualty,RF_STROKE_SIGNS,0.225
 OPD-ZUQCXRBT,4,Obstetrics & Gynaecology,,0.363
@@ -1007,7 +1007,7 @@ OPD-YXPI91M8,4,General Medicine,,0.339
 OPD-2FBKI6VB,4,General Medicine,,0.359
 OPD-E3VZI55C,3,General Medicine,,0.999
 OPD-AZO7QV6M,4,General Medicine,,0.829
-OPD-QZTEN024,2,Emergency/Casualty,,0.041
+OPD-QZTEN024,2,Emergency/Casualty,RF_RESP_DISTRESS,0.041
 OPD-4B0668BQ,4,General Medicine,,0.698
 OPD-7DOW6KNO,4,General Surgery,,0.375
 OPD-WBAOIUZW,4,General Medicine,,0.544
@@ -1015,11 +1015,11 @@ OPD-BUD6SKB2,2,Emergency/Casualty,,0.011
 OPD-NFIE0KM7,4,General Medicine,,0.341
 OPD-ZXO4ZI33,4,General Medicine,,0.535
 OPD-PKUYCUF9,3,Pulmonology/Chest & TB,,0.947
-OPD-MICD9P7I,ABSTAIN,,RF_POISONING,0.3
+OPD-MICD9P7I,ABSTAIN,,,0.3
 OPD-G3WTGUPQ,5,Dermatology,,0.996
 OPD-K0178UQA,4,General Medicine,,0.847
 OPD-SDS1C3SW,5,Dental,,0.712
-OPD-PQA1VFUY,2,Emergency/Casualty,,0.056
+OPD-PQA1VFUY,2,Emergency/Casualty,RF_RESP_DISTRESS,0.056
 OPD-PS6L2TZM,4,General Medicine,,0.363
 OPD-K92DZF5C,4,General Medicine,,0.492
 OPD-DD9V5I1R,3,General Medicine,,0.982
@@ -1039,7 +1039,7 @@ OPD-6AED42KM,4,General Medicine,,0.933
 OPD-HJOT64TC,2,Emergency/Casualty,,0.311
 OPD-A6TOCXJ9,4,Orthopaedics,,0.538
 OPD-F6MP2O8W,2,General Surgery,,0.091
-OPD-6I3BCMZC,2,Emergency/Casualty,,0.023
+OPD-6I3BCMZC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.023
 OPD-FHJQNW3W,ABSTAIN,,,0.3
 OPD-YKN7MSZ8,2,Emergency/Casualty,,0.009
 OPD-HY93TB02,3,Obstetrics & Gynaecology,,0.904
@@ -1071,7 +1071,7 @@ OPD-KCTXIWVW,4,Ophthalmology,,0.494
 OPD-OPG7LL32,4,General Surgery,,0.846
 OPD-Q7JXWP30,4,General Surgery,,0.359
 OPD-4J8U00M4,4,General Medicine,,0.697
-OPD-H3T8P22K,2,Emergency/Casualty,,0.012
+OPD-H3T8P22K,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-XD5XOGQS,2,General Medicine,,0.157
 OPD-P0HAQ5VL,4,General Medicine,,0.831
 OPD-0JQDRU1C,ABSTAIN,,,0.3
@@ -1085,7 +1085,7 @@ OPD-8NTHG9M3,4,General Medicine,,0.389
 OPD-XNORRTC7,4,General Medicine,,0.91
 OPD-8LSHCD7N,3,General Medicine,,0.327
 OPD-G53GPKCW,5,Dermatology,,0.999
-OPD-2D6JO14S,2,Emergency/Casualty,,0.009
+OPD-2D6JO14S,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-0YOXRRBN,4,General Medicine,,0.441
 OPD-3SH4XDSA,4,General Medicine,,0.928
 OPD-XTRXEP3F,2,General Medicine,,0.096
@@ -1146,7 +1146,7 @@ OPD-HNDHE27V,2,Emergency/Casualty,,0.588
 OPD-C36UPZKN,4,General Medicine,,0.878
 OPD-YB4JJLC4,4,General Medicine,,0.406
 OPD-VYEKF4RX,2,General Medicine,,0.165
-OPD-RIOCMUHL,2,Emergency/Casualty,,0.024
+OPD-RIOCMUHL,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-3VBJ8AXR,4,General Medicine,,0.643
 OPD-EORK0DD8,5,Dermatology,,0.963
 OPD-HJPCYJF8,4,Dental,,0.329
@@ -1168,7 +1168,7 @@ OPD-I04IOOVJ,4,General Medicine,,0.902
 OPD-1RDURM3N,ABSTAIN,,,0.3
 OPD-FUPOQV23,5,General Medicine,,0.688
 OPD-JDJVRH0C,3,General Medicine,,0.146
-OPD-E91W29GP,2,Emergency/Casualty,,0.047
+OPD-E91W29GP,2,Emergency/Casualty,RF_RESP_DISTRESS,0.047
 OPD-P7BFPCAB,ABSTAIN,,RF_PREGNANCY_BLEEDING,0.3
 OPD-N51HS0WR,5,General Medicine,,0.999
 OPD-BN872U44,3,Pulmonology/Chest & TB,,0.524
@@ -1194,7 +1194,7 @@ OPD-YSP3STYM,4,General Medicine,,0.354
 OPD-HDKPSFA7,4,General Medicine,,0.42
 OPD-2L34O92E,ABSTAIN,,,0.3
 OPD-SASP68FA,4,General Surgery,,0.42
-OPD-IWQLGBX1,2,Emergency/Casualty,,0.068
+OPD-IWQLGBX1,2,Emergency/Casualty,RF_RESP_DISTRESS,0.068
 OPD-YM85AWCR,2,Emergency/Casualty,,0.042
 OPD-BHRDW8TF,4,General Medicine,,0.74
 OPD-76JUMJOF,3,General Medicine,,0.989
@@ -1280,7 +1280,7 @@ OPD-XTZBZ6Z8,4,General Medicine,,0.789
 OPD-SBWQ6E7X,4,General Medicine,,0.414
 OPD-SMAZHKQL,2,Emergency/Casualty,,0.061
 OPD-23VJEKAX,3,General Medicine,,0.989
-OPD-O3ACYF2E,2,Emergency/Casualty,,0.05
+OPD-O3ACYF2E,2,Emergency/Casualty,RF_RESP_DISTRESS,0.05
 OPD-0B34FC4Q,4,General Medicine,,0.34
 OPD-YNATZ3LN,4,General Medicine,,0.352
 OPD-35UYIF8F,5,General Medicine,,0.732
@@ -1290,7 +1290,7 @@ OPD-FPFCBKM9,4,General Medicine,,0.902
 OPD-H6B19LKU,5,Dermatology,,0.997
 OPD-S5IPJOBV,4,General Medicine,,0.352
 OPD-UR31V923,3,General Medicine,,0.495
-OPD-KO3GEXS6,2,Emergency/Casualty,,0.047
+OPD-KO3GEXS6,2,Emergency/Casualty,RF_RESP_DISTRESS,0.047
 OPD-DQJYUUAV,2,General Surgery,,0.052
 OPD-18FO2NBR,4,Paediatrics,,0.854
 OPD-OFB167MT,3,General Medicine,,0.976
@@ -1300,7 +1300,7 @@ OPD-T5DRIMQS,2,Emergency/Casualty,,0.154
 OPD-IYGAAD4M,3,General Medicine,,0.976
 OPD-0ZG2S4K7,3,Pulmonology/Chest & TB,,0.686
 OPD-MVKC4J5L,2,General Surgery,,0.102
-OPD-B0TYY9ND,2,Emergency/Casualty,,0.088
+OPD-B0TYY9ND,2,Emergency/Casualty,RF_RESP_DISTRESS,0.088
 OPD-W1MTDKE0,5,Obstetrics & Gynaecology,,0.734
 OPD-ABAC6G3J,4,General Medicine,,0.884
 OPD-N1NC11N3,5,Dermatology,,0.937
@@ -1309,7 +1309,7 @@ OPD-GJIZT3PJ,4,Dental,,0.344
 OPD-LNKA4KKD,3,General Medicine,,0.999
 OPD-ZU0ZHCPZ,2,Emergency/Casualty,,0.019
 OPD-1KFKRETO,5,Dermatology,,0.967
-OPD-F32L9M5Q,2,Emergency/Casualty,,0.089
+OPD-F32L9M5Q,2,Emergency/Casualty,RF_RESP_DISTRESS,0.089
 OPD-0PN1WGMW,2,General Medicine,,0.082
 OPD-2241T327,4,ENT,,0.388
 OPD-A5L2T4QZ,5,Dermatology,,0.997
@@ -1321,14 +1321,14 @@ OPD-UMEORVBR,4,General Medicine,,0.476
 OPD-ZFN3RAIC,4,General Medicine,,0.683
 OPD-RMN0TNAO,4,Obstetrics & Gynaecology,,0.411
 OPD-R13JYQOP,4,General Medicine,,0.369
-OPD-THG6UDBU,2,Emergency/Casualty,,0.024
+OPD-THG6UDBU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-N67Z4VRJ,4,General Medicine,,0.935
-OPD-DSA5DWBS,1,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.989
+OPD-DSA5DWBS,1,Emergency/Casualty,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.905
 OPD-5Y214X2N,3,General Medicine,,0.284
 OPD-L94MJLML,4,General Medicine,,0.94
 OPD-3X7IK99W,4,Ophthalmology,,0.337
 OPD-IIV13UR4,3,General Medicine,,0.417
-OPD-34XQ8GFP,4,General Medicine,RF_ALTERED_SENSORIUM;RF_STROKE_SIGNS,0.853
+OPD-34XQ8GFP,4,General Medicine,RF_STROKE_SIGNS,0.853
 OPD-43ITHINI,4,General Medicine,,0.658
 OPD-SZY9PAPP,4,General Medicine,,0.374
 OPD-NK6J3C12,3,General Medicine,,0.606
@@ -1406,7 +1406,7 @@ OPD-F29MALIB,2,Orthopaedics,,0.319
 OPD-PRQGKZRV,4,General Surgery,,0.874
 OPD-R2M2VGLA,4,Paediatrics,,0.918
 OPD-NL6EQOQY,4,General Medicine,,0.377
-OPD-LA4M6DSH,2,Emergency/Casualty,,0.026
+OPD-LA4M6DSH,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-ROASNSKW,4,General Medicine,,0.978
 OPD-VEVNWCX6,ABSTAIN,,,0.3
 OPD-HEJU92K0,4,Dental,,0.33
@@ -1414,7 +1414,7 @@ OPD-NY0JQWD2,4,General Medicine,,0.346
 OPD-NP0YCZ76,4,General Medicine,,0.827
 OPD-3VZO7G94,4,General Medicine,,0.776
 OPD-4B84TFS5,5,Dermatology,,0.997
-OPD-AU4G5N1H,2,Emergency/Casualty,,0.089
+OPD-AU4G5N1H,2,Emergency/Casualty,RF_RESP_DISTRESS,0.089
 OPD-WYNJVRJB,4,General Medicine,,0.488
 OPD-SQKTNXA3,3,General Medicine,,0.997
 OPD-E8VUDI32,2,Obstetrics & Gynaecology,,0.053
@@ -1436,7 +1436,7 @@ OPD-30XPQ418,4,Orthopaedics,,0.493
 OPD-UQIKCQML,2,General Medicine,,0.131
 OPD-CH5B9KE9,4,General Medicine,,0.762
 OPD-L1QJBSKG,4,General Medicine,,0.846
-OPD-STGI78TQ,2,Emergency/Casualty,RF_ALTERED_SENSORIUM,0.481
+OPD-STGI78TQ,2,Emergency/Casualty,,0.481
 OPD-Y73NQYIU,4,Psychiatry,,0.69
 OPD-03LSXM4P,4,General Medicine,,0.364
 OPD-6X5ZNJGC,4,General Surgery,,0.506
@@ -1467,7 +1467,7 @@ OPD-V4G8P33Q,2,Emergency/Casualty,,0.024
 OPD-G66KYH9V,4,General Surgery,,0.916
 OPD-V8YKLST9,ABSTAIN,,,0.3
 OPD-SCIAWEHZ,4,Orthopaedics,,0.51
-OPD-6KBQ4SJH,2,Emergency/Casualty,,0.011
+OPD-6KBQ4SJH,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-48QRR87C,3,General Medicine,,0.44
 OPD-RDJPDXR0,2,General Medicine,,0.083
 OPD-73RIQDDX,5,ENT,,0.944
@@ -1513,11 +1513,11 @@ OPD-YO1YQWIS,2,Emergency/Casualty,,0.024
 OPD-RHZJ93OE,2,General Medicine,,0.084
 OPD-VOXDKS8K,4,General Medicine,,0.335
 OPD-SM2CTU04,4,General Medicine,,0.368
-OPD-Y2NY9AH0,2,Emergency/Casualty,,0.045
+OPD-Y2NY9AH0,2,Emergency/Casualty,RF_RESP_DISTRESS,0.045
 OPD-RQWVZ6T4,4,ENT,,0.365
 OPD-WX66HU4Y,4,General Medicine,,0.482
 OPD-2L4SME7B,4,General Medicine,,0.363
-OPD-XWA87PCQ,2,Emergency/Casualty,,0.024
+OPD-XWA87PCQ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-OCPD3SA0,4,General Surgery,,0.653
 OPD-L65SLN1G,4,General Medicine,,0.35
 OPD-YGGNTBMI,3,General Medicine,,0.326
@@ -1549,7 +1549,7 @@ OPD-XDQ0266G,2,Emergency/Casualty,RF_PREGNANCY_BLEEDING,0.315
 OPD-E2IEAWWH,4,Ophthalmology,,0.409
 OPD-M0HYT5Z3,4,General Medicine,,0.935
 OPD-3D9ZD986,5,Dermatology,,0.997
-OPD-NPP6SVSP,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.971
+OPD-NPP6SVSP,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.971
 OPD-Q5R9F2LV,4,General Medicine,,0.834
 OPD-31C56Z9C,2,General Medicine,,0.097
 OPD-6RPXCMSZ,4,General Medicine,,0.347
@@ -1569,7 +1569,7 @@ OPD-3K6O7YOH,2,Emergency/Casualty,,0.024
 OPD-579GLOVK,4,General Medicine,,0.331
 OPD-J3E8BCAP,4,General Medicine,,0.508
 OPD-6CB0H3DA,5,Dental,,0.926
-OPD-RMFYXWRO,2,Emergency/Casualty,,0.058
+OPD-RMFYXWRO,2,Emergency/Casualty,RF_RESP_DISTRESS,0.058
 OPD-7ODCXZRJ,1,Emergency/Casualty,RF_PREGNANCY_BLEEDING,0.58
 OPD-B4GXY4CZ,4,General Medicine,,0.343
 OPD-1LJ5U27Y,4,Psychiatry,,0.468
@@ -1595,7 +1595,7 @@ OPD-XK1CRIYD,2,Emergency/Casualty,,0.031
 OPD-BBR8HFQW,4,Orthopaedics,,0.554
 OPD-HES04M9C,4,General Medicine,,0.485
 OPD-MA6VWWJ7,4,General Medicine,,0.668
-OPD-1HQZVJF4,ABSTAIN,,,0.3
+OPD-1HQZVJF4,ABSTAIN,,RF_POISONING,0.3
 OPD-05T9PV7F,4,Orthopaedics,,0.467
 OPD-B9YWLNRU,3,General Medicine,,0.018
 OPD-HVEXSFCJ,2,General Surgery,,0.083
@@ -1604,12 +1604,12 @@ OPD-MBP8D7LZ,4,General Surgery,,0.434
 OPD-BHPB68LJ,4,ENT,,0.357
 OPD-002JY35N,5,General Medicine,,0.883
 OPD-MXCF4KAW,4,General Medicine,,0.3
-OPD-DLN20VNT,2,Emergency/Casualty,,0.025
+OPD-DLN20VNT,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-81CQPKN0,2,General Medicine,,0.081
 OPD-3QSU8IF2,2,Cardiology,,0.05
 OPD-6ZQGBHVI,2,General Medicine,,0.346
 OPD-24YMN5K4,4,General Surgery,,0.728
-OPD-RIYERXQN,2,Emergency/Casualty,,0.009
+OPD-RIYERXQN,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-90HCTZZG,5,Dermatology,,0.999
 OPD-O8H1HEIF,4,General Medicine,,0.424
 OPD-9CYTC957,4,General Medicine,,0.885
@@ -1617,13 +1617,13 @@ OPD-6BCJ773I,3,General Surgery,,0.766
 OPD-OZVVUAT1,4,General Medicine,,0.941
 OPD-1IYO956A,2,Emergency/Casualty,,0.009
 OPD-HGGDRTAJ,5,Obstetrics & Gynaecology,,0.915
-OPD-T7H0A0BH,2,Emergency/Casualty,,0.05
+OPD-T7H0A0BH,2,Emergency/Casualty,RF_RESP_DISTRESS,0.05
 OPD-SVTWS36P,4,General Medicine,,0.536
 OPD-FE53TRXJ,4,General Medicine,,0.708
 OPD-L0JQX0XA,2,General Medicine,,0.104
 OPD-05HSNJGQ,2,General Medicine,,0.086
 OPD-QKLOHA94,4,General Medicine,,0.725
-OPD-Y94QEQNF,2,Emergency/Casualty,,0.023
+OPD-Y94QEQNF,2,Emergency/Casualty,RF_RESP_DISTRESS,0.023
 OPD-1DMHID6C,ABSTAIN,,,0.3
 OPD-2D5JTIOO,4,General Medicine,,0.484
 OPD-HQ1VT294,4,General Medicine,,0.375
@@ -1769,14 +1769,14 @@ OPD-4IJFJBRH,ABSTAIN,,,0.3
 OPD-9VH8BBQS,5,Obstetrics & Gynaecology,,0.76
 OPD-LLX9CI79,4,General Medicine,,0.423
 OPD-WN14G0OE,4,General Medicine,,0.701
-OPD-946JQGC9,ABSTAIN,,,0.3
+OPD-946JQGC9,ABSTAIN,,RF_POISONING,0.3
 OPD-8NWN3DZO,4,General Surgery,,0.79
 OPD-Q4XYZJTD,2,Pulmonology/Chest & TB,,0.232
 OPD-OLP9WXDQ,2,Emergency/Casualty,,0.011
 OPD-PKTB5XW3,4,General Medicine,,0.394
 OPD-RZQN1X6U,4,Cardiology,,0.472
 OPD-ANAZFBGY,4,Ophthalmology,,0.401
-OPD-2WWIW9EU,2,Emergency/Casualty,,0.025
+OPD-2WWIW9EU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-LJ461EY2,ABSTAIN,,,0.3
 OPD-BN1N9MTP,4,General Medicine,,0.691
 OPD-DQ71XZF0,4,General Medicine,,0.847
@@ -1818,7 +1818,7 @@ OPD-2E43KFK7,2,Emergency/Casualty,,0.003
 OPD-8HV6KBQM,2,General Surgery,,0.12
 OPD-LI7CCL3W,4,General Medicine,,0.563
 OPD-N68EIQQW,4,General Medicine,,0.32
-OPD-6MBZBXLC,2,Emergency/Casualty,,0.094
+OPD-6MBZBXLC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.094
 OPD-QO9MMBE6,4,General Medicine,,0.387
 OPD-CK7KBCQV,3,General Medicine,,0.53
 OPD-G87HTJLM,2,Emergency/Casualty,,0.003
@@ -1835,14 +1835,14 @@ OPD-0OBGSASW,4,General Medicine,,0.932
 OPD-ZRSVZW9Y,2,Emergency/Casualty,,0.023
 OPD-LVUR2LJA,2,General Medicine,,0.163
 OPD-16E9ROM7,2,General Medicine,,0.06
-OPD-GKWKVCN5,2,Emergency/Casualty,,0.023
+OPD-GKWKVCN5,2,Emergency/Casualty,RF_RESP_DISTRESS,0.023
 OPD-YBC6SCOB,2,General Surgery,,0.097
 OPD-FUVHQMN2,5,Dental,,0.999
 OPD-JA9OL7BT,4,General Medicine,,0.427
 OPD-VWDF2L7G,4,General Medicine,,0.738
 OPD-VO36GT2D,4,General Medicine,,0.399
 OPD-6ZB57ZDN,2,Emergency/Casualty,,0.54
-OPD-N47KFF4P,2,Emergency/Casualty,,0.026
+OPD-N47KFF4P,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-DLAO0W95,ABSTAIN,,,0.3
 OPD-35MSBKG5,ABSTAIN,,,0.3
 OPD-2AFXVHVT,2,General Medicine,,0.098
@@ -1854,7 +1854,7 @@ OPD-M4I7YAGN,4,General Medicine,,0.564
 OPD-9UV0U455,3,General Medicine,,0.142
 OPD-E6WL163P,4,General Medicine,,0.883
 OPD-98H3CB2W,2,Emergency/Casualty,,0.671
-OPD-GO5087ZD,2,Emergency/Casualty,,0.043
+OPD-GO5087ZD,2,Emergency/Casualty,RF_RESP_DISTRESS,0.043
 OPD-AWAIW06K,4,General Medicine,,0.856
 OPD-Y99FY8VY,3,General Medicine,,0.236
 OPD-CTOSEKNR,4,General Medicine,,0.742
@@ -1862,7 +1862,7 @@ OPD-G7F8MS6P,4,General Medicine,,0.367
 OPD-QV4RLYO0,4,General Medicine,,0.371
 OPD-6VOXK7NA,5,Obstetrics & Gynaecology,,0.657
 OPD-VNJ67GDM,2,General Medicine,,0.089
-OPD-22F07330,2,Emergency/Casualty,,0.024
+OPD-22F07330,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-WF4SNZ4I,4,General Medicine,,0.42
 OPD-WGCNXNIH,3,Pulmonology/Chest & TB,,0.468
 OPD-PUK894W2,4,General Medicine,,0.625
@@ -1878,12 +1878,12 @@ OPD-9CWE3HFE,ABSTAIN,,RF_SEPSIS_SIGNS,0.3
 OPD-5MLFSIYM,4,General Medicine,,0.437
 OPD-CGX9493F,4,General Medicine,,0.393
 OPD-JOPB758C,4,General Medicine,,0.408
-OPD-6ZDJM4VV,2,Emergency/Casualty,,0.035
+OPD-6ZDJM4VV,2,Emergency/Casualty,RF_RESP_DISTRESS,0.035
 OPD-TYVISE5S,5,General Medicine,,0.726
 OPD-32I31SVW,4,General Medicine,,0.808
 OPD-C4P6GEUH,4,General Medicine,,0.664
 OPD-IS5SXMFR,4,Dental,,0.881
-OPD-018JK8JA,ABSTAIN,,,0.3
+OPD-018JK8JA,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-NJVH4IWK,4,General Surgery,,0.604
 OPD-3NLU61HY,3,Orthopaedics,,0.126
 OPD-ZXEW13E7,5,Dental,,0.959
@@ -1919,7 +1919,7 @@ OPD-YT43Z9EN,4,Paediatrics,,0.712
 OPD-73GC73T0,3,Psychiatry,,0.199
 OPD-3V36XB8A,4,General Medicine,,0.566
 OPD-EM2XPQOG,2,Obstetrics & Gynaecology,,0.101
-OPD-7XONS7EU,2,Emergency/Casualty,,0.039
+OPD-7XONS7EU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.039
 OPD-D78VMQ7V,4,General Surgery,,0.499
 OPD-4DPJHKR5,4,General Medicine,,0.338
 OPD-7LMTZ8VQ,2,Emergency/Casualty,,0.415
@@ -1951,9 +1951,9 @@ OPD-57XA22O9,4,Paediatrics,,0.33
 OPD-L7K59QLS,4,General Medicine,,0.541
 OPD-X4DDNJUL,4,General Medicine,RF_EYE_EMERGENCY,0.385
 OPD-59YXU2IB,4,General Medicine,,0.992
-OPD-SV13FYIP,2,Emergency/Casualty,,0.024
+OPD-SV13FYIP,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-U802L7SW,4,General Medicine,,0.967
-OPD-A5WW378K,2,Emergency/Casualty,,0.029
+OPD-A5WW378K,2,Emergency/Casualty,RF_RESP_DISTRESS,0.029
 OPD-C1F2NGVE,2,General Surgery,,0.063
 OPD-YDBAG753,5,General Medicine,,0.844
 OPD-OY7V1LQN,4,General Surgery,,0.783
@@ -1972,7 +1972,7 @@ OPD-SLJ2O3LO,4,General Medicine,,0.549
 OPD-KN6AH4CD,ABSTAIN,,,0.3
 OPD-UZ0ANSHT,5,General Medicine,,0.715
 OPD-TW07ON5K,4,General Medicine,,0.606
-OPD-8YH6XU47,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS,0.038
+OPD-8YH6XU47,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS,0.038
 OPD-25XD49H0,4,Orthopaedics,,0.828
 OPD-AC3BQ9EZ,2,General Surgery,,0.081
 OPD-LUTD04GS,4,Dental,,0.787
@@ -1989,7 +1989,7 @@ OPD-F4GD2WBC,4,General Medicine,,0.442
 OPD-I9YZL9ST,3,General Medicine,,0.999
 OPD-RG3X7OW2,4,General Medicine,,0.651
 OPD-VXX38QM1,ABSTAIN,,,0.3
-OPD-5HGCAU3Z,2,Emergency/Casualty,RF_ALTERED_SENSORIUM,0.929
+OPD-5HGCAU3Z,2,Emergency/Casualty,,0.929
 OPD-TDMPDATY,4,Dental,,0.113
 OPD-BJ1JX9HG,2,Emergency/Casualty,,0.012
 OPD-5Q147J8J,4,Paediatrics,,0.869
@@ -2024,13 +2024,13 @@ OPD-90B9SV6V,4,General Medicine,,0.384
 OPD-O4DE9JKT,4,General Medicine,,0.343
 OPD-KLEBG4Y7,4,General Medicine,,0.364
 OPD-9KNW7ASN,4,General Medicine,,0.392
-OPD-H1MCL60J,ABSTAIN,,,0.3
+OPD-H1MCL60J,ABSTAIN,,RF_SEVERE_BLEEDING,0.3
 OPD-NK0MEW5Q,4,General Medicine,,0.828
 OPD-T7NGPAOP,2,General Medicine,,0.05
 OPD-2AWNSCCA,3,General Medicine,,0.35
 OPD-13K9IMLF,4,General Medicine,,0.716
 OPD-DUEHPR4T,2,Emergency/Casualty,,0.012
-OPD-U9E94G7E,2,Emergency/Casualty,,0.036
+OPD-U9E94G7E,2,Emergency/Casualty,RF_RESP_DISTRESS,0.036
 OPD-6R1D8BPX,4,General Medicine,,0.459
 OPD-W65CD08T,4,General Medicine,,0.35
 OPD-5YZLGP6N,4,General Medicine,,0.882
@@ -2069,7 +2069,7 @@ OPD-58H7WDB3,3,General Medicine,,0.997
 OPD-5K43KG8Q,4,General Medicine,,0.89
 OPD-CYGSXJO9,4,General Medicine,,0.954
 OPD-S75J925D,4,General Medicine,,0.871
-OPD-A36YBW94,2,Emergency/Casualty,,0.053
+OPD-A36YBW94,2,Emergency/Casualty,RF_RESP_DISTRESS,0.053
 OPD-N286CV6L,4,ENT,,0.551
 OPD-26H6LKJ6,4,General Surgery,,0.363
 OPD-5010W2L2,3,General Medicine,,0.43
@@ -2079,7 +2079,7 @@ OPD-IKHYTR9O,5,Dermatology,,0.999
 OPD-VQD13AZI,2,General Surgery,,0.207
 OPD-SVKF7ZS7,4,General Medicine,,0.366
 OPD-4220XM5E,2,Emergency/Casualty,,0.009
-OPD-IY1ZCEWZ,2,Emergency/Casualty,,0.084
+OPD-IY1ZCEWZ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.084
 OPD-BLT5V2B8,4,General Medicine,,0.571
 OPD-S72RXXPJ,4,General Medicine,,0.871
 OPD-H8R6BDOE,4,General Medicine,,0.771
@@ -2098,7 +2098,7 @@ OPD-25NEOYTJ,3,Pulmonology/Chest & TB,,0.215
 OPD-C2U0FF8H,4,General Medicine,,0.89
 OPD-6H10FDZS,4,General Medicine,,0.494
 OPD-QL9J3KA9,5,Obstetrics & Gynaecology,,0.763
-OPD-9VAZNDEI,2,Emergency/Casualty,,0.103
+OPD-9VAZNDEI,2,Emergency/Casualty,RF_RESP_DISTRESS,0.103
 OPD-88DRC1PN,4,ENT,,0.514
 OPD-8IMHS4DP,4,Paediatrics,,0.992
 OPD-EVGNHIKK,3,General Medicine,,0.105
@@ -2191,7 +2191,7 @@ OPD-G3HEPML8,4,Orthopaedics,,0.714
 OPD-PHLTZ7LM,4,General Medicine,,0.547
 OPD-4NOCPJOE,3,General Medicine,,0.261
 OPD-HN3TM4Q3,3,General Medicine,,0.974
-OPD-U3AF1U39,2,Emergency/Casualty,,0.012
+OPD-U3AF1U39,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-SC8462XJ,4,General Medicine,,0.578
 OPD-ZOQ4GB6N,5,Obstetrics & Gynaecology,,0.798
 OPD-1L2VPQDY,3,General Medicine,,0.656
@@ -2203,7 +2203,7 @@ OPD-B022MZHZ,5,Orthopaedics,,0.73
 OPD-ZECMA80J,4,General Medicine,,0.632
 OPD-74FLMBO8,4,General Medicine,,0.902
 OPD-E6BVFG6F,4,Ophthalmology,,0.371
-OPD-HCY1HRBJ,2,Emergency/Casualty,,0.069
+OPD-HCY1HRBJ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.069
 OPD-FGQ0KEWM,4,Ophthalmology,,0.344
 OPD-V9BOMTPA,4,Paediatrics,,0.374
 OPD-H0J470WM,3,General Medicine,,0.997
@@ -2215,13 +2215,13 @@ OPD-K7Q0YK48,4,General Medicine,,0.343
 OPD-BA0EB48E,3,General Surgery,,0.839
 OPD-WIPEPOVD,2,Paediatrics,,0.157
 OPD-RWUH9VDD,5,Obstetrics & Gynaecology,,0.837
-OPD-6G9SSYC9,2,Emergency/Casualty,,0.01
+OPD-6G9SSYC9,2,Emergency/Casualty,RF_RESP_DISTRESS,0.01
 OPD-6CDFBNA7,4,General Medicine,,0.968
 OPD-DY943I6K,ABSTAIN,,,0.3
 OPD-Z42KEF9R,2,Emergency/Casualty,,0.026
 OPD-EUWTY8T2,4,General Medicine,,0.391
 OPD-ANS7TQHW,4,Paediatrics,,0.863
-OPD-VYTR5TJ7,2,Emergency/Casualty,,0.057
+OPD-VYTR5TJ7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.057
 OPD-IFQCRVYX,4,ENT,,0.491
 OPD-B5UXC2OS,5,ENT,,0.92
 OPD-6PUUKH74,4,General Medicine,,0.745
@@ -2279,11 +2279,11 @@ OPD-937H8W9Q,4,General Medicine,,0.392
 OPD-XDJ48C8P,4,General Medicine,,0.422
 OPD-JF8KPLDN,4,General Medicine,,0.497
 OPD-4H0QCMXT,4,General Medicine,,0.89
-OPD-6CBFMCYH,2,Emergency/Casualty,,0.026
+OPD-6CBFMCYH,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-AVQQTQ9K,4,General Medicine,,0.927
 OPD-AM4R30AY,4,Orthopaedics,,0.814
 OPD-EWKCY7T3,4,General Medicine,,0.968
-OPD-HIAGHCQW,2,Emergency/Casualty,,0.019
+OPD-HIAGHCQW,2,Emergency/Casualty,RF_RESP_DISTRESS,0.019
 OPD-QJIWV1XQ,2,Ophthalmology,,0.097
 OPD-CW3E3V5D,4,General Medicine,,0.809
 OPD-7OK2TW4D,4,Dental,,0.79
@@ -2318,7 +2318,7 @@ OPD-716BIGR4,4,General Medicine,,0.411
 OPD-46R183T6,4,General Medicine,,0.337
 OPD-WLFC5NUK,5,General Medicine,,0.822
 OPD-ST4A7N33,4,General Medicine,,0.24
-OPD-KH5U6KKH,2,Emergency/Casualty,,0.022
+OPD-KH5U6KKH,2,Emergency/Casualty,RF_RESP_DISTRESS,0.022
 OPD-EQZUI6F6,5,General Medicine,,0.748
 OPD-L0XMEZKP,4,General Medicine,,0.836
 OPD-XDEDQPDX,4,General Medicine,,0.384
@@ -2346,7 +2346,7 @@ OPD-DBVXRX0B,4,Orthopaedics,,0.347
 OPD-6XT9FCGZ,2,General Surgery,,0.043
 OPD-VBWRO543,4,General Medicine,,0.748
 OPD-2C6CHHPK,3,General Medicine,,0.989
-OPD-J9CEFXU0,1,Emergency/Casualty,RF_SEVERE_BLEEDING,0.997
+OPD-J9CEFXU0,1,Emergency/Casualty,RF_SEVERE_BLEEDING,0.972
 OPD-F17523UO,2,General Medicine,,0.087
 OPD-5H7AET6W,3,General Medicine,,0.448
 OPD-R7P3447L,4,General Medicine,,0.375
@@ -2374,7 +2374,7 @@ OPD-OSP4PUDW,4,General Medicine,,0.501
 OPD-B8NQ8FSU,4,General Medicine,,0.833
 OPD-1WM2NWOZ,4,Orthopaedics,,0.585
 OPD-HG31PC9R,4,General Medicine,,0.352
-OPD-PQE6SI3J,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.398
+OPD-PQE6SI3J,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.398
 OPD-XCU7N53S,2,Psychiatry,,0.086
 OPD-U2DDHW6X,4,General Medicine,,0.356
 OPD-HXNZX1DD,4,General Medicine,,0.757
@@ -2406,12 +2406,12 @@ OPD-17CKKQGY,4,General Medicine,,0.263
 OPD-SKU7GGMQ,4,Obstetrics & Gynaecology,,0.353
 OPD-DOPGDS4T,3,General Medicine,,0.593
 OPD-FK1L4IP2,5,General Medicine,,0.703
-OPD-FQHIAUBP,2,Emergency/Casualty,,0.191
+OPD-FQHIAUBP,2,Emergency/Casualty,RF_RESP_DISTRESS,0.191
 OPD-1RNW8L9Z,2,Emergency/Casualty,,0.025
 OPD-PAEGLKZ4,4,General Surgery,,0.979
 OPD-T347RG6T,2,Emergency/Casualty,,0.024
 OPD-XU7WXC80,2,Orthopaedics,,0.078
-OPD-7G5UWIB9,2,Emergency/Casualty,,0.011
+OPD-7G5UWIB9,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-HXRELWT5,3,General Medicine,,0.977
 OPD-1NZGO0LX,4,Dental,,0.679
 OPD-L57OZ7NW,4,Paediatrics,,0.77
@@ -2424,9 +2424,9 @@ OPD-WLZ1GKZ0,5,ENT,,0.982
 OPD-KVJDZ0R9,3,General Medicine,,0.997
 OPD-Z986C2JU,3,General Medicine,,0.996
 OPD-A5RJSMC0,4,General Medicine,,0.418
-OPD-Z9IW65TS,2,Emergency/Casualty,,0.01
+OPD-Z9IW65TS,2,Emergency/Casualty,RF_RESP_DISTRESS,0.01
 OPD-3QABZUX3,5,General Medicine,,0.723
-OPD-KI70S5SE,2,Emergency/Casualty,,0.037
+OPD-KI70S5SE,2,Emergency/Casualty,RF_RESP_DISTRESS,0.037
 OPD-ESEF97QC,4,General Medicine,,0.979
 OPD-UZA1RY11,4,General Medicine,,0.371
 OPD-IEJ5T12E,4,General Medicine,,0.488
@@ -2453,7 +2453,7 @@ OPD-KK080EL6,4,ENT,,0.556
 OPD-R6CFQQP0,4,General Medicine,,0.342
 OPD-MGA2CBNB,4,General Medicine,,0.666
 OPD-5KWI4YYJ,3,General Medicine,,0.388
-OPD-TBZMGR4J,2,Emergency/Casualty,,0.012
+OPD-TBZMGR4J,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-YNU8TLG8,2,Emergency/Casualty,,0.025
 OPD-F9P7EQTN,4,General Medicine,,0.94
 OPD-BZ59Z8LZ,3,General Medicine,,0.996
@@ -2481,7 +2481,7 @@ OPD-XE2YMLQC,4,Obstetrics & Gynaecology,,0.36
 OPD-A88ZL6TE,4,General Medicine,,0.538
 OPD-FH3I3LLG,3,General Medicine,,0.988
 OPD-PSC3TIHP,5,Ophthalmology,,0.903
-OPD-1ADCUWSU,2,Emergency/Casualty,,0.029
+OPD-1ADCUWSU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.029
 OPD-V6T3XYDF,4,General Medicine,,0.34
 OPD-FXHFN45Y,2,Emergency/Casualty,,0.024
 OPD-IVM8OPV8,4,General Surgery,,0.468
@@ -2535,7 +2535,7 @@ OPD-4C9ARMCD,4,General Medicine,,0.649
 OPD-2MU2KTV0,4,General Medicine,,0.801
 OPD-3ELV8Y1F,4,General Medicine,,0.359
 OPD-EMJZ7VX1,5,Dermatology,,0.997
-OPD-L9TSSYIK,2,Emergency/Casualty,RF_ALTERED_SENSORIUM,0.088
+OPD-L9TSSYIK,2,Emergency/Casualty,,0.088
 OPD-878QIHP6,4,General Medicine,,0.336
 OPD-HMJMLKND,4,General Surgery,,0.564
 OPD-ZEKA7QWS,3,General Medicine,,0.913
@@ -2599,7 +2599,7 @@ OPD-D5DA5JL2,ABSTAIN,,,0.3
 OPD-R0Q4NT4V,4,General Medicine,,0.344
 OPD-N97AD5XC,2,Emergency/Casualty,,0.024
 OPD-SPGWBI3L,4,General Medicine,,0.96
-OPD-821N7I0V,2,Emergency/Casualty,,0.013
+OPD-821N7I0V,2,Emergency/Casualty,RF_RESP_DISTRESS,0.013
 OPD-LFSPMFOC,3,General Medicine,,0.991
 OPD-FTBARB6H,ABSTAIN,,,0.3
 OPD-IFG1BFYZ,4,General Medicine,,0.967
@@ -2641,7 +2641,7 @@ OPD-1OXW1O6V,4,General Medicine,,0.499
 OPD-QTORHVPR,4,General Medicine,,0.699
 OPD-SPU8UGKD,3,Dental,,0.063
 OPD-4QGNLWFI,3,General Medicine,,0.37
-OPD-ELIO67EU,2,Emergency/Casualty,,0.048
+OPD-ELIO67EU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.048
 OPD-LV0W54NH,ABSTAIN,,,0.3
 OPD-WW8FEIVF,4,General Medicine,,0.36
 OPD-JFUUER42,4,Orthopaedics,,0.686
@@ -2676,13 +2676,13 @@ OPD-6VMD0L1M,3,General Medicine,,0.991
 OPD-A3FAI5RS,5,Obstetrics & Gynaecology,,0.745
 OPD-KLTW32GT,2,Emergency/Casualty,,0.537
 OPD-E08QC684,4,General Medicine,,0.353
-OPD-MKLGCRLA,2,Emergency/Casualty,,0.036
+OPD-MKLGCRLA,2,Emergency/Casualty,RF_RESP_DISTRESS,0.036
 OPD-EJR7VWAT,4,General Medicine,,0.32
 OPD-U5W94FZG,4,General Medicine,,0.352
 OPD-G6QM8PUE,2,General Surgery,,0.051
 OPD-MWDF2Y49,3,General Medicine,,0.997
 OPD-XZ95IM6U,4,Paediatrics,,0.971
-OPD-KJENZUTT,ABSTAIN,,,0.3
+OPD-KJENZUTT,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-62SRWWG7,4,General Medicine,,0.235
 OPD-KRVICECM,4,General Medicine,,0.358
 OPD-7H1YYXFD,2,General Medicine,,0.1
@@ -2760,7 +2760,7 @@ OPD-HK9NPFRM,4,General Medicine,,0.507
 OPD-II8ALJE5,4,General Medicine,,0.708
 OPD-Y0W8KQU4,4,General Medicine,,0.359
 OPD-880I9SKV,2,Emergency/Casualty,RF_SNAKEBITE,0.855
-OPD-I9H9MA6O,2,Emergency/Casualty,,0.027
+OPD-I9H9MA6O,2,Emergency/Casualty,RF_RESP_DISTRESS,0.027
 OPD-38HQHE3Q,4,General Medicine,,0.364
 OPD-3FFQTIBU,4,General Medicine,,0.604
 OPD-Q6Z2W8GV,3,Paediatrics,,0.996
@@ -2823,7 +2823,7 @@ OPD-3FEFXCDV,5,Obstetrics & Gynaecology,,0.672
 OPD-R2MWEYMQ,4,Obstetrics & Gynaecology,,0.438
 OPD-RVLWYRRK,3,General Medicine,,0.991
 OPD-O4B34CLC,4,General Surgery,,0.489
-OPD-6K5C6R9T,2,Emergency/Casualty,,0.081
+OPD-6K5C6R9T,2,Emergency/Casualty,RF_SEVERE_BLEEDING,0.081
 OPD-31QZ590D,1,Emergency/Casualty,,0.489
 OPD-S28MA8FN,4,Orthopaedics,,0.827
 OPD-GR7QT3U8,3,Pulmonology/Chest & TB,,0.065
@@ -2842,18 +2842,18 @@ OPD-MZO5KFCZ,5,Dermatology,,0.999
 OPD-7P9DH6XB,4,Paediatrics,,0.564
 OPD-IDZF82DZ,4,ENT,,0.369
 OPD-0N0QFC5W,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.011
-OPD-BICL0VT9,2,Emergency/Casualty,,0.026
+OPD-BICL0VT9,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-VU1C0F8B,4,General Medicine,,0.487
 OPD-EG6P7O61,3,General Medicine,,0.319
 OPD-WXC9820W,4,General Medicine,,0.501
 OPD-YDPE1GO5,5,General Medicine,,0.661
 OPD-K4N98QKY,4,Paediatrics,,0.992
-OPD-TVRG8UXE,2,Emergency/Casualty,,0.024
+OPD-TVRG8UXE,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-6IFQQFPI,5,General Medicine,,0.672
 OPD-1S0P8ZPA,5,Dermatology,,0.991
 OPD-YV8SHPXS,4,General Medicine,,0.34
 OPD-T614DTMR,4,General Medicine,,0.321
-OPD-PNYLFL98,2,Emergency/Casualty,,0.025
+OPD-PNYLFL98,2,Emergency/Casualty,RF_SEVERE_BLEEDING,0.025
 OPD-WC1DJA60,4,Orthopaedics,,0.385
 OPD-RB4J46FJ,4,General Medicine,,0.763
 OPD-HYUBLJG5,4,General Medicine,,0.359
@@ -2866,7 +2866,7 @@ OPD-AW617RDX,4,Obstetrics & Gynaecology,,0.413
 OPD-9BUVFCV1,4,General Medicine,,0.846
 OPD-5RCC52WG,4,General Medicine,,0.967
 OPD-K6RLXSL8,2,General Medicine,,0.045
-OPD-VRRJRCBW,ABSTAIN,,RF_ALTERED_SENSORIUM,0.3
+OPD-VRRJRCBW,ABSTAIN,,,0.3
 OPD-D6UFKBXQ,4,General Medicine,,0.361
 OPD-2VO4XJLG,4,General Medicine,,0.663
 OPD-2NYITVNY,3,General Medicine,,0.991
@@ -2881,7 +2881,7 @@ OPD-SRU8UY1A,5,Orthopaedics,,0.803
 OPD-JOZ6IKHA,4,General Medicine,,0.404
 OPD-6BFYT89S,3,General Medicine,,0.997
 OPD-OSWJE0MC,4,General Medicine,,0.98
-OPD-N4FKWJW6,2,Emergency/Casualty,,0.045
+OPD-N4FKWJW6,2,Emergency/Casualty,RF_RESP_DISTRESS,0.045
 OPD-584Q253O,5,Ophthalmology,,0.661
 OPD-SNL0XTOE,5,General Medicine,,0.874
 OPD-WEXWB7P2,4,General Medicine,,0.518
@@ -2908,7 +2908,7 @@ OPD-9NEACKFG,4,General Medicine,,0.321
 OPD-Y7EMLEK5,2,General Surgery,,0.053
 OPD-CAJPRIKM,5,Obstetrics & Gynaecology,,0.685
 OPD-00ISXQ0Q,2,Paediatrics,,0.113
-OPD-TOV5L9P2,2,Emergency/Casualty,,0.025
+OPD-TOV5L9P2,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-U8451HBO,4,Paediatrics,,0.332
 OPD-PG2W0NHO,4,Obstetrics & Gynaecology,,0.421
 OPD-01X4BMF3,4,General Medicine,,0.363
@@ -2918,7 +2918,7 @@ OPD-CK95O98U,4,General Medicine,,0.484
 OPD-CAX5KPQX,4,Orthopaedics,,0.538
 OPD-2E9D6U5C,4,General Surgery,,0.771
 OPD-EUMR82TV,2,Emergency/Casualty,,0.024
-OPD-3W0D5OWP,2,Emergency/Casualty,,0.03
+OPD-3W0D5OWP,2,Emergency/Casualty,RF_RESP_DISTRESS,0.03
 OPD-G7V4XD32,3,General Medicine,,0.996
 OPD-9YURSO15,4,General Medicine,,0.371
 OPD-KU8LOHSS,5,Ophthalmology,,0.669
@@ -2963,7 +2963,7 @@ OPD-LDUIJCH3,4,Paediatrics,,0.687
 OPD-QWR13KWR,4,General Medicine,,0.858
 OPD-M4YJ9WIG,5,Dermatology,,0.997
 OPD-NDZKKLHL,3,General Medicine,,0.08
-OPD-P91IFRL4,2,Emergency/Casualty,,0.071
+OPD-P91IFRL4,2,Emergency/Casualty,RF_RESP_DISTRESS,0.071
 OPD-TM65H09H,5,General Medicine,,0.656
 OPD-LA4A0UEW,3,General Medicine,,0.356
 OPD-KW7W4RRA,4,General Surgery,,0.715
@@ -2991,7 +2991,7 @@ OPD-WHDMMMR6,4,General Medicine,,0.891
 OPD-5UL9XTJS,5,General Medicine,,0.696
 OPD-8898F5GF,2,Emergency/Casualty,,0.598
 OPD-S62QEV3E,ABSTAIN,,RF_ALTERED_SENSORIUM,0.3
-OPD-5CPHM9B8,2,Emergency/Casualty,,0.011
+OPD-5CPHM9B8,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-Q934YCQA,2,Emergency/Casualty,,0.024
 OPD-YN76IWKZ,3,General Surgery,,0.962
 OPD-J27WC64S,4,General Medicine,,0.728
@@ -3036,7 +3036,7 @@ OPD-R84ZR6W9,4,General Surgery,,0.462
 OPD-4NU707VL,5,Dermatology,,0.924
 OPD-AU34PUBH,4,General Medicine,,0.416
 OPD-LYQFDV75,4,Paediatrics,,0.935
-OPD-RFQX828U,2,Emergency/Casualty,,0.026
+OPD-RFQX828U,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-4B1OW1SF,4,General Medicine,,0.885
 OPD-KKR4ZEHT,4,Obstetrics & Gynaecology,,0.571
 OPD-QNHQWR45,4,General Medicine,,0.628
@@ -3279,7 +3279,7 @@ OPD-QGNAU7ZC,5,Ophthalmology,,0.657
 OPD-UGPAPXMX,5,General Medicine,,0.729
 OPD-5B2ZUMFT,3,Pulmonology/Chest & TB,,0.263
 OPD-7MEUIKBP,4,ENT,,0.353
-OPD-8XLR3RGN,ABSTAIN,,,0.3
+OPD-8XLR3RGN,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-C3G21MEY,4,Orthopaedics,,0.455
 OPD-2IURBBW0,5,Dermatology,,0.874
 OPD-6DCCP9MQ,4,General Medicine,,0.626
@@ -3305,8 +3305,8 @@ OPD-0Z1ASNWZ,4,General Medicine,,0.722
 OPD-P34R3833,4,General Medicine,,0.347
 OPD-C7YE7B99,3,General Medicine,,0.572
 OPD-O4OI7TC9,4,General Medicine,,0.929
-OPD-FZ24GGHL,2,Emergency/Casualty,,0.026
-OPD-JKXC7YK4,2,Emergency/Casualty,,0.009
+OPD-FZ24GGHL,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
+OPD-JKXC7YK4,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-VHZZQ7CW,1,Emergency/Casualty,RF_RESP_DISTRESS;RF_SNAKEBITE,0.893
 OPD-Q1EG2Z88,4,General Medicine,,0.828
 OPD-HWUFHFM8,4,General Medicine,,0.605
@@ -3367,7 +3367,7 @@ OPD-MPW5S733,ABSTAIN,,,0.3
 OPD-X86TFHI7,3,Pulmonology/Chest & TB,,0.148
 OPD-4PVKBTAH,3,General Medicine,,0.331
 OPD-09ARV1WX,ABSTAIN,,,0.3
-OPD-JZ6VHYOH,2,Emergency/Casualty,,0.025
+OPD-JZ6VHYOH,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-VQX2NW6S,4,General Medicine,,0.355
 OPD-3MVVVAC1,3,General Medicine,,0.997
 OPD-4G932L98,3,General Surgery,,0.319
@@ -3377,7 +3377,7 @@ OPD-H3NB2KHF,4,General Medicine,,0.523
 OPD-P4PUGSJX,3,Pulmonology/Chest & TB,,0.028
 OPD-VPVCVHTE,2,Paediatrics,,0.054
 OPD-ZTFN8Z5J,4,General Medicine,,0.72
-OPD-ET1V3ZKX,4,Paediatrics,RF_POISONING;RF_SEPSIS_SIGNS,0.359
+OPD-ET1V3ZKX,4,Paediatrics,RF_SEPSIS_SIGNS,0.359
 OPD-FUFKY9TE,4,General Medicine,,0.424
 OPD-BPUZG7GC,4,General Medicine,,0.403
 OPD-DC6Y4RHB,4,General Medicine,,0.615
@@ -3495,7 +3495,7 @@ OPD-ZVU3XI0V,4,ENT,,0.382
 OPD-61BW3I9P,ABSTAIN,,,0.3
 OPD-0686BJR7,4,Orthopaedics,,0.348
 OPD-DNPBN11E,4,Orthopaedics,,0.362
-OPD-151V27TF,2,Emergency/Casualty,,0.025
+OPD-151V27TF,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-B7GCSB1L,4,General Medicine,,0.616
 OPD-NUA0DN2H,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.898
 OPD-95FNHQU5,2,Emergency/Casualty,,0.979
@@ -3504,14 +3504,14 @@ OPD-MHSI76SJ,4,General Medicine,,0.724
 OPD-SFUMMN9D,ABSTAIN,,,0.3
 OPD-CDYQ7QNA,4,Obstetrics & Gynaecology,,0.274
 OPD-0Q85JDU3,3,Paediatrics,,0.922
-OPD-XWO8UCPX,ABSTAIN,,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.3
+OPD-XWO8UCPX,ABSTAIN,,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.3
 OPD-0EKGPFG4,2,Emergency/Casualty,RF_DENGUE_WARNING,0.135
 OPD-A0ZOWQWW,4,Orthopaedics,,0.375
 OPD-1GUZSE16,3,General Medicine,RF_SEVERE_DEHYDRATION,0.578
 OPD-M7KSLF0Q,4,General Medicine,,0.363
 OPD-LKPRU4HI,3,Pulmonology/Chest & TB,,0.019
 OPD-Q0YGW10M,4,General Medicine,,0.361
-OPD-E21ALUPF,2,Emergency/Casualty,,0.011
+OPD-E21ALUPF,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-5I8BRYPQ,4,General Medicine,,0.34
 OPD-9H7N2P7C,4,General Surgery,,0.494
 OPD-A8F2ZOG0,3,General Medicine,,0.526
@@ -3522,11 +3522,11 @@ OPD-672MP6O0,5,Dermatology,,0.997
 OPD-RMBNIY5I,4,General Medicine,,0.497
 OPD-HU8RZV39,4,General Surgery,RF_SUICIDAL,0.697
 OPD-GYC9WUKP,4,General Medicine,,0.929
-OPD-MQ50JKQY,2,Emergency/Casualty,,0.062
+OPD-MQ50JKQY,2,Emergency/Casualty,RF_RESP_DISTRESS,0.062
 OPD-N3W5BKTM,4,General Medicine,,0.352
-OPD-IBRM49T1,2,Emergency/Casualty,,0.144
+OPD-IBRM49T1,2,Emergency/Casualty,RF_RESP_DISTRESS,0.144
 OPD-ET021N36,4,General Surgery,,0.868
-OPD-0F1KQFS7,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_POISONING;RF_SUICIDAL,0.503
+OPD-0F1KQFS7,2,Emergency/Casualty,RF_POISONING;RF_SUICIDAL,0.503
 OPD-3ZED9FZN,4,Dental,,0.466
 OPD-CT2KP5DX,4,ENT,,0.399
 OPD-Y7STU9ME,4,General Medicine,,0.724
@@ -3539,7 +3539,7 @@ OPD-R0XF5RVL,4,Paediatrics,,0.425
 OPD-TIE6EEQG,3,General Medicine,,0.997
 OPD-4UE3LXHB,3,General Medicine,,0.424
 OPD-XDNLZWS9,4,General Medicine,,0.923
-OPD-I2T2IOIE,2,Emergency/Casualty,,0.035
+OPD-I2T2IOIE,2,Emergency/Casualty,RF_RESP_DISTRESS,0.035
 OPD-XOXI6KAX,4,Paediatrics,,0.377
 OPD-8PEOJ4FQ,ABSTAIN,,,0.3
 OPD-FPAZNRJO,4,Orthopaedics,,0.503
@@ -3568,7 +3568,7 @@ OPD-TEMH325W,4,General Surgery,,0.517
 OPD-3MTHYW1E,3,Pulmonology/Chest & TB,,0.455
 OPD-K25XVOO6,4,General Medicine,,0.485
 OPD-IF18ZWEF,4,General Medicine,,0.52
-OPD-SI03B53S,2,Emergency/Casualty,,0.05
+OPD-SI03B53S,2,Emergency/Casualty,RF_RESP_DISTRESS,0.05
 OPD-8IVFL0YN,2,Emergency/Casualty,,0.023
 OPD-Q9WEGGCT,4,General Medicine,,0.805
 OPD-3OD1OS3K,4,General Surgery,,0.861
@@ -3587,11 +3587,11 @@ OPD-3VO94MVD,4,General Medicine,,0.398
 OPD-WA93R403,3,General Medicine,,0.03
 OPD-HXXTAWIG,2,Psychiatry,,0.079
 OPD-K9GS1XQV,4,General Medicine,,0.72
-OPD-NJJRE8J2,2,Emergency/Casualty,,0.11
+OPD-NJJRE8J2,2,Emergency/Casualty,RF_RESP_DISTRESS,0.11
 OPD-SU5BDFV4,2,Obstetrics & Gynaecology,RF_PREGNANCY_BLEEDING,0.177
-OPD-7ZPOAFCU,2,Emergency/Casualty,,0.009
+OPD-7ZPOAFCU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-RB5QWXG6,4,General Medicine,,0.418
-OPD-55H9XSBZ,2,Emergency/Casualty,,0.053
+OPD-55H9XSBZ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.053
 OPD-XZWF51BH,4,General Surgery,,0.739
 OPD-56B5CYFG,ABSTAIN,,,0.3
 OPD-ZMOO44WZ,3,General Medicine,,0.997
@@ -3608,7 +3608,7 @@ OPD-2HC6DCOX,4,General Medicine,,0.43
 OPD-QE17NU60,3,General Medicine,,0.424
 OPD-NPOSV5NS,2,General Surgery,,0.066
 OPD-VKK10DA7,4,General Surgery,,0.885
-OPD-6FWLQ710,2,Emergency/Casualty,,0.026
+OPD-6FWLQ710,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-8IQ0IJI8,4,General Surgery,,0.666
 OPD-LNM7KYPL,5,ENT,,0.676
 OPD-QM77MKNR,4,General Medicine,,0.359
@@ -3815,7 +3815,7 @@ OPD-O87UHD0F,5,Ophthalmology,,0.701
 OPD-ZQFVH045,4,ENT,,0.351
 OPD-7FRSIT1E,4,Ophthalmology,,0.271
 OPD-1FPBY46P,4,General Surgery,,0.792
-OPD-IJWRWSIJ,2,Emergency/Casualty,,0.25
+OPD-IJWRWSIJ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.25
 OPD-9CDZ7THP,4,General Medicine,,0.34
 OPD-GMTXWB2H,3,General Medicine,,0.029
 OPD-CAV9ESC8,4,General Medicine,,0.723
@@ -3870,7 +3870,7 @@ OPD-07JKKEOH,4,General Medicine,,0.846
 OPD-SSVWOKGD,4,Paediatrics,,0.524
 OPD-B58LBU1P,4,General Medicine,,0.375
 OPD-FG54FD6C,4,General Medicine,,0.39
-OPD-200RI4WG,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.806
+OPD-200RI4WG,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.806
 OPD-5LU6FEG6,4,General Medicine,,0.691
 OPD-J1QSYFXC,4,General Medicine,,0.343
 OPD-A6GTGHUS,4,General Medicine,,0.381
@@ -3890,7 +3890,7 @@ OPD-VFOYIG9D,4,Orthopaedics,,0.461
 OPD-3IBLBGA8,4,Paediatrics,,0.32
 OPD-NM1JC0BO,4,General Medicine,,0.293
 OPD-3292LGLK,4,General Medicine,,0.341
-OPD-3AQTPT20,2,Emergency/Casualty,,0.082
+OPD-3AQTPT20,2,Emergency/Casualty,RF_RESP_DISTRESS,0.082
 OPD-L6LRTYK2,4,Orthopaedics,,0.345
 OPD-L6GOLIH4,4,General Medicine,,0.337
 OPD-VA5LHD64,5,Orthopaedics,,0.71
@@ -3939,7 +3939,7 @@ OPD-LNGPZTWM,3,General Medicine,,0.997
 OPD-VEIB9315,4,General Medicine,,0.846
 OPD-JX7BXSHZ,4,General Medicine,,0.406
 OPD-RPYT8Z37,2,Emergency/Casualty,,0.064
-OPD-EMVG7BVT,2,Emergency/Casualty,,0.028
+OPD-EMVG7BVT,2,Emergency/Casualty,RF_RESP_DISTRESS,0.028
 OPD-U2I5XEAI,ABSTAIN,,,0.3
 OPD-26YO4KCT,4,Paediatrics,,0.304
 OPD-CUDLE88S,5,General Medicine,,0.688
@@ -3980,7 +3980,7 @@ OPD-NWZTIF1G,3,General Medicine,,0.996
 OPD-F1Y4S0JC,5,Obstetrics & Gynaecology,,0.677
 OPD-BHIMMFEP,4,General Medicine,,0.42
 OPD-CBX5NH6Y,3,Pulmonology/Chest & TB,,0.53
-OPD-V6CWMSY8,2,Emergency/Casualty,,0.013
+OPD-V6CWMSY8,2,Emergency/Casualty,RF_RESP_DISTRESS,0.013
 OPD-GZ7PRX6D,4,General Medicine,,0.601
 OPD-O8W1HTQQ,4,General Medicine,,0.738
 OPD-SE579T8M,4,General Medicine,,0.431
@@ -4008,7 +4008,7 @@ OPD-BWL98NQG,4,Ophthalmology,,0.362
 OPD-MVYNTC7D,2,General Surgery,,0.103
 OPD-T7FV9FPR,4,ENT,,0.355
 OPD-KW4P6DJO,4,Dental,,0.8
-OPD-HPG8JP8Q,2,Emergency/Casualty,,0.044
+OPD-HPG8JP8Q,2,Emergency/Casualty,RF_RESP_DISTRESS,0.044
 OPD-X6LVJ51J,4,General Surgery,,0.696
 OPD-18FJ5PLQ,ABSTAIN,,,0.3
 OPD-UP5M3HFT,4,General Surgery,,0.472
@@ -4016,7 +4016,7 @@ OPD-NY7IINZK,4,General Surgery,,0.478
 OPD-LG080IU1,3,General Medicine,,0.997
 OPD-8JT7WJJJ,5,Dental,,0.951
 OPD-BXQID49V,4,General Surgery,,0.944
-OPD-6VEUZXBJ,ABSTAIN,,,0.3
+OPD-6VEUZXBJ,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-46NHMIR1,4,General Medicine,,0.918
 OPD-V1E3AELD,4,General Medicine,,0.57
 OPD-NSM1S540,4,General Medicine,,0.676
@@ -4043,7 +4043,7 @@ OPD-GBAY5343,4,Dental,,0.261
 OPD-PEYJVWPY,ABSTAIN,,,0.3
 OPD-HZCMJC79,4,Obstetrics & Gynaecology,,0.359
 OPD-CN8D8Y6X,4,General Medicine,,0.237
-OPD-2IZUG5RS,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_SEPSIS_SIGNS,0.093
+OPD-2IZUG5RS,2,Emergency/Casualty,RF_RESP_DISTRESS;RF_SEPSIS_SIGNS,0.093
 OPD-8JCRDKX5,4,Orthopaedics,,0.48
 OPD-UW5PL0UD,4,General Medicine,,0.611
 OPD-WZKB1L17,4,Paediatrics,,0.882
@@ -4062,7 +4062,7 @@ OPD-SWB27W1F,4,General Medicine,,0.919
 OPD-G48Z40PW,4,Paediatrics,,0.366
 OPD-BBY9TZ2Q,4,General Medicine,,0.772
 OPD-LH3MU5IZ,3,General Surgery,,0.963
-OPD-CGV0WI1P,2,Emergency/Casualty,,0.054
+OPD-CGV0WI1P,2,Emergency/Casualty,RF_RESP_DISTRESS,0.054
 OPD-J7CPGZQY,4,General Medicine,,0.393
 OPD-RR9JSHP2,3,General Medicine,,0.996
 OPD-1C0Z5KVQ,4,General Medicine,,0.373
@@ -4122,7 +4122,7 @@ OPD-289C5NR1,5,Dental,,0.999
 OPD-HBTMI0BD,4,General Medicine,,0.365
 OPD-X29EZ54S,2,Emergency/Casualty,,0.036
 OPD-OA0TGD94,4,Paediatrics,,0.541
-OPD-UGYD834W,ABSTAIN,,,0.3
+OPD-UGYD834W,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-EQVKZQRU,5,Ophthalmology,,0.694
 OPD-4XXDTPBA,3,General Medicine,,0.357
 OPD-SA8E1VD5,4,ENT,,0.43
@@ -4161,7 +4161,7 @@ OPD-QTVS2EF5,4,General Medicine,,0.733
 OPD-U1OATNER,ABSTAIN,,RF_SEPSIS_SIGNS,0.3
 OPD-CDQAFNRI,4,General Surgery,,0.89
 OPD-7MS7ZLKI,4,General Medicine,RF_SEPSIS_SIGNS,0.271
-OPD-KXIHE83E,2,Emergency/Casualty,,0.018
+OPD-KXIHE83E,2,Emergency/Casualty,RF_RESP_DISTRESS,0.018
 OPD-HRD2HGUM,2,General Medicine,RF_SEPSIS_SIGNS,0.077
 OPD-D6KNRRTX,2,Emergency/Casualty,,0.029
 OPD-JAN4E8AR,4,Ophthalmology,,0.333
@@ -4180,11 +4180,11 @@ OPD-8JDY2Q6Y,ABSTAIN,,,0.3
 OPD-A0EC4TIO,3,Ophthalmology,,0.03
 OPD-RGAD0TWT,4,General Medicine,,0.451
 OPD-87LG1PN1,4,General Surgery,,0.335
-OPD-PNJTG7JP,2,Emergency/Casualty,,0.01
+OPD-PNJTG7JP,2,Emergency/Casualty,RF_RESP_DISTRESS,0.01
 OPD-BPCXQFHP,4,Paediatrics,,0.86
 OPD-Y3BK6DE7,4,Paediatrics,,0.377
 OPD-LQC3BZ8B,4,General Medicine,,0.883
-OPD-GLCAN4XK,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.423
+OPD-GLCAN4XK,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.423
 OPD-RYTR8RS0,4,General Medicine,,0.339
 OPD-KIQYNTNW,3,General Medicine,,0.325
 OPD-M8C1GY8C,3,General Surgery,,0.63
@@ -4195,7 +4195,7 @@ OPD-SH12CY67,4,General Medicine,,0.502
 OPD-WCVRAB71,4,General Medicine,,0.781
 OPD-1KY9RDR7,4,General Medicine,,0.412
 OPD-G4ASGNU6,4,General Medicine,,0.865
-OPD-8TA08P18,2,Emergency/Casualty,,0.011
+OPD-8TA08P18,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-M01LZNOI,3,Paediatrics,,0.996
 OPD-M4Z3G5XK,4,General Medicine,,0.87
 OPD-6A8GGTZ3,ABSTAIN,,RF_CHILD_DANGER_SIGNS,0.3
@@ -4331,12 +4331,12 @@ OPD-8G9BFM2X,3,General Surgery,,0.975
 OPD-GLGEITWD,4,General Surgery,,0.789
 OPD-XYQE6E79,4,General Surgery,,0.094
 OPD-VSXHN6D2,4,ENT,,0.388
-OPD-NK65AGV6,2,Emergency/Casualty,,0.009
+OPD-NK65AGV6,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-8WAKDQ86,2,Emergency/Casualty,,0.088
 OPD-GHBC24QX,2,Emergency/Casualty,RF_STROKE_SIGNS,0.117
 OPD-A2HYF5QY,4,General Medicine,,0.495
 OPD-HQRZSW9E,5,ENT,,0.809
-OPD-RSIU3XV9,2,Emergency/Casualty,,0.07
+OPD-RSIU3XV9,2,Emergency/Casualty,RF_RESP_DISTRESS,0.07
 OPD-DIVNS10Y,4,General Medicine,,0.652
 OPD-KE8OWIKN,2,General Surgery,,0.051
 OPD-XH0P9SW2,2,General Surgery,,0.056
@@ -4386,7 +4386,7 @@ OPD-C3GFJKWW,2,Orthopaedics,,0.055
 OPD-0BV7L2CT,3,General Medicine,,0.635
 OPD-FC53CY4I,4,Ophthalmology,,0.359
 OPD-YA62PD9D,4,General Medicine,,0.341
-OPD-HX5IHOHR,2,Emergency/Casualty,,0.044
+OPD-HX5IHOHR,2,Emergency/Casualty,RF_RESP_DISTRESS,0.044
 OPD-SQ221FDU,4,General Medicine,,0.795
 OPD-ZQKHDEH3,4,General Medicine,,0.471
 OPD-DBUNBRYX,4,General Surgery,,0.512
@@ -4422,7 +4422,7 @@ OPD-ZJZ5YD30,5,ENT,,0.916
 OPD-PRU3TVD0,1,Emergency/Casualty,,0.591
 OPD-XLBKXBG0,4,General Medicine,,0.89
 OPD-63DSK464,4,General Medicine,,0.781
-OPD-OZ52B40J,2,Emergency/Casualty,,0.011
+OPD-OZ52B40J,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-GHQUH5K2,3,General Medicine,,0.996
 OPD-TK4S4WZL,4,Orthopaedics,,0.587
 OPD-AD23J8C6,4,General Medicine,,0.666
@@ -4532,15 +4532,15 @@ OPD-K1OUHBXQ,4,Orthopaedics,,0.434
 OPD-NY98235G,4,General Medicine,,0.876
 OPD-7IARTP9W,5,General Medicine,,0.636
 OPD-1N6N3B3O,4,General Medicine,,0.371
-OPD-PTFGTXBR,2,Emergency/Casualty,,0.012
+OPD-PTFGTXBR,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-TWV7PJA3,4,General Surgery,,0.908
 OPD-JX8W3JF6,3,Ophthalmology,,0.079
 OPD-DHBO1VTY,4,General Medicine,,0.391
 OPD-C7UE6EE0,4,General Medicine,,0.348
 OPD-UHW380QU,ABSTAIN,,,0.3
 OPD-7JGJ32VL,4,General Medicine,,0.359
-OPD-H90TGXF2,2,Emergency/Casualty,,0.065
-OPD-ESTNYNZT,2,Emergency/Casualty,,0.012
+OPD-H90TGXF2,2,Emergency/Casualty,RF_RESP_DISTRESS,0.065
+OPD-ESTNYNZT,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-TK1SRRWQ,4,General Medicine,,0.414
 OPD-9A996OWY,4,General Medicine,,0.359
 OPD-OE96MA4V,3,Dermatology,,0.0
@@ -4576,7 +4576,7 @@ OPD-8UKACTK6,4,ENT,,0.375
 OPD-HXMVNYM9,4,Paediatrics,,0.608
 OPD-KD1TGRXJ,3,General Medicine,,0.997
 OPD-68N2GJ7I,4,Obstetrics & Gynaecology,,0.423
-OPD-ITTR15S4,2,Emergency/Casualty,,0.011
+OPD-ITTR15S4,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-JBUHWGEA,4,General Medicine,,0.431
 OPD-JZ60ILD3,3,Obstetrics & Gynaecology,,0.614
 OPD-4E7UHCOU,4,General Medicine,,0.336
@@ -4612,7 +4612,7 @@ OPD-0L8V4KOZ,ABSTAIN,,,0.3
 OPD-VHHMEF89,ABSTAIN,,,0.3
 OPD-1KVFO4W3,2,Emergency/Casualty,,0.093
 OPD-VCODTBY2,5,Dental,,0.798
-OPD-3RAR9SHO,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.093
+OPD-3RAR9SHO,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.093
 OPD-4HZ246QU,3,General Medicine,,0.241
 OPD-9CHQCVSB,3,General Medicine,,0.005
 OPD-0MK46AJ8,4,General Medicine,,0.859
@@ -4646,12 +4646,12 @@ OPD-GNNU4AZY,5,Ophthalmology,,0.715
 OPD-MRY9V97T,5,Dermatology,,0.977
 OPD-F1KY918S,4,General Medicine,,0.417
 OPD-7701PXVL,2,Emergency/Casualty,,0.059
-OPD-MZ02SSDE,2,Emergency/Casualty,,0.011
+OPD-MZ02SSDE,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-2UJJBN4J,4,General Medicine,,0.86
 OPD-TNCZG52S,2,Obstetrics & Gynaecology,,0.082
 OPD-LS1RTP97,4,General Medicine,,0.666
 OPD-D2AYQGTH,4,General Medicine,,0.527
-OPD-4ZNOSWU6,2,Emergency/Casualty,,0.024
+OPD-4ZNOSWU6,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-AYMN6ZK7,ABSTAIN,,,0.3
 OPD-71YYFY12,4,General Medicine,,0.909
 OPD-GZC3JWEC,4,General Medicine,,0.423
@@ -4774,7 +4774,7 @@ OPD-2Y4ZPCEL,3,General Medicine,,0.088
 OPD-Z79UGKVX,4,General Medicine,,0.375
 OPD-S9GNTMO7,4,Orthopaedics,,0.613
 OPD-8XSXO057,ABSTAIN,,,0.3
-OPD-16G8I0US,2,Emergency/Casualty,,0.012
+OPD-16G8I0US,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-ZTZ0W4V8,4,General Surgery,,0.371
 OPD-B6G1UX0H,4,General Medicine,,0.42
 OPD-1SECGBCC,4,General Medicine,,0.363
@@ -4850,7 +4850,7 @@ OPD-6MS4K6A5,4,General Medicine,,0.494
 OPD-7IDFTU23,4,General Medicine,,0.401
 OPD-WGMXZKL0,3,General Medicine,,0.364
 OPD-YRH2TVU7,ABSTAIN,,,0.3
-OPD-IHB1ZQ4P,2,Emergency/Casualty,,0.026
+OPD-IHB1ZQ4P,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-7B6VG3TM,ABSTAIN,,,0.3
 OPD-YN0T1T63,4,Paediatrics,,0.791
 OPD-8E6LP6JC,ABSTAIN,,,0.3
@@ -4858,7 +4858,7 @@ OPD-SIJB5ZI7,4,Psychiatry,RF_CHEST_PAIN_CARDIAC,0.48
 OPD-B54188L8,4,Paediatrics,,0.971
 OPD-NJ6E2PD7,2,Emergency/Casualty,,0.101
 OPD-NHXN01HI,4,General Medicine,,0.421
-OPD-EXJFMZW9,4,General Medicine,,0.612
+OPD-EXJFMZW9,4,General Medicine,RF_SEVERE_BLEEDING,0.612
 OPD-WX79K6KN,4,General Surgery,,0.855
 OPD-PJP5PF2U,4,Obstetrics & Gynaecology,,0.218
 OPD-Q3M61BMR,2,General Medicine,,0.341
@@ -4880,7 +4880,7 @@ OPD-740MCGPD,4,General Medicine,,0.528
 OPD-JRCC3NON,4,Orthopaedics,,0.453
 OPD-NDIPN3ZY,4,General Medicine,,0.816
 OPD-0P5R590F,5,Dermatology,,0.979
-OPD-GED78H9K,2,Emergency/Casualty,,0.905
+OPD-GED78H9K,2,Emergency/Casualty,RF_RESP_DISTRESS,0.905
 OPD-DCOGAFV0,2,General Medicine,,0.135
 OPD-9UOC3XLN,4,Paediatrics,,0.656
 OPD-IVGKE3T0,4,Ophthalmology,,0.338
@@ -4931,7 +4931,7 @@ OPD-MP6DFHZT,4,Orthopaedics,,0.539
 OPD-4TOP9EJT,4,General Medicine,,0.412
 OPD-UHTQRUSL,5,Obstetrics & Gynaecology,,0.809
 OPD-9DWUKKDY,1,Emergency/Casualty,RF_ALTERED_SENSORIUM,0.102
-OPD-K4THKQ8T,ABSTAIN,,,0.3
+OPD-K4THKQ8T,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-UJACCEO4,4,General Medicine,,0.932
 OPD-IF5VXKQ0,4,General Medicine,,0.34
 OPD-9YLTWH15,3,General Medicine,,0.997
@@ -4954,7 +4954,7 @@ OPD-QSOEHRY5,4,General Medicine,,0.348
 OPD-HF6JPYN1,4,General Medicine,,0.885
 OPD-5Q8DHMA5,4,Orthopaedics,,0.566
 OPD-3NAQ427Y,4,General Medicine,,0.476
-OPD-W6552UVG,2,Emergency/Casualty,,0.057
+OPD-W6552UVG,2,Emergency/Casualty,RF_RESP_DISTRESS,0.057
 OPD-E18UQVJB,4,General Medicine,,0.931
 OPD-FWI8PW7S,3,General Medicine,,0.705
 OPD-PRNEQOA8,3,General Medicine,,0.997
@@ -4971,7 +4971,7 @@ OPD-1GF1CDQ7,2,Emergency/Casualty,,0.256
 OPD-R15DS5UG,4,General Medicine,,0.345
 OPD-0K3CEH79,3,Pulmonology/Chest & TB,,0.204
 OPD-B18QT07G,4,General Medicine,,0.614
-OPD-036XSZI6,2,Emergency/Casualty,,0.012
+OPD-036XSZI6,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-67DJWVCL,4,ENT,,0.385
 OPD-LOD0QV0E,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEVERE_DEHYDRATION,0.273
 OPD-BSS4BCGE,5,General Medicine,,0.939
@@ -4990,7 +4990,7 @@ OPD-D1S9BFLD,2,General Surgery,,0.546
 OPD-AD7JZFYC,4,General Medicine,,0.595
 OPD-Y48QRKL0,3,General Medicine,,0.999
 OPD-MINDQJG5,2,General Surgery,,0.093
-OPD-TQBNVRNC,2,Emergency/Casualty,,0.158
+OPD-TQBNVRNC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.158
 OPD-WNZB9AW0,4,Orthopaedics,,0.794
 OPD-2A3UWROE,4,Orthopaedics,,0.498
 OPD-HASL5U6F,2,General Medicine,,0.091
@@ -4999,12 +4999,12 @@ OPD-FJTQUS6Y,4,General Medicine,,0.39
 OPD-BFXY16PQ,4,General Medicine,,0.509
 OPD-QDJPHNVQ,4,General Medicine,,0.383
 OPD-81Q1JCBY,4,General Medicine,,0.328
-OPD-ZIXTOTKG,2,Emergency/Casualty,,0.024
+OPD-ZIXTOTKG,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-5CYTLNXO,4,General Medicine,,0.899
 OPD-JXMQPRND,4,General Medicine,,0.867
 OPD-BZP9HOFK,ABSTAIN,,,0.3
 OPD-X3SHP1X6,3,Pulmonology/Chest & TB,,0.031
-OPD-F2HT3FV4,2,Emergency/Casualty,,0.011
+OPD-F2HT3FV4,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-SH2OQ71O,4,Orthopaedics,,0.4
 OPD-NQJKTZZL,4,General Medicine,,0.885
 OPD-BYDLWLY2,4,General Surgery,,0.763
@@ -5048,7 +5048,7 @@ OPD-KJ19YUIP,4,ENT,,0.626
 OPD-1RXXOFUY,2,Emergency/Casualty,,0.013
 OPD-14IFVJR9,4,General Medicine,,0.366
 OPD-S5COWE2U,4,General Medicine,,0.344
-OPD-7GY5KFZO,ABSTAIN,,RF_ALTERED_SENSORIUM,0.3
+OPD-7GY5KFZO,ABSTAIN,,RF_ALTERED_SENSORIUM;RF_POISONING,0.3
 OPD-DWCN2ENL,2,General Medicine,,0.153
 OPD-O4E29JQE,4,Obstetrics & Gynaecology,,0.395
 OPD-UDAAOII0,3,General Medicine,,0.136
@@ -5082,11 +5082,11 @@ OPD-ZNAV6QZ6,4,General Medicine,,0.344
 OPD-PITYOR01,4,General Surgery,,0.89
 OPD-RO5ZRRU9,4,General Medicine,,0.344
 OPD-M1AVP1HY,3,General Medicine,,0.997
-OPD-E62C77HX,2,Emergency/Casualty,,0.952
+OPD-E62C77HX,2,Emergency/Casualty,RF_RESP_DISTRESS,0.952
 OPD-ME41G5FW,4,General Medicine,,0.924
 OPD-PJ0GD5DP,3,General Medicine,,0.352
 OPD-MFO8O44B,4,General Medicine,,0.475
-OPD-FLNXWC2G,1,Emergency/Casualty,,0.057
+OPD-FLNXWC2G,1,Emergency/Casualty,RF_RESP_DISTRESS,0.057
 OPD-GA11RITY,4,General Medicine,,0.507
 OPD-X1DT9T69,3,General Surgery,,0.127
 OPD-ICQB241X,3,General Surgery,,0.941
@@ -5153,7 +5153,7 @@ OPD-XUZ9S76Y,2,Ophthalmology,,0.096
 OPD-U16AGC8H,2,Emergency/Casualty,,0.004
 OPD-JEAY9C1E,4,General Medicine,,0.475
 OPD-4Y08YIK5,5,General Medicine,,0.671
-OPD-93UTEKGK,ABSTAIN,,,0.3
+OPD-93UTEKGK,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-8RGIAU60,5,Dermatology,,0.996
 OPD-DN0QQ0LC,4,General Medicine,,0.336
 OPD-90A60XT1,4,General Medicine,,0.668
@@ -5173,7 +5173,7 @@ OPD-B3UYW5SD,4,General Medicine,,0.437
 OPD-B7H7SIIJ,4,General Surgery,,0.779
 OPD-FOAYFNM8,4,Paediatrics,,0.652
 OPD-WQLKREGE,2,Emergency/Casualty,,0.914
-OPD-6T5YQZNQ,2,Emergency/Casualty,,0.011
+OPD-6T5YQZNQ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-UZQH4SFB,ABSTAIN,,,0.3
 OPD-D2JJXZPK,4,Paediatrics,,0.961
 OPD-AMIASPDQ,2,General Surgery,,0.06
@@ -5357,7 +5357,7 @@ OPD-1DVAR2F8,4,ENT,,0.352
 OPD-Z0ESHFUD,4,Obstetrics & Gynaecology,,0.262
 OPD-1Y47S31I,4,General Medicine,,0.708
 OPD-4HP350NZ,4,General Surgery,,0.826
-OPD-UTXIFEHQ,2,Emergency/Casualty,,0.023
+OPD-UTXIFEHQ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.023
 OPD-J9WV8H2G,3,General Medicine,,0.983
 OPD-3OUGW907,5,Dental,,0.999
 OPD-ZGIESRYB,4,General Medicine,,0.868
@@ -5373,7 +5373,7 @@ OPD-KQD250Y6,4,General Medicine,,0.666
 OPD-16S5QQSO,4,General Medicine,,0.885
 OPD-BGF06C91,4,General Medicine,,0.527
 OPD-AYXKUDUN,ABSTAIN,,,0.3
-OPD-HIAZI681,2,Emergency/Casualty,,0.025
+OPD-HIAZI681,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-DF0BRZ6B,2,General Medicine,,0.276
 OPD-7ERGUZGS,4,Paediatrics,,0.856
 OPD-97P288UI,4,General Medicine,,0.361
@@ -5381,7 +5381,7 @@ OPD-DOE0QLFM,ABSTAIN,,,0.3
 OPD-OSSE4R0Z,4,General Medicine,,0.665
 OPD-UN0GP56A,4,General Medicine,RF_SEPSIS_SIGNS,0.468
 OPD-1N9HSSNZ,4,General Surgery,,0.623
-OPD-NALTXDBQ,2,Emergency/Casualty,,0.053
+OPD-NALTXDBQ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.053
 OPD-Q32228WA,4,General Medicine,,0.656
 OPD-W8657CHF,2,Emergency/Casualty,,0.059
 OPD-CUGIR540,ABSTAIN,,,0.3
@@ -5458,7 +5458,7 @@ OPD-1FFWOP4S,4,General Medicine,,0.349
 OPD-8XV65INE,3,General Medicine,,0.055
 OPD-QNJ777MU,4,General Medicine,,0.365
 OPD-O0NBI8CT,2,General Medicine,,0.117
-OPD-AE1WUI9B,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.723
+OPD-AE1WUI9B,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.723
 OPD-Q17UWWU1,4,General Medicine,,0.546
 OPD-7KUD641F,4,General Medicine,,0.882
 OPD-F7L89733,3,General Medicine,,0.121
@@ -5475,16 +5475,16 @@ OPD-9RFQ0O3M,4,General Medicine,,0.34
 OPD-N8BZJ0E4,4,General Surgery,,0.949
 OPD-IOV5FAH6,5,Obstetrics & Gynaecology,,0.931
 OPD-V28FRD2U,4,General Medicine,,0.526
-OPD-SW2NQET3,2,Emergency/Casualty,,0.025
+OPD-SW2NQET3,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-DL53YCAK,2,Paediatrics,,0.051
-OPD-B03IY3Z9,ABSTAIN,,,0.3
+OPD-B03IY3Z9,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-MGI94GYR,4,General Medicine,,0.369
 OPD-CHFS7CKB,4,General Medicine,,0.602
 OPD-YI1UNWC2,3,Paediatrics,,0.996
 OPD-GIPTF0AC,4,General Medicine,,0.476
 OPD-NWQOC1AN,4,General Medicine,,0.359
 OPD-W7VW0EWM,2,General Surgery,,0.06
-OPD-Q1RAPR4J,2,Emergency/Casualty,,0.304
+OPD-Q1RAPR4J,2,Emergency/Casualty,RF_RESP_DISTRESS,0.304
 OPD-OUPXDRL5,2,Emergency/Casualty,,0.013
 OPD-ZCHRG040,4,Orthopaedics,,0.653
 OPD-22DEWV2H,5,Dental,,0.748
@@ -5526,11 +5526,11 @@ OPD-ADFJJDQD,5,Dental,,0.999
 OPD-WKNGM3BM,4,General Surgery,,0.46
 OPD-9YSAPAMH,4,General Medicine,,0.34
 OPD-7GKHR9IW,4,General Medicine,,0.497
-OPD-YLOIPV9G,ABSTAIN,,,0.3
+OPD-YLOIPV9G,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-KG9EOKZC,4,General Medicine,,0.434
 OPD-GD8AWX0M,4,Paediatrics,,0.56
 OPD-SIN68GVF,4,Orthopaedics,,0.501
-OPD-20D0RTU7,2,Emergency/Casualty,,0.027
+OPD-20D0RTU7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.027
 OPD-E4FJTU3Q,4,Dermatology,,0.42
 OPD-VDQ1ZX18,4,Ophthalmology,,0.699
 OPD-VU91P7QR,4,General Medicine,,0.352
@@ -5540,7 +5540,7 @@ OPD-Q6TCH4O9,5,Orthopaedics,,0.639
 OPD-V7YERP7F,4,General Medicine,RF_SUICIDAL,0.346
 OPD-SU27Q9JY,4,Orthopaedics,,0.74
 OPD-2M1G9GU6,5,General Medicine,,0.672
-OPD-IR5QYDZN,2,Emergency/Casualty,,0.012
+OPD-IR5QYDZN,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-3PP6QT3X,4,General Medicine,,0.613
 OPD-XF4BNKTT,ABSTAIN,,,0.3
 OPD-PZMR3BWZ,4,Orthopaedics,,0.315
@@ -5551,7 +5551,7 @@ OPD-23OTKMLQ,4,ENT,,0.394
 OPD-P3UL6ZC1,4,General Medicine,,0.363
 OPD-4WF3LR3U,2,General Medicine,,0.155
 OPD-Z3F0KMG7,4,General Medicine,,0.453
-OPD-DBB6PJ9E,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.658
+OPD-DBB6PJ9E,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.658
 OPD-CBCVQJ8K,4,General Medicine,,0.891
 OPD-QHP8R6TJ,4,General Medicine,,0.902
 OPD-5ARRNJ7V,4,Orthopaedics,,0.372
@@ -5593,7 +5593,7 @@ OPD-8GCEJA43,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-VU6M8BXO,4,General Medicine,,0.979
 OPD-80ENAU2K,4,General Medicine,,0.367
 OPD-R921SXCL,5,General Medicine,,0.696
-OPD-2L20Y0WQ,2,Emergency/Casualty,RF_POISONING,0.111
+OPD-2L20Y0WQ,2,Emergency/Casualty,,0.111
 OPD-HNE8MUE9,4,General Medicine,,0.932
 OPD-1471DTGW,5,General Medicine,,0.866
 OPD-JI5PQ2VR,4,General Medicine,,0.353
@@ -5615,7 +5615,7 @@ OPD-IXLQL6C1,2,Emergency/Casualty,,0.223
 OPD-OC1XB6BT,5,Obstetrics & Gynaecology,,0.71
 OPD-HUB4KG98,ABSTAIN,,,0.3
 OPD-YQTY15LM,4,General Medicine,,0.87
-OPD-7AIO28KB,2,Emergency/Casualty,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.024
+OPD-7AIO28KB,2,Emergency/Casualty,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.163
 OPD-V3AV5GH1,ABSTAIN,,,0.3
 OPD-YDPFH1ER,4,General Medicine,,0.885
 OPD-3R5EGLS4,4,General Medicine,,0.36
@@ -5624,7 +5624,7 @@ OPD-81MQ80G1,4,General Medicine,,0.718
 OPD-9AVLFTG3,4,General Surgery,,0.633
 OPD-SKPS3J7R,2,General Medicine,,0.101
 OPD-RN4TNP0X,3,General Medicine,,0.976
-OPD-5X4B96NC,2,Emergency/Casualty,,0.05
+OPD-5X4B96NC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.05
 OPD-F2AZLJT7,4,General Medicine,,0.271
 OPD-OCLTKQ07,3,General Surgery,,0.395
 OPD-YSYSK3VN,4,Orthopaedics,,0.814
@@ -5684,7 +5684,7 @@ OPD-CJ7SO2SF,4,General Medicine,,0.961
 OPD-DVJOYKLO,4,General Surgery,,0.894
 OPD-R9X9WPJ2,4,General Medicine,,0.962
 OPD-ZJEPIVFJ,4,General Medicine,,0.359
-OPD-YHLW448K,2,Emergency/Casualty,,0.045
+OPD-YHLW448K,2,Emergency/Casualty,RF_RESP_DISTRESS,0.045
 OPD-VWLV3VQB,4,General Medicine,,0.428
 OPD-58G9M5SC,3,General Medicine,,0.997
 OPD-PM24Y1QH,4,General Medicine,,0.833
@@ -5694,7 +5694,7 @@ OPD-1RDEOFMA,4,Ophthalmology,,0.351
 OPD-0YB13GLL,2,Emergency/Casualty,,0.117
 OPD-AXGQ77W5,4,General Medicine,,0.705
 OPD-QYKQELFH,3,Paediatrics,,0.996
-OPD-0X1WMT5S,ABSTAIN,,,0.3
+OPD-0X1WMT5S,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-5Q14WLXW,4,General Surgery,,0.805
 OPD-0V0EY06B,3,General Medicine,,0.687
 OPD-FO6B62RV,5,General Medicine,,0.667
@@ -5778,14 +5778,14 @@ OPD-YG3SG6X8,4,General Medicine,,0.315
 OPD-SM4IP2CB,4,General Medicine,,0.708
 OPD-M41HAUGL,4,Paediatrics,,0.485
 OPD-HZ8LQV06,5,Dental,,0.721
-OPD-U52MOPPI,2,Emergency/Casualty,,0.024
+OPD-U52MOPPI,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-JJBRD5U6,4,General Medicine,,0.419
 OPD-FZ6HFVS1,4,General Medicine,,0.904
 OPD-9CFT5OFW,4,General Medicine,,0.902
 OPD-6AMQVGQG,4,General Medicine,,0.266
 OPD-0WAP5Q0T,4,General Medicine,,0.501
 OPD-TPIKXXLE,5,Dermatology,,0.997
-OPD-YHKW1QG7,2,Emergency/Casualty,,0.035
+OPD-YHKW1QG7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.035
 OPD-E39RSQYE,4,General Medicine,,0.318
 OPD-QMEA8ERA,3,General Medicine,,0.997
 OPD-YCI1WOSW,3,General Medicine,,0.997
@@ -5799,14 +5799,14 @@ OPD-63DNNCOI,4,Obstetrics & Gynaecology,,0.42
 OPD-IQ6U4Q8I,3,Pulmonology/Chest & TB,,0.143
 OPD-V1EBQOVP,2,General Surgery,,0.091
 OPD-MPL9R159,4,General Medicine,,0.362
-OPD-0A1H7INI,2,Emergency/Casualty,,0.024
+OPD-0A1H7INI,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-0KXF6SRK,3,General Medicine,,0.997
 OPD-TPXX11VD,4,General Medicine,,0.271
 OPD-3738QWYQ,2,General Surgery,RF_ACUTE_ABDOMEN,0.053
 OPD-I16SNG5J,4,Orthopaedics,,0.363
 OPD-I7B1SLCE,2,Emergency/Casualty,,0.107
 OPD-C44E928S,4,Obstetrics & Gynaecology,,0.268
-OPD-WHNC1HEA,ABSTAIN,,,0.3
+OPD-WHNC1HEA,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-Z8RJIC08,5,Dental,,0.682
 OPD-PU9STBDS,5,ENT,,0.883
 OPD-2DFU0G1V,3,General Medicine,,0.352
@@ -5834,7 +5834,7 @@ OPD-385AJASZ,3,General Medicine,RF_SEVERE_DEHYDRATION,0.684
 OPD-1QAPENKL,4,General Medicine,,0.384
 OPD-U2Y9C7B1,2,General Medicine,,0.187
 OPD-2I92RA7X,4,ENT,,0.263
-OPD-QAL0Q97S,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS,0.011
+OPD-QAL0Q97S,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS,0.011
 OPD-7URMJU24,2,Emergency/Casualty,,0.027
 OPD-S3VC5QCX,5,ENT,,0.717
 OPD-V1XYSJX9,4,General Medicine,,0.42
@@ -5867,12 +5867,12 @@ OPD-5XL90NW2,4,Orthopaedics,,0.322
 OPD-910C1AI2,3,Paediatrics,,0.08
 OPD-K1U2CPET,4,General Surgery,,0.75
 OPD-QN0Z3233,4,ENT,,0.365
-OPD-T4KLEGF9,2,Emergency/Casualty,,0.025
+OPD-T4KLEGF9,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-TRVZXE1W,4,General Medicine,,0.967
 OPD-5HOU7741,3,General Medicine,,0.997
 OPD-8IJ4VVJU,5,ENT,,0.756
 OPD-V68G8D8Y,4,Orthopaedics,,0.564
-OPD-IK4CIGFA,2,Emergency/Casualty,,0.011
+OPD-IK4CIGFA,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-PXCX22OK,4,General Medicine,,0.941
 OPD-7G82F4Z1,4,General Medicine,,0.91
 OPD-9LVOBV5Q,5,General Medicine,,0.672
@@ -5995,7 +5995,7 @@ OPD-LFXP97F7,ABSTAIN,,,0.3
 OPD-PTKG97RS,4,General Medicine,,0.044
 OPD-HAB8G7Q4,3,General Medicine,,0.42
 OPD-YX7ON99A,3,General Medicine,,0.534
-OPD-VUK6EOH8,2,Emergency/Casualty,,0.024
+OPD-VUK6EOH8,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-VXFUJ6Y4,3,Ophthalmology,,0.092
 OPD-3S3LWMTA,4,General Medicine,,0.743
 OPD-B8080UZK,4,General Medicine,,0.724
@@ -6086,7 +6086,7 @@ OPD-Z5LN410L,2,Emergency/Casualty,RF_RESP_DISTRESS,0.979
 OPD-5L9RVH7L,4,Orthopaedics,,0.34
 OPD-C0O62I9T,4,General Medicine,,0.382
 OPD-8EDL2TSF,4,General Medicine,,0.352
-OPD-8VEO40JG,2,Emergency/Casualty,,0.081
+OPD-8VEO40JG,2,Emergency/Casualty,RF_RESP_DISTRESS,0.081
 OPD-85AFWB3M,4,Paediatrics,,0.65
 OPD-PAKKDABG,4,Obstetrics & Gynaecology,,0.36
 OPD-8RSC3THY,3,Pulmonology/Chest & TB,,0.062
@@ -6116,7 +6116,7 @@ OPD-UFJXK0LC,5,ENT,,0.732
 OPD-C3C3S695,5,General Medicine,,0.704
 OPD-A0ZTNLWE,4,Obstetrics & Gynaecology,,0.358
 OPD-122EKE9V,4,General Medicine,,0.736
-OPD-CSDXXV5N,1,Emergency/Casualty,RF_POISONING;RF_RESP_DISTRESS,0.837
+OPD-CSDXXV5N,1,Emergency/Casualty,RF_RESP_DISTRESS,0.837
 OPD-D9VJMUZM,4,General Medicine,,0.902
 OPD-HVPB82MR,5,General Medicine,,0.681
 OPD-FL9T8XL7,4,General Medicine,,0.396
@@ -6160,7 +6160,7 @@ OPD-69W5Y1SE,4,General Surgery,,0.938
 OPD-3WT1NX0I,4,General Medicine,,0.829
 OPD-851HSD3C,4,General Medicine,,0.396
 OPD-PUTXEAVM,4,General Medicine,,0.948
-OPD-AZRK0I1W,2,Emergency/Casualty,,0.011
+OPD-AZRK0I1W,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-VGI7MKTC,4,General Medicine,,0.967
 OPD-VWI14USN,4,General Medicine,,0.811
 OPD-CTI9R76Z,4,Dental,,0.273
@@ -6219,7 +6219,7 @@ OPD-HGDI6VCZ,4,General Medicine,,0.883
 OPD-YBJULX2Z,ABSTAIN,,,0.3
 OPD-OZNUZJGZ,1,Emergency/Casualty,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.141
 OPD-3UCPQQP6,ABSTAIN,,,0.3
-OPD-BWPJ620B,2,Emergency/Casualty,,0.373
+OPD-BWPJ620B,2,Emergency/Casualty,RF_RESP_DISTRESS,0.373
 OPD-EJUKUL07,4,General Medicine,,0.596
 OPD-5NLH8BHX,5,Dermatology,,0.999
 OPD-5L07XWJQ,2,Emergency/Casualty,,0.184
@@ -6231,7 +6231,7 @@ OPD-VBF2GHGL,4,General Medicine,,0.928
 OPD-REJ6SQT7,4,General Medicine,,0.932
 OPD-52I1I70X,3,General Medicine,,0.991
 OPD-R1FGQE4H,3,Pulmonology/Chest & TB,,0.08
-OPD-REILDWZ0,2,Emergency/Casualty,,0.004
+OPD-REILDWZ0,2,Emergency/Casualty,RF_RESP_DISTRESS,0.004
 OPD-AXJ1QDWS,2,Emergency/Casualty,,0.01
 OPD-6R275U1C,4,General Medicine,,0.395
 OPD-ZD3IHJR7,2,Emergency/Casualty,,0.086
@@ -6250,7 +6250,7 @@ OPD-03OG2LZG,2,Orthopaedics,,0.06
 OPD-1ZJROJIS,2,Emergency/Casualty,,0.023
 OPD-TZWI4VGZ,4,General Medicine,,0.57
 OPD-XL91LOG7,4,ENT,,0.388
-OPD-7STSXPZV,4,ENT,RF_POISONING,0.268
+OPD-7STSXPZV,4,ENT,,0.268
 OPD-Y7AFC0M5,4,General Medicine,,0.961
 OPD-OR5CDU3V,4,General Medicine,,0.361
 OPD-IPKAI7IN,4,Orthopaedics,,0.748
@@ -6260,7 +6260,7 @@ OPD-FIY27WT2,4,Orthopaedics,,0.471
 OPD-FXYPZ242,4,Orthopaedics,,0.313
 OPD-HOKBTQCS,2,General Medicine,,0.168
 OPD-X4M9CKDY,4,General Medicine,,0.856
-OPD-B7VEXQ75,2,Emergency/Casualty,,0.003
+OPD-B7VEXQ75,2,Emergency/Casualty,RF_RESP_DISTRESS,0.003
 OPD-JJTREJTW,5,Orthopaedics,,0.82
 OPD-CT4WB2RM,5,Dental,,0.991
 OPD-LHLZUUSW,4,General Medicine,,0.833
@@ -6314,7 +6314,7 @@ OPD-WBTH2AC8,4,General Medicine,,0.921
 OPD-8R8MU3UM,4,General Surgery,,0.76
 OPD-3NEUHRGK,2,Emergency/Casualty,,0.043
 OPD-C1F0LWU5,3,Pulmonology/Chest & TB,,0.44
-OPD-UKD92YR4,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_SEPSIS_SIGNS,1.0
+OPD-UKD92YR4,2,Emergency/Casualty,RF_SEPSIS_SIGNS,1.0
 OPD-S9MWUY3N,4,General Medicine,,0.729
 OPD-0XJL1ILU,4,General Medicine,,0.382
 OPD-LX3XBHMS,ABSTAIN,,,0.3
@@ -6337,7 +6337,7 @@ OPD-QW0KDAAY,3,General Medicine,,0.638
 OPD-9RNSEMU0,5,Dermatology,,0.999
 OPD-2JLJPHSQ,4,General Medicine,,0.967
 OPD-T6RX7VNO,4,General Medicine,,0.358
-OPD-FWOV5LL8,2,Emergency/Casualty,,0.044
+OPD-FWOV5LL8,2,Emergency/Casualty,RF_SEVERE_BLEEDING,0.044
 OPD-6755U9MQ,4,General Surgery,,0.794
 OPD-F3G5HEX3,3,General Medicine,,0.425
 OPD-K7EIL1QD,4,General Medicine,,0.347
@@ -6376,7 +6376,7 @@ OPD-86GIJO29,4,Dental,,0.458
 OPD-0U3AVERC,4,General Medicine,,0.355
 OPD-KZLROKQ6,4,General Medicine,,0.391
 OPD-8BBWOMCM,5,Dental,,0.999
-OPD-NJ9WWNA7,2,Emergency/Casualty,,0.011
+OPD-NJ9WWNA7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-YNLNNC8E,4,General Medicine,,0.346
 OPD-GSSYI20G,5,General Medicine,,0.697
 OPD-HVY4CAOY,4,General Medicine,,0.413
@@ -6411,7 +6411,7 @@ OPD-C2ADLWLX,4,General Medicine,,0.47
 OPD-OVZ0L3OM,4,General Medicine,,0.692
 OPD-OG8KOCZ9,4,General Medicine,,0.242
 OPD-KQW5JAFQ,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS,0.925
-OPD-J2OS77M0,2,Emergency/Casualty,,0.011
+OPD-J2OS77M0,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-1IRJ3CJA,4,General Medicine,,0.33
 OPD-XATX82EQ,ABSTAIN,,,0.3
 OPD-7OQOUXPH,4,General Medicine,,0.961
@@ -6437,12 +6437,12 @@ OPD-RAGQDMGL,4,General Medicine,,0.482
 OPD-08W2G4GU,5,General Medicine,,0.669
 OPD-52XXDEH8,4,General Surgery,,0.632
 OPD-CGTBU4VF,5,Dental,,0.999
-OPD-HP7TT0VC,2,Emergency/Casualty,,0.977
+OPD-HP7TT0VC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.977
 OPD-PYKHA9LF,4,General Medicine,,0.732
 OPD-XU0VVDO3,5,Orthopaedics,,0.688
 OPD-XC0YITC5,3,General Medicine,,0.555
 OPD-F2HKM3XB,5,Dental,,1.0
-OPD-VSKNNBQ9,2,Emergency/Casualty,,0.004
+OPD-VSKNNBQ9,2,Emergency/Casualty,RF_RESP_DISTRESS,0.004
 OPD-4K79BRBI,4,General Medicine,,0.52
 OPD-SG1QQNIL,4,General Medicine,,0.733
 OPD-VLYR8A24,4,General Medicine,,0.467
@@ -6456,7 +6456,7 @@ OPD-DNPB6V72,4,General Medicine,,0.361
 OPD-W7LQ938X,3,General Medicine,,0.997
 OPD-R47SRPKW,4,General Medicine,,0.441
 OPD-TQYPXMXA,2,General Medicine,,0.225
-OPD-LVZK4YGN,1,Emergency/Casualty,,0.0
+OPD-LVZK4YGN,1,Emergency/Casualty,RF_RESP_DISTRESS,0.0
 OPD-L11S2UFA,4,General Medicine,,0.935
 OPD-YLCX933U,5,Ophthalmology,,0.806
 OPD-WCS5IXZT,ABSTAIN,,,0.3
@@ -6513,7 +6513,7 @@ OPD-FONMP22K,4,General Surgery,,0.398
 OPD-2EFZD7E6,4,General Medicine,,0.811
 OPD-HXC8R3N7,4,General Medicine,,0.363
 OPD-SU08FM30,3,General Medicine,,0.087
-OPD-YEN2Q24I,2,Emergency/Casualty,,0.009
+OPD-YEN2Q24I,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-48BAH8C7,4,General Medicine,,0.92
 OPD-M3WXWXII,4,General Surgery,,0.884
 OPD-J5U7A088,3,General Medicine,,0.496
@@ -6535,7 +6535,7 @@ OPD-KYIGR691,2,Emergency/Casualty,,0.453
 OPD-T7MC1G7F,4,General Medicine,,0.277
 OPD-UY8Q1E6B,3,Pulmonology/Chest & TB,,0.777
 OPD-4E42YNO4,3,Pulmonology/Chest & TB,,0.534
-OPD-H5NW3Q6J,2,Emergency/Casualty,,0.043
+OPD-H5NW3Q6J,2,Emergency/Casualty,RF_RESP_DISTRESS,0.043
 OPD-E48PZKL3,4,General Medicine,,0.525
 OPD-YUGDO4IX,5,General Medicine,,0.668
 OPD-JK85ZDNK,ABSTAIN,,,0.3
@@ -6568,7 +6568,7 @@ OPD-JFYWJQBB,4,Paediatrics,,0.508
 OPD-6CM7DWKV,ABSTAIN,,,0.3
 OPD-ODPQU1T8,4,General Surgery,,0.948
 OPD-IMP2NZ78,4,General Medicine,,0.586
-OPD-XJIG9D1N,2,Emergency/Casualty,,0.011
+OPD-XJIG9D1N,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-2H77KPJN,2,General Surgery,,0.061
 OPD-IVR5CZYM,4,General Medicine,,0.353
 OPD-FLNZ6HM3,4,General Medicine,,0.968
@@ -6582,7 +6582,7 @@ OPD-UL6T3ZEC,4,Paediatrics,,0.713
 OPD-AVW7FXHB,3,General Medicine,,0.391
 OPD-3TC9Z6MF,5,Dental,,0.999
 OPD-8YRQ0TSC,5,General Medicine,,0.745
-OPD-SU83QO9G,3,Pulmonology/Chest & TB,,0.189
+OPD-SU83QO9G,3,Pulmonology/Chest & TB,RF_SEVERE_BLEEDING,0.189
 OPD-9H2ETQC2,5,Ophthalmology,,0.711
 OPD-PLHEH1FH,4,General Medicine,,0.457
 OPD-U258EIX9,ABSTAIN,,,0.3
@@ -6617,12 +6617,12 @@ OPD-W9Z2D7BF,4,Obstetrics & Gynaecology,RF_PREGNANCY_BLEEDING,0.331
 OPD-7PV5RLXX,2,Emergency/Casualty,,0.011
 OPD-QYYUNW48,2,General Medicine,,0.079
 OPD-WPVYCPT7,4,Paediatrics,,0.543
-OPD-4QQ04VBL,2,Emergency/Casualty,,0.119
+OPD-4QQ04VBL,2,Emergency/Casualty,RF_RESP_DISTRESS,0.119
 OPD-N7OTQE01,4,General Medicine,,0.921
 OPD-3MII7Q4O,4,Orthopaedics,,0.363
 OPD-4EMUH71R,3,General Surgery,,0.749
 OPD-S3ARV2A0,4,Orthopaedics,,0.397
-OPD-HV1SH3MK,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_STROKE_SIGNS,0.319
+OPD-HV1SH3MK,2,Emergency/Casualty,RF_STROKE_SIGNS,0.319
 OPD-Z1O0T0TR,5,Dermatology,,0.997
 OPD-HEV1YNJY,4,General Medicine,,0.932
 OPD-RBE8W2ZO,4,General Medicine,,0.354
@@ -6725,7 +6725,7 @@ OPD-ZMLHF2NY,4,Ophthalmology,,0.329
 OPD-R7MTLXER,3,General Medicine,,0.999
 OPD-G9N999XQ,4,Obstetrics & Gynaecology,,0.377
 OPD-AO2SVX5V,4,Obstetrics & Gynaecology,,0.33
-OPD-W4ZXW5XV,2,Emergency/Casualty,,0.104
+OPD-W4ZXW5XV,2,Emergency/Casualty,RF_RESP_DISTRESS,0.104
 OPD-2CBY7UFL,2,Orthopaedics,,0.168
 OPD-XDU79KHN,3,General Medicine,,0.99
 OPD-Q91IDYIK,2,General Medicine,,0.064
@@ -6764,7 +6764,7 @@ OPD-WEXM5YVX,4,General Medicine,,0.363
 OPD-V3AXYGDB,4,General Surgery,,0.912
 OPD-X8E8KGJR,4,General Medicine,,0.332
 OPD-138557E3,5,Dermatology,,0.997
-OPD-OBZBMDDP,2,Emergency/Casualty,,0.026
+OPD-OBZBMDDP,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-Z84IWLNS,4,General Medicine,,0.391
 OPD-H76ZOZJ5,3,General Medicine,,0.456
 OPD-VU22RT75,3,General Medicine,,0.463
@@ -6787,11 +6787,11 @@ OPD-8BBD8GVD,4,General Medicine,,0.373
 OPD-61NSENLK,4,General Medicine,,0.349
 OPD-N54WA5WP,4,Paediatrics,,0.956
 OPD-YP6YIN74,4,General Medicine,,0.351
-OPD-56P0V8Y6,2,Emergency/Casualty,,0.027
+OPD-56P0V8Y6,2,Emergency/Casualty,RF_RESP_DISTRESS,0.027
 OPD-X0J720XG,4,General Medicine,,0.865
-OPD-UIIMWVOR,2,Emergency/Casualty,,0.003
+OPD-UIIMWVOR,2,Emergency/Casualty,RF_RESP_DISTRESS,0.003
 OPD-E9V8SQKZ,3,General Medicine,,0.832
-OPD-7JYXOE1T,2,Emergency/Casualty,,0.012
+OPD-7JYXOE1T,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-0DQ5894I,4,Paediatrics,,0.404
 OPD-UH5EH0SK,4,General Surgery,,0.869
 OPD-2I3FU0NW,4,General Medicine,,0.376
@@ -6801,7 +6801,7 @@ OPD-8WZ6T2YB,4,Orthopaedics,,0.689
 OPD-5M3IEDSL,4,General Medicine,,0.517
 OPD-G8OA7UTI,4,General Medicine,,0.428
 OPD-VNYL1CG2,4,General Medicine,,0.966
-OPD-86U1UBL4,ABSTAIN,,RF_ALTERED_SENSORIUM;RF_SEPSIS_SIGNS,0.3
+OPD-86U1UBL4,ABSTAIN,,RF_SEPSIS_SIGNS,0.3
 OPD-CA336X4T,4,General Medicine,,0.692
 OPD-5S9Z9B6O,3,Orthopaedics,,0.398
 OPD-QCTSYI7P,5,General Medicine,,0.67
@@ -6825,7 +6825,7 @@ OPD-6GAES524,4,General Medicine,,0.427
 OPD-PKX76LUD,2,General Surgery,,0.142
 OPD-7PBBNN4I,5,Obstetrics & Gynaecology,,0.904
 OPD-S6QIR7MB,4,Dental,,0.356
-OPD-HBX60QV6,2,Emergency/Casualty,,0.025
+OPD-HBX60QV6,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-OZD7NO2V,4,Paediatrics,,0.732
 OPD-NW7WAOHZ,4,Paediatrics,,0.933
 OPD-0GQJA45B,4,Orthopaedics,,0.511
@@ -6837,7 +6837,7 @@ OPD-RDTXMXTQ,3,General Medicine,,0.523
 OPD-O1Y4TKQF,3,General Medicine,,0.976
 OPD-FASWSOQC,2,Emergency/Casualty,,0.504
 OPD-FLCMN7WW,2,Emergency/Casualty,,0.024
-OPD-5MKL8X7I,2,Emergency/Casualty,,0.024
+OPD-5MKL8X7I,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-I0C0XEA9,4,General Medicine,,0.364
 OPD-ZVFFMP6Z,2,Dental,,0.104
 OPD-27CSYSBI,2,General Medicine,,0.16
@@ -6851,7 +6851,7 @@ OPD-6YW99QRJ,4,General Medicine,,0.363
 OPD-K7FJ54UN,4,ENT,,0.355
 OPD-LZK8V5B7,4,General Medicine,,0.332
 OPD-IP34E78K,4,ENT,,0.786
-OPD-SSHDVHI9,ABSTAIN,,,0.3
+OPD-SSHDVHI9,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-S1YHR9L3,4,General Surgery,,0.777
 OPD-KKJBA2VY,5,Dermatology,,0.979
 OPD-22450S0B,4,General Medicine,,0.449
@@ -6881,7 +6881,7 @@ OPD-MJBMJRL9,3,General Medicine,,0.991
 OPD-2ZOSYJG4,4,General Medicine,,0.951
 OPD-1JCUNGNU,3,General Medicine,,0.954
 OPD-FJDF6KJF,4,General Medicine,,0.715
-OPD-6M7FRLT0,2,Emergency/Casualty,,0.025
+OPD-6M7FRLT0,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-HEWC9GFK,4,General Surgery,,0.393
 OPD-J23TX4RR,4,General Medicine,,0.423
 OPD-VNDIR4DS,4,Paediatrics,,0.469
@@ -6900,7 +6900,7 @@ OPD-YLWFU675,3,General Medicine,,0.433
 OPD-1UP16I66,2,Paediatrics,,0.09
 OPD-C4G750JQ,4,Paediatrics,,0.946
 OPD-NS65RYSK,2,Emergency/Casualty,,0.012
-OPD-24SE3AMF,2,Emergency/Casualty,,0.012
+OPD-24SE3AMF,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-HB1C6P11,4,Paediatrics,,0.966
 OPD-RWGE30FM,4,General Medicine,,0.336
 OPD-5MGTWWDX,2,Emergency/Casualty,,0.011
@@ -6963,7 +6963,7 @@ OPD-HLZVGZP4,4,Orthopaedics,,0.452
 OPD-SEWLB2OG,4,General Medicine,,0.891
 OPD-BXSN4HOO,4,General Medicine,,0.853
 OPD-NR813AWX,4,General Medicine,,0.94
-OPD-PK3U6BDQ,2,Emergency/Casualty,,0.004
+OPD-PK3U6BDQ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.004
 OPD-A888K0B7,5,General Medicine,,0.642
 OPD-E8WZZNDX,3,General Medicine,,0.996
 OPD-9LGLA7OA,5,ENT,,0.922
@@ -7003,7 +7003,7 @@ OPD-N3IRQMUY,4,General Medicine,,0.824
 OPD-Y1MU1PLG,4,General Medicine,,0.708
 OPD-TH5DSEVX,3,General Medicine,,0.392
 OPD-OTFPN655,4,General Medicine,,0.609
-OPD-XTMHHODZ,2,Emergency/Casualty,,0.025
+OPD-XTMHHODZ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-GY9JXA5E,4,General Surgery,,0.233
 OPD-NH1KNQTK,5,General Medicine,,0.677
 OPD-TIKT8CZ9,2,Emergency/Casualty,,0.012
@@ -7021,14 +7021,14 @@ OPD-MTOYR9IV,4,General Medicine,,0.39
 OPD-DAHQA3N9,4,Paediatrics,,0.961
 OPD-PTATN5XU,4,General Medicine,,0.883
 OPD-44TJUVTR,5,Obstetrics & Gynaecology,,0.881
-OPD-KMBH2IM7,2,Emergency/Casualty,,0.102
+OPD-KMBH2IM7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.102
 OPD-Q1ML0QS4,3,General Surgery,,0.711
 OPD-QDMMXGZE,4,General Medicine,,0.336
 OPD-NGJSJVGQ,3,Obstetrics & Gynaecology,,0.029
 OPD-U6PLH6H5,2,General Surgery,,0.054
 OPD-YN1XBGU4,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_SEPSIS_SIGNS,0.971
 OPD-6RAXDQZG,3,Pulmonology/Chest & TB,,0.231
-OPD-2FJ6ZQGW,ABSTAIN,,RF_POISONING,0.3
+OPD-2FJ6ZQGW,ABSTAIN,,,0.3
 OPD-3C87IQNY,2,General Medicine,,0.118
 OPD-SXV8GHVP,4,General Medicine,,0.966
 OPD-PLXZGO8Q,4,General Medicine,,0.371
@@ -7044,7 +7044,7 @@ OPD-YW53FULA,4,General Medicine,RF_EYE_EMERGENCY,0.337
 OPD-9DJTXCFU,5,Obstetrics & Gynaecology,,0.745
 OPD-ZX8LFUKV,4,General Medicine,,0.544
 OPD-3FH9KXUW,4,General Medicine,,0.941
-OPD-JZ0X80A1,2,Emergency/Casualty,,0.064
+OPD-JZ0X80A1,2,Emergency/Casualty,RF_RESP_DISTRESS,0.064
 OPD-TEG78FLN,4,General Medicine,,0.439
 OPD-B2XOZPQT,4,General Medicine,,0.48
 OPD-CRWU8BN7,3,General Medicine,,0.4
@@ -7060,7 +7060,7 @@ OPD-Z4UZJ08A,4,General Medicine,,0.352
 OPD-6JZM5PMG,4,General Medicine,,0.342
 OPD-N8C5II54,2,General Medicine,,0.11
 OPD-4BYMJIVW,5,General Medicine,,0.66
-OPD-FA8KZU3H,2,Emergency/Casualty,,0.11
+OPD-FA8KZU3H,2,Emergency/Casualty,RF_RESP_DISTRESS,0.11
 OPD-TIHN3JLJ,4,General Medicine,,0.047
 OPD-Q2DSDPU3,2,Emergency/Casualty,,0.05
 OPD-Y3GXG9YN,4,General Surgery,,0.907
@@ -7109,7 +7109,7 @@ OPD-F1MLU749,4,General Medicine,,0.496
 OPD-09MR99PR,4,General Medicine,,0.282
 OPD-6J2LQBDU,4,General Medicine,,0.328
 OPD-0OO1YUH1,ABSTAIN,,RF_SEIZURE,0.3
-OPD-C17I27IX,2,Emergency/Casualty,,0.024
+OPD-C17I27IX,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-2VTCQHDA,4,General Medicine,,0.909
 OPD-GW410G2Q,2,General Medicine,,0.245
 OPD-5KDU4FWX,4,General Medicine,,0.664
@@ -7143,7 +7143,7 @@ OPD-TS1PMW5Q,4,Ophthalmology,,0.342
 OPD-QT9HI0NT,4,General Medicine,,0.348
 OPD-LKHTS64H,2,General Medicine,,0.079
 OPD-C2TXVCU8,4,General Medicine,,0.527
-OPD-WJPNMXTH,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.981
+OPD-WJPNMXTH,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_SEIZURE,0.981
 OPD-1DY8Q783,4,General Medicine,,0.736
 OPD-6OZ0PPKN,3,General Medicine,,0.997
 OPD-QGDW4KQX,3,General Medicine,,0.496
@@ -7199,7 +7199,7 @@ OPD-M878SGYJ,4,General Medicine,,0.871
 OPD-U1GQ0X18,2,Emergency/Casualty,,0.024
 OPD-BCPAS2MS,3,General Medicine,,0.955
 OPD-RNLTX85Q,4,Paediatrics,,0.858
-OPD-0PSE167U,2,Emergency/Casualty,,0.013
+OPD-0PSE167U,2,Emergency/Casualty,RF_RESP_DISTRESS,0.013
 OPD-5W4AR084,5,General Medicine,,0.679
 OPD-VL7I5IXP,4,General Surgery,,0.764
 OPD-WRPM7YOC,4,General Medicine,,0.967
@@ -7209,7 +7209,7 @@ OPD-0HH7JB32,4,General Medicine,,0.355
 OPD-X8BEWSJF,3,General Medicine,,0.991
 OPD-FWH0BAWE,4,General Medicine,,0.342
 OPD-I2PBIOCC,2,Emergency/Casualty,,0.009
-OPD-2QYTYGX7,2,Emergency/Casualty,,0.088
+OPD-2QYTYGX7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.088
 OPD-6YJZLJ7P,4,General Medicine,,0.371
 OPD-TFP53HZP,4,General Medicine,,0.519
 OPD-A5TGPMIY,4,Dental,,0.628
@@ -7220,7 +7220,7 @@ OPD-J4ZDMS3A,4,General Medicine,,0.881
 OPD-5VAU4QGM,4,General Medicine,,0.909
 OPD-D5U9FICS,4,General Medicine,,0.394
 OPD-28RBXMZH,4,General Surgery,,0.657
-OPD-3GX7IYN7,3,Pulmonology/Chest & TB,,0.089
+OPD-3GX7IYN7,3,Pulmonology/Chest & TB,RF_SEVERE_BLEEDING,0.089
 OPD-M2J4W1A2,4,General Surgery,,0.725
 OPD-67RF72PB,4,General Medicine,,0.708
 OPD-STJX2B8S,4,General Medicine,,0.851
@@ -7246,7 +7246,7 @@ OPD-QZJ3R5A5,5,General Medicine,,0.704
 OPD-B1592N1C,ABSTAIN,,,0.3
 OPD-VAZSXVKD,4,Obstetrics & Gynaecology,,0.365
 OPD-YSOETDCH,2,General Surgery,RF_ACUTE_ABDOMEN,0.091
-OPD-CGBDP10G,1,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_SEPSIS_SIGNS,0.991
+OPD-CGBDP10G,1,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS;RF_SEPSIS_SIGNS,0.991
 OPD-OJ2XKTEQ,2,Emergency/Casualty,,0.358
 OPD-232ZW45F,5,Dermatology,,0.999
 OPD-M1C4TFQX,4,General Medicine,,0.503
@@ -7285,7 +7285,7 @@ OPD-2LU03R8T,4,General Medicine,,0.949
 OPD-Z3UCXZDY,4,General Medicine,,0.961
 OPD-APGUSZNN,ABSTAIN,,,0.3
 OPD-WPF7JSOS,3,General Medicine,,0.879
-OPD-KSIPD5YE,2,Emergency/Casualty,,0.026
+OPD-KSIPD5YE,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-DZDBBBN9,2,General Medicine,,0.059
 OPD-3TBXGZG7,3,General Medicine,,0.991
 OPD-5TCAV4C5,2,Emergency/Casualty,,0.299
@@ -7304,13 +7304,13 @@ OPD-POIBKLPN,4,Orthopaedics,,0.334
 OPD-SIW42FAN,4,General Surgery,,0.94
 OPD-IBFGX3FK,4,Paediatrics,,0.872
 OPD-VO70M9W1,4,General Medicine,,0.393
-OPD-5GHG1X9C,2,Emergency/Casualty,,0.39
+OPD-5GHG1X9C,2,Emergency/Casualty,RF_RESP_DISTRESS,0.39
 OPD-ERXLKBRC,4,General Medicine,,0.675
 OPD-S4X1HQPP,ABSTAIN,,,0.3
 OPD-U6C8SEWF,4,General Medicine,,0.419
 OPD-K7YQCCY1,ABSTAIN,,,0.3
 OPD-RFKTXBPK,5,ENT,,0.963
-OPD-F5YEK2FH,5,General Medicine,RF_ALTERED_SENSORIUM,0.672
+OPD-F5YEK2FH,5,General Medicine,,0.672
 OPD-GQ8U3FWN,4,General Medicine,,0.427
 OPD-AQ08GKND,4,General Medicine,,0.476
 OPD-BHSHXKOT,4,General Medicine,,0.44
@@ -7332,8 +7332,8 @@ OPD-QLJ5JANN,5,General Medicine,,0.655
 OPD-RT4P5RMP,4,General Medicine,RF_HYPOGLYCAEMIA,0.462
 OPD-ZPH2VQU4,4,ENT,,0.434
 OPD-BHH1IFYX,3,General Medicine,,0.048
-OPD-IOGR1RLS,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.189
-OPD-5U7X7JS2,2,Emergency/Casualty,,0.046
+OPD-IOGR1RLS,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.189
+OPD-5U7X7JS2,2,Emergency/Casualty,RF_RESP_DISTRESS,0.046
 OPD-1N4PZOUI,4,General Medicine,,0.413
 OPD-DSTKX2FC,2,Emergency/Casualty,RF_RESP_DISTRESS,0.999
 OPD-F4RHFXG7,4,General Medicine,,0.363
@@ -7345,7 +7345,7 @@ OPD-NFFAXOK8,2,General Medicine,,0.116
 OPD-I7TETYQS,4,Paediatrics,,0.693
 OPD-0A65R87I,4,General Medicine,,0.352
 OPD-QMYL6FIM,2,Obstetrics & Gynaecology,,0.066
-OPD-4KXVUPDK,2,Emergency/Casualty,,0.009
+OPD-4KXVUPDK,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-A3O1E16F,5,General Medicine,,0.876
 OPD-5YH25X7H,ABSTAIN,,,0.3
 OPD-9JXFBM8Z,4,Paediatrics,,0.815
@@ -7361,7 +7361,7 @@ OPD-GE87RS9V,5,Dermatology,,0.944
 OPD-FLSB08YK,5,Dental,,0.999
 OPD-OA31C6O1,4,Paediatrics,,0.648
 OPD-ER75OU9N,3,General Medicine,,0.991
-OPD-8243PWEB,2,Emergency/Casualty,,0.063
+OPD-8243PWEB,2,Emergency/Casualty,RF_RESP_DISTRESS,0.063
 OPD-AV2UNL1O,3,General Medicine,,0.587
 OPD-B5LDDOHA,4,General Medicine,,0.397
 OPD-D6H419VT,4,General Surgery,,0.965
@@ -7378,7 +7378,7 @@ OPD-EFWMVWWH,ABSTAIN,,,0.3
 OPD-LR5768Z9,4,General Medicine,,0.966
 OPD-X8JHJ1PH,4,General Medicine,,0.909
 OPD-RLJ00CNA,4,General Medicine,,0.717
-OPD-KSEREYT3,2,Emergency/Casualty,,0.013
+OPD-KSEREYT3,2,Emergency/Casualty,RF_RESP_DISTRESS,0.013
 OPD-ZZ4P9N39,4,Paediatrics,,0.347
 OPD-UJ0AIGY8,4,General Medicine,,0.381
 OPD-NEU9LQVI,4,General Medicine,,0.924
@@ -7435,7 +7435,7 @@ OPD-WWWVMLNU,ABSTAIN,,,0.3
 OPD-530W7D7W,4,General Medicine,,0.454
 OPD-V7MGPNSV,4,General Medicine,,0.414
 OPD-0SAFVG9Q,5,Dermatology,,0.997
-OPD-QIG6YTYT,2,Emergency/Casualty,,0.065
+OPD-QIG6YTYT,2,Emergency/Casualty,RF_RESP_DISTRESS,0.065
 OPD-LQAR5G6R,3,General Medicine,,0.326
 OPD-48V5TZSH,4,General Medicine,,0.323
 OPD-XL9H7E59,4,Paediatrics,,0.837
@@ -7460,7 +7460,7 @@ OPD-T1M0DFIV,4,General Medicine,,0.378
 OPD-AVSLPDCM,5,Orthopaedics,,0.672
 OPD-VCDCKMSS,4,General Medicine,,0.891
 OPD-M0ZFVG7O,5,Ophthalmology,,0.713
-OPD-MOJ4CSQ1,ABSTAIN,,RF_CHEST_PAIN_CARDIAC,0.3
+OPD-MOJ4CSQ1,ABSTAIN,,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.3
 OPD-7I90OSXE,5,Dental,,0.747
 OPD-LOEIW1RE,4,General Medicine,,0.825
 OPD-Z4CK79R0,4,General Medicine,,0.777
@@ -7492,18 +7492,18 @@ OPD-QV4F3MPZ,3,General Surgery,,0.954
 OPD-JAKILQQE,4,Psychiatry,,0.729
 OPD-LWJZAKQS,4,General Medicine,,0.878
 OPD-I1O4F39X,3,General Medicine,,0.989
-OPD-VVHA25YO,2,Emergency/Casualty,,0.089
+OPD-VVHA25YO,2,Emergency/Casualty,RF_RESP_DISTRESS,0.089
 OPD-P48JDJNH,4,Obstetrics & Gynaecology,RF_PREGNANCY_BLEEDING;RF_REDUCED_FETAL_MOVEMENT,0.266
 OPD-ONY32762,2,Emergency/Casualty,RF_STROKE_SIGNS,0.99
 OPD-QCN70ZT0,4,General Medicine,,0.885
 OPD-3ZUZUDT6,4,Paediatrics,,0.889
 OPD-8GO93JWP,4,Orthopaedics,,0.388
-OPD-DHVAPCSU,2,Emergency/Casualty,,0.003
+OPD-DHVAPCSU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.003
 OPD-E7OYVDBG,4,General Medicine,,0.514
 OPD-9KXTZGTX,3,General Medicine,,0.989
 OPD-ZZ99EBMD,4,General Medicine,,0.791
 OPD-0L676NHZ,2,General Medicine,,0.066
-OPD-WLLT3A5A,2,Emergency/Casualty,,0.061
+OPD-WLLT3A5A,2,Emergency/Casualty,RF_RESP_DISTRESS,0.061
 OPD-DWUA1GT4,2,General Medicine,,0.087
 OPD-0L4184NG,5,General Medicine,,0.766
 OPD-7P646R0O,4,General Medicine,,0.357
@@ -7525,7 +7525,7 @@ OPD-ITX78TVB,5,Orthopaedics,,0.719
 OPD-JTS59ER5,2,Emergency/Casualty,,0.025
 OPD-3IH6GJA1,3,Pulmonology/Chest & TB,,0.018
 OPD-NK5TWZVL,2,General Surgery,,0.061
-OPD-9EU45R80,2,Emergency/Casualty,,0.053
+OPD-9EU45R80,2,Emergency/Casualty,RF_RESP_DISTRESS,0.053
 OPD-LZWEY9UR,4,General Medicine,,0.34
 OPD-RL1AYCXW,4,General Medicine,,0.712
 OPD-5387D0K8,2,General Surgery,,0.067
@@ -7568,7 +7568,7 @@ OPD-SVGC281Y,4,General Medicine,,0.742
 OPD-GQFQBUTM,5,General Medicine,,0.657
 OPD-E9YCMEQ1,4,General Medicine,,0.421
 OPD-9GB4Y1NM,2,Emergency/Casualty,,0.038
-OPD-94N7P31D,2,Emergency/Casualty,,0.026
+OPD-94N7P31D,2,Emergency/Casualty,RF_RESP_DISTRESS,0.026
 OPD-GBZDQEHS,4,Ophthalmology,,0.362
 OPD-LUWK9GHH,2,Emergency/Casualty,,0.038
 OPD-FREMPEV4,4,General Medicine,,0.979
@@ -7586,7 +7586,7 @@ OPD-ORVCR1AN,2,Emergency/Casualty,,0.04
 OPD-7CG47OS2,ABSTAIN,,,0.3
 OPD-18UQPGF6,4,General Medicine,,0.676
 OPD-SIK239PS,4,General Medicine,,0.382
-OPD-ZT1FY0ZZ,2,Emergency/Casualty,,0.101
+OPD-ZT1FY0ZZ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.101
 OPD-8Y7E0FUX,4,General Medicine,,0.437
 OPD-NER6EBQG,4,General Surgery,,0.353
 OPD-02GW27OK,4,General Surgery,,0.661
@@ -7599,7 +7599,7 @@ OPD-T9N52TA3,4,General Medicine,,0.427
 OPD-PLHNVSGC,4,General Medicine,,0.789
 OPD-O4LP20S7,4,General Medicine,,0.434
 OPD-K77T8D2K,4,General Medicine,,0.733
-OPD-CJIHG00J,2,Emergency/Casualty,,0.235
+OPD-CJIHG00J,2,Emergency/Casualty,RF_RESP_DISTRESS,0.235
 OPD-9WK97XB4,4,Paediatrics,,0.803
 OPD-HYXXB9E1,4,General Medicine,,0.924
 OPD-OVR19VQK,4,Paediatrics,,0.349
@@ -7626,7 +7626,7 @@ OPD-F6IMU6TP,2,Paediatrics,,0.245
 OPD-RS1Z9SL0,4,Paediatrics,,0.357
 OPD-CU0CBI41,4,General Surgery,,0.373
 OPD-N0DSU5A8,3,General Medicine,,0.99
-OPD-54D60HGK,2,Emergency/Casualty,,0.025
+OPD-54D60HGK,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-MMM1ZPZH,4,General Medicine,,0.363
 OPD-TV4FGD11,2,General Medicine,,0.078
 OPD-TRB8LABD,4,Paediatrics,,0.652
@@ -7760,7 +7760,7 @@ OPD-ZOCDFJFK,4,General Medicine,,0.344
 OPD-S3KC8MJ2,4,General Medicine,,0.373
 OPD-73SNCVZE,4,General Medicine,,0.87
 OPD-ESCXT2JG,4,General Medicine,,0.506
-OPD-AGBRG1IM,2,Orthopaedics,RF_TRAUMA_MAJOR,0.08
+OPD-AGBRG1IM,2,Orthopaedics,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.08
 OPD-8ES35RA7,4,General Medicine,,0.801
 OPD-DWO4TRHR,4,Orthopaedics,,0.451
 OPD-BAEFCU1U,4,General Medicine,,0.346
@@ -7775,7 +7775,7 @@ OPD-O1FC5YT9,3,General Medicine,,0.336
 OPD-ITARXXMU,4,General Medicine,,0.98
 OPD-ZDWF76WV,4,General Medicine,,0.788
 OPD-0YUEWWY9,4,Ophthalmology,,0.415
-OPD-A5WYNKA0,2,Emergency/Casualty,,0.039
+OPD-A5WYNKA0,2,Emergency/Casualty,RF_RESP_DISTRESS,0.039
 OPD-KSBDXU4T,4,General Medicine,,0.603
 OPD-WYDUZI15,4,General Medicine,,0.81
 OPD-C7M4CTB1,4,Dental,,0.878
@@ -7821,13 +7821,13 @@ OPD-W21UAAI0,4,Orthopaedics,,0.64
 OPD-YBNNLLIW,5,Dermatology,,0.997
 OPD-F933PKGD,3,Pulmonology/Chest & TB,,0.046
 OPD-16K9U38V,3,Paediatrics,,0.977
-OPD-UPH0X7HZ,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.389
+OPD-UPH0X7HZ,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.389
 OPD-D84ZF3ZM,2,Emergency/Casualty,,0.104
 OPD-9RCRBQJS,4,ENT,,0.401
 OPD-BLYX5L9F,2,General Medicine,,0.152
 OPD-HZRLJ2EI,4,General Medicine,,0.924
 OPD-O4Y0CONL,4,General Medicine,,0.385
-OPD-XVK3EOD9,ABSTAIN,,,0.3
+OPD-XVK3EOD9,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-ULJA5BMT,2,Emergency/Casualty,,0.3
 OPD-BDA8W2EU,2,General Medicine,,0.089
 OPD-B0BRWT6W,4,Paediatrics,,0.941
@@ -7903,13 +7903,13 @@ OPD-U68TRCC2,4,General Medicine,,0.363
 OPD-RGRT85VP,4,General Medicine,,0.652
 OPD-X2GY3IDS,2,Emergency/Casualty,,0.011
 OPD-Z38099BX,4,General Medicine,,0.947
-OPD-3DFXAN1C,2,Emergency/Casualty,RF_ALTERED_SENSORIUM;RF_CHILD_DANGER_SIGNS;RF_MENINGITIS_SIGNS;RF_SEIZURE,0.888
+OPD-3DFXAN1C,2,Emergency/Casualty,RF_CHILD_DANGER_SIGNS;RF_MENINGITIS_SIGNS;RF_SEIZURE,0.888
 OPD-7020BS76,4,General Medicine,,0.699
 OPD-KMIEWW6N,4,General Medicine,,0.7
 OPD-ZWH5A8BB,4,General Surgery,,0.667
 OPD-99QTCCV6,3,Orthopaedics,,0.005
 OPD-RUUCVLQA,4,General Medicine,,0.358
-OPD-04BVSR4W,2,Emergency/Casualty,,0.119
+OPD-04BVSR4W,2,Emergency/Casualty,RF_RESP_DISTRESS,0.119
 OPD-CUWBXCNK,ABSTAIN,,,0.3
 OPD-YW3JCK3O,2,Emergency/Casualty,,0.025
 OPD-CTNB0GCA,4,General Medicine,,0.425
@@ -7924,7 +7924,7 @@ OPD-CMXCYNA7,4,Orthopaedics,,0.429
 OPD-Q8JM1PSQ,2,Pulmonology/Chest & TB,,0.096
 OPD-97X3NGC6,4,ENT,,0.381
 OPD-LSP9R8ZZ,5,Dermatology,,0.761
-OPD-9VU26C3O,2,Emergency/Casualty,,0.058
+OPD-9VU26C3O,2,Emergency/Casualty,RF_RESP_DISTRESS,0.058
 OPD-SM756EUQ,4,Paediatrics,,0.957
 OPD-F1C500N1,4,General Medicine,,0.865
 OPD-NY7LR9AH,5,Obstetrics & Gynaecology,,0.734
@@ -7938,7 +7938,7 @@ OPD-ZH8W8YH4,3,General Medicine,,0.997
 OPD-LY3BF0M4,3,General Medicine,,0.997
 OPD-49U88DNY,2,Orthopaedics,,0.086
 OPD-08AMFLBS,2,General Medicine,,0.085
-OPD-UUUSEICG,2,Emergency/Casualty,,0.024
+OPD-UUUSEICG,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-2HW5J8LI,2,General Medicine,,0.07
 OPD-9QRUMHOL,4,General Medicine,,0.336
 OPD-6W7VQ8V3,4,General Medicine,,0.407
@@ -7964,7 +7964,7 @@ OPD-BWFEN1WC,3,General Medicine,,0.395
 OPD-AATQGLDB,4,General Medicine,,0.768
 OPD-6T5CPR4D,4,General Surgery,,0.418
 OPD-2AHFQUWQ,4,General Medicine,,0.429
-OPD-KN1ULVK7,2,Emergency/Casualty,,0.01
+OPD-KN1ULVK7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.01
 OPD-UEYQR749,4,General Surgery,,0.518
 OPD-YCC2ZL1C,4,General Medicine,,0.415
 OPD-FBAQVU6Z,4,General Medicine,,0.347
@@ -8001,13 +8001,13 @@ OPD-S1A33V6G,4,Orthopaedics,,0.365
 OPD-RB577AMU,ABSTAIN,,,0.3
 OPD-UZFY76OZ,2,General Surgery,,0.158
 OPD-BF884UOC,4,General Medicine,,0.89
-OPD-IXJRA6UZ,2,Emergency/Casualty,,0.011
+OPD-IXJRA6UZ,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-7KTDJIFQ,4,General Medicine,,0.445
 OPD-A9WU8NAH,4,Paediatrics,,0.423
 OPD-HT76RFUL,4,General Medicine,,0.34
 OPD-X9K5T9U1,4,General Surgery,,0.938
 OPD-CTCA74ZM,2,Orthopaedics,,0.085
-OPD-I4AA3AJ0,2,Emergency/Casualty,,0.027
+OPD-I4AA3AJ0,2,Emergency/Casualty,RF_RESP_DISTRESS,0.027
 OPD-KLDHMHHD,5,Dermatology,,0.997
 OPD-78O9M22E,4,Orthopaedics,,0.346
 OPD-33V63NN8,2,Obstetrics & Gynaecology,,0.165
@@ -8039,7 +8039,7 @@ OPD-OUEY3DU3,4,General Medicine,,0.507
 OPD-VB6BLBG9,2,Emergency/Casualty,,0.083
 OPD-7E1XJ8XC,2,Emergency/Casualty,RF_SNAKEBITE,0.186
 OPD-BW8Z7F1G,ABSTAIN,,,0.3
-OPD-I6TJXCPI,1,Emergency/Casualty,RF_TRAUMA_MAJOR,0.928
+OPD-I6TJXCPI,1,Emergency/Casualty,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.928
 OPD-Y37NRX0O,4,General Medicine,,0.34
 OPD-HWN9MNE3,4,General Medicine,,0.501
 OPD-XL48AGJF,4,General Medicine,,0.353
@@ -8048,7 +8048,7 @@ OPD-I0S7JHGK,3,General Medicine,,0.222
 OPD-35B4TZ3I,3,General Medicine,,0.997
 OPD-6QS05REA,4,General Medicine,,0.948
 OPD-Q9RNYE7S,4,General Medicine,,0.477
-OPD-LVC22NAM,2,Emergency/Casualty,,0.024
+OPD-LVC22NAM,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-EYMP3FEE,4,Obstetrics & Gynaecology,,0.621
 OPD-KWMLKXZW,4,General Surgery,,0.437
 OPD-U1KFHAK5,ABSTAIN,,,0.3
@@ -8068,7 +8068,7 @@ OPD-E5YCCHKC,4,General Medicine,,0.656
 OPD-LYHREMCM,ABSTAIN,,,0.3
 OPD-LVP1PEI3,4,General Medicine,,0.284
 OPD-T03LQQHD,4,General Medicine,,0.527
-OPD-69DQ4ERN,2,Emergency/Casualty,,0.025
+OPD-69DQ4ERN,2,Emergency/Casualty,RF_RESP_DISTRESS,0.025
 OPD-BVHFNJ6A,4,General Medicine,,0.338
 OPD-WZ7ULEWQ,3,General Medicine,,0.999
 OPD-N732HH8Y,ABSTAIN,,,0.3
@@ -8112,7 +8112,7 @@ OPD-S1TJWXIT,5,Dermatology,,0.997
 OPD-SN6D8Q28,4,General Medicine,,0.921
 OPD-0NXPXCEJ,4,General Surgery,,0.454
 OPD-OWYQLLXZ,4,General Surgery,,0.963
-OPD-AHQR8P65,4,ENT,RF_POISONING,0.446
+OPD-AHQR8P65,4,ENT,,0.446
 OPD-YJ5Z7A4Q,5,Dermatology,,0.963
 OPD-JP9C9VPM,2,Emergency/Casualty,,0.04
 OPD-XA62VZR1,4,Paediatrics,,0.542
@@ -8126,9 +8126,9 @@ OPD-0M1PNHVK,4,Dental,,0.337
 OPD-ECFX2FWJ,2,Emergency/Casualty,,0.024
 OPD-R4WSXOAF,2,General Medicine,,0.06
 OPD-YBDFCLUE,4,Orthopaedics,,0.905
-OPD-6ESEOODB,2,Emergency/Casualty,,0.024
+OPD-6ESEOODB,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-J4FMI9NS,4,General Medicine,,0.325
-OPD-H2KOCDHJ,ABSTAIN,,,0.3
+OPD-H2KOCDHJ,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-0QFM2A9W,3,Paediatrics,,0.324
 OPD-HBAYB8L1,4,General Medicine,,0.864
 OPD-3BGNX99J,4,Orthopaedics,,0.549
@@ -8156,7 +8156,7 @@ OPD-6TTY0RC7,4,ENT,,0.765
 OPD-4D8GIMHU,ABSTAIN,,,0.3
 OPD-PBCDE7PC,ABSTAIN,,,0.3
 OPD-LRROGNHC,2,General Medicine,,0.299
-OPD-ZLWWNE16,ABSTAIN,,,0.3
+OPD-ZLWWNE16,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-F479RLI6,4,General Medicine,,0.808
 OPD-N6IUZ8VP,2,Emergency/Casualty,,0.929
 OPD-RI8656LY,3,General Medicine,,0.997
@@ -8189,7 +8189,7 @@ OPD-COZH93XR,5,Ophthalmology,,0.743
 OPD-RMZHX6MQ,4,General Medicine,,0.502
 OPD-JFMHF3A4,4,Ophthalmology,,0.342
 OPD-OWY079GC,4,General Surgery,,0.534
-OPD-4LYGZX8M,2,Emergency/Casualty,,0.011
+OPD-4LYGZX8M,2,Emergency/Casualty,RF_RESP_DISTRESS,0.011
 OPD-BO4R0ZTR,4,General Medicine,,0.366
 OPD-EBUXEJ83,2,Orthopaedics,,0.055
 OPD-KKJM4XUP,4,General Medicine,,0.341
@@ -8211,7 +8211,7 @@ OPD-MBL19WVW,2,General Medicine,,0.053
 OPD-V7ZGDCAC,2,General Surgery,,0.089
 OPD-H8HLN9N6,3,General Surgery,,0.763
 OPD-02Y1EMTA,5,General Medicine,,0.861
-OPD-QUAVSXW9,2,Pulmonology/Chest & TB,,0.047
+OPD-QUAVSXW9,2,Pulmonology/Chest & TB,RF_SEVERE_BLEEDING,0.047
 OPD-Y9QLN5SU,4,General Surgery,,0.578
 OPD-D6P7K5BU,5,Dermatology,,0.918
 OPD-YH5UJ9NS,4,General Medicine,,0.6
@@ -8242,10 +8242,10 @@ OPD-BURZE7KD,5,Dermatology,,0.948
 OPD-O3DT9O3B,3,General Medicine,,0.996
 OPD-TKPZ958S,4,General Medicine,,0.9
 OPD-30HKODBZ,4,General Medicine,,0.857
-OPD-64V405EK,2,Emergency/Casualty,,0.294
+OPD-64V405EK,2,Emergency/Casualty,RF_POISONING,0.294
 OPD-BBFW9LR6,4,General Medicine,,0.355
 OPD-PO2G3WR3,4,General Medicine,,0.941
-OPD-627FJF59,2,Emergency/Casualty,,0.084
+OPD-627FJF59,2,Emergency/Casualty,RF_RESP_DISTRESS,0.084
 OPD-WM16YOTQ,5,Orthopaedics,,0.933
 OPD-FM8SIWZ8,2,Pulmonology/Chest & TB,,0.065
 OPD-0KMZ7DMJ,4,General Medicine,,0.339
@@ -8254,7 +8254,7 @@ OPD-EXNEW7C5,2,General Medicine,,0.15
 OPD-6AX6WRK9,2,Emergency/Casualty,,0.026
 OPD-6GRDS9DZ,2,Orthopaedics,,0.054
 OPD-3IEDCRP0,4,General Surgery,,0.701
-OPD-TP64XGLB,ABSTAIN,,,0.3
+OPD-TP64XGLB,ABSTAIN,,RF_POISONING,0.3
 OPD-F436DR33,4,General Medicine,,0.947
 OPD-PZAPO15U,4,General Medicine,,0.845
 OPD-X58YFVQB,ABSTAIN,,,0.3
@@ -8318,7 +8318,7 @@ OPD-0O3ZXGBS,3,General Medicine,,0.989
 OPD-V8CC27UK,4,General Medicine,,0.873
 OPD-XUIUTUBS,4,Ophthalmology,,0.431
 OPD-0UON3P6E,4,General Medicine,,0.994
-OPD-GSES4I89,2,Emergency/Casualty,RF_ALTERED_SENSORIUM,0.981
+OPD-GSES4I89,2,Emergency/Casualty,,0.981
 OPD-3EVCCZB5,2,General Medicine,,0.092
 OPD-RVENG1OP,2,General Surgery,,0.053
 OPD-8DI2IEMY,5,Dermatology,,0.989
@@ -8349,7 +8349,7 @@ OPD-FPLCS978,4,General Medicine,,0.359
 OPD-JVHN7D0Z,4,Paediatrics,,0.427
 OPD-0B9Y2E80,4,Paediatrics,,0.544
 OPD-0DXR0AGB,2,Emergency/Casualty,,0.024
-OPD-7HP5U2H1,3,Pulmonology/Chest & TB,,0.061
+OPD-7HP5U2H1,3,Pulmonology/Chest & TB,RF_SEVERE_BLEEDING,0.061
 OPD-HKMWJOFM,4,General Medicine,,0.388
 OPD-IKNGOUCC,4,General Surgery,,0.829
 OPD-TP7DYS1U,5,Orthopaedics,,0.67
@@ -8361,7 +8361,7 @@ OPD-ICF8BDW0,2,Orthopaedics,,0.08
 OPD-ULG9V84E,4,General Medicine,,0.397
 OPD-PL5VFCED,2,Emergency/Casualty,,0.048
 OPD-SNYLYZUM,3,General Medicine,,0.432
-OPD-ONB5VH9W,2,Emergency/Casualty,,0.036
+OPD-ONB5VH9W,2,Emergency/Casualty,RF_RESP_DISTRESS,0.036
 OPD-REO6KNLJ,2,Emergency/Casualty,,0.024
 OPD-LVQ4NVER,3,Paediatrics,,0.989
 OPD-SOZPEHAA,4,General Medicine,,0.35
@@ -8390,7 +8390,7 @@ OPD-PL2NWWKB,3,General Medicine,,0.996
 OPD-QKMKHT4V,4,Dental,,0.83
 OPD-E0ZEUD5Q,4,General Medicine,,0.394
 OPD-SMQ6V0HR,4,Paediatrics,,0.819
-OPD-2CM7WCVH,ABSTAIN,,,0.3
+OPD-2CM7WCVH,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-9GOHZAG5,4,Orthopaedics,,0.617
 OPD-KAV3YNGS,3,Pulmonology/Chest & TB,,0.915
 OPD-O94SCPHA,5,Dental,,0.999
@@ -8437,7 +8437,7 @@ OPD-YG0DJMJK,4,General Medicine,,0.868
 OPD-89XRMVO0,3,General Surgery,RF_ACUTE_ABDOMEN,0.976
 OPD-8ELFLTAS,4,General Medicine,,0.341
 OPD-I2UGI0M5,4,Obstetrics & Gynaecology,,0.322
-OPD-SZU8GSEX,2,Emergency/Casualty,,0.029
+OPD-SZU8GSEX,2,Emergency/Casualty,RF_RESP_DISTRESS,0.029
 OPD-I39PX4KA,2,Emergency/Casualty,,0.01
 OPD-2YZYA8TM,4,General Medicine,,0.43
 OPD-QPZNUGBU,4,General Medicine,,0.844
@@ -8476,7 +8476,7 @@ OPD-7VAM1IBE,4,General Medicine,,0.416
 OPD-941L2CED,4,Orthopaedics,,0.639
 OPD-HL425JPG,2,Emergency/Casualty,,0.023
 OPD-COZ11102,4,General Medicine,,0.351
-OPD-DV9OZUOA,2,Emergency/Casualty,,0.022
+OPD-DV9OZUOA,2,Emergency/Casualty,RF_RESP_DISTRESS,0.022
 OPD-4U0AVA6K,3,General Medicine,,0.997
 OPD-PQ9K1PIT,4,General Medicine,,0.94
 OPD-1BIC323J,4,General Medicine,,0.579
@@ -8499,9 +8499,9 @@ OPD-0DJQJ0AG,4,General Medicine,,0.833
 OPD-0LCKGM6W,4,General Medicine,,0.489
 OPD-O4QMCNO9,4,General Medicine,,0.744
 OPD-XSJR2CUI,ABSTAIN,,,0.3
-OPD-RQ64Y995,2,Emergency/Casualty,,0.024
+OPD-RQ64Y995,2,Emergency/Casualty,RF_RESP_DISTRESS,0.024
 OPD-K1ODOZ5P,4,General Medicine,,0.338
-OPD-CXLRZYRG,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC,0.453
+OPD-CXLRZYRG,2,Emergency/Casualty,RF_CHEST_PAIN_CARDIAC;RF_RESP_DISTRESS,0.453
 OPD-VI8W5LY2,4,Psychiatry,,0.628
 OPD-B2Z36L1N,4,General Medicine,,0.513
 OPD-AQVCNVO2,4,Dental,,0.348
@@ -8568,7 +8568,7 @@ OPD-AOUHGY00,3,General Medicine,,0.996
 OPD-JXZ8076V,4,General Surgery,,0.691
 OPD-FCA8CZK6,2,General Medicine,,0.089
 OPD-XP0YC2YD,4,Orthopaedics,,0.367
-OPD-NGKJ6RYT,2,Emergency/Casualty,,0.049
+OPD-NGKJ6RYT,2,Emergency/Casualty,RF_RESP_DISTRESS,0.049
 OPD-K7FPLXOS,4,Paediatrics,,0.94
 OPD-0Q1Y98TK,4,Orthopaedics,,0.694
 OPD-LTJCKD10,4,General Medicine,,0.808
@@ -8593,9 +8593,9 @@ OPD-SL53M3UK,4,Orthopaedics,RF_EYE_EMERGENCY,0.319
 OPD-R0QS9RQJ,4,General Medicine,,0.434
 OPD-YB8K1ASB,4,General Medicine,,0.731
 OPD-043KHLZG,2,Emergency/Casualty,,0.041
-OPD-RXQN7THK,2,Emergency/Casualty,,0.292
-OPD-9TL6KJJ0,2,Emergency/Casualty,,0.119
-OPD-S17NUIJF,2,Emergency/Casualty,,0.058
+OPD-RXQN7THK,2,Emergency/Casualty,RF_RESP_DISTRESS,0.292
+OPD-9TL6KJJ0,2,Emergency/Casualty,RF_SEVERE_BLEEDING,0.119
+OPD-S17NUIJF,2,Emergency/Casualty,RF_RESP_DISTRESS,0.058
 OPD-RHWW4W2A,4,General Medicine,,0.784
 OPD-FHTIHGQK,4,General Medicine,,0.677
 OPD-TVZWE6Q8,2,Emergency/Casualty,,0.009
@@ -8636,7 +8636,7 @@ OPD-CEA6TTN4,4,General Medicine,,0.363
 OPD-85IJI1R3,4,General Medicine,,0.69
 OPD-FJKRIV86,4,Obstetrics & Gynaecology,,0.271
 OPD-WFQ4W07C,4,General Medicine,,0.614
-OPD-HK4YK7ZE,ABSTAIN,,,0.3
+OPD-HK4YK7ZE,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-I2SR83QF,3,Pulmonology/Chest & TB,,0.848
 OPD-MCCHJLPE,4,General Medicine,,0.422
 OPD-PSPZV88J,4,General Medicine,,0.948
@@ -8665,14 +8665,14 @@ OPD-1S1C9OIX,2,General Medicine,RF_SEVERE_BLEEDING,0.093
 OPD-JDWXWUOH,3,General Medicine,,0.991
 OPD-S72PNSJI,5,Paediatrics,,0.707
 OPD-AHCJRZQ5,4,Psychiatry,,0.711
-OPD-8AO3R4OP,ABSTAIN,,,0.3
+OPD-8AO3R4OP,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-XGLQUNZW,4,ENT,,0.458
 OPD-8GTWWH4A,4,General Medicine,,0.645
 OPD-TZ089A2T,2,Emergency/Casualty,,0.018
 OPD-409M9ICI,3,General Medicine,,0.991
 OPD-DD6SUXT9,2,General Medicine,,0.219
 OPD-USWQ4710,4,Obstetrics & Gynaecology,,0.352
-OPD-FOFU5OAF,2,Emergency/Casualty,,0.113
+OPD-FOFU5OAF,2,Emergency/Casualty,RF_RESP_DISTRESS,0.113
 OPD-DIE4XHCO,5,Dermatology,,0.997
 OPD-5AUQSCEG,4,General Medicine,,0.923
 OPD-1A4IOH5K,4,Orthopaedics,,0.344
@@ -8695,7 +8695,7 @@ OPD-UTNS3NU4,4,ENT,,0.381
 OPD-CJ1F1AMM,4,General Medicine,,0.479
 OPD-WGQ20I73,2,Emergency/Casualty,,0.995
 OPD-TYMEYHDY,2,Emergency/Casualty,,0.982
-OPD-FO43WWZW,ABSTAIN,,,0.3
+OPD-FO43WWZW,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-16S1IIN7,2,Emergency/Casualty,,0.053
 OPD-QS8BUBYN,4,General Medicine,,0.424
 OPD-LQVM7J6F,3,Paediatrics,,0.792
@@ -8709,7 +8709,7 @@ OPD-RW2J2WLE,2,General Medicine,,0.214
 OPD-GQ4TDVIA,4,Ophthalmology,,0.32
 OPD-B2GLKQAV,4,General Medicine,,0.331
 OPD-QI3S5A74,4,General Medicine,,0.802
-OPD-BGJ4FK7B,3,Pulmonology/Chest & TB,,0.952
+OPD-BGJ4FK7B,3,Pulmonology/Chest & TB,RF_SEVERE_BLEEDING,0.952
 OPD-1EMYQ6NH,4,General Medicine,,0.921
 OPD-6GEFR2X2,5,Obstetrics & Gynaecology,,0.718
 OPD-P1CB94OR,5,General Medicine,,0.704
@@ -8717,7 +8717,7 @@ OPD-MGGYQ3XS,2,General Medicine,,0.396
 OPD-RLHHIXN5,4,General Medicine,,0.954
 OPD-BHX4EN2L,4,General Medicine,,0.98
 OPD-Q9WSUON8,2,Emergency/Casualty,,0.466
-OPD-GCQYW7HX,2,Emergency/Casualty,,0.378
+OPD-GCQYW7HX,2,Emergency/Casualty,RF_RESP_DISTRESS,0.378
 OPD-EOYM16TV,5,Ophthalmology,,0.891
 OPD-KVVA8UT4,4,General Medicine,,0.34
 OPD-GSTNMRN4,4,General Medicine,,0.786
@@ -8753,7 +8753,7 @@ OPD-VK4UWRT3,4,General Medicine,,0.369
 OPD-6LW2643I,ABSTAIN,,,0.3
 OPD-ZA2V4ARM,4,General Medicine,,0.775
 OPD-CKN2REEO,ABSTAIN,,,0.3
-OPD-1KV8UHK2,ABSTAIN,,,0.3
+OPD-1KV8UHK2,ABSTAIN,,RF_RESP_DISTRESS,0.3
 OPD-ZWQNP23R,4,General Medicine,,0.333
 OPD-O5A8A38F,4,Orthopaedics,,0.475
 OPD-IUCGCC0U,4,Orthopaedics,,0.536
@@ -8793,7 +8793,7 @@ OPD-8EDXEDBA,4,General Surgery,,0.959
 OPD-BGRHV4CK,3,General Medicine,,0.996
 OPD-QOO6H4SZ,4,Psychiatry,,0.765
 OPD-R248DEI9,2,Emergency/Casualty,,0.018
-OPD-QYKI1J9C,2,Emergency/Casualty,,0.009
+OPD-QYKI1J9C,2,Emergency/Casualty,RF_RESP_DISTRESS,0.009
 OPD-S4POGO5U,4,Paediatrics,,0.471
 OPD-SGWG4S7C,4,General Medicine,,0.838
 OPD-F9A0LTTD,3,General Medicine,,0.996
@@ -8818,7 +8818,7 @@ OPD-BVISN3GM,4,Paediatrics,,0.733
 OPD-U9W1F3J5,5,General Medicine,,0.658
 OPD-87S8WTFK,2,Emergency/Casualty,,0.146
 OPD-O4KSRTUU,4,Orthopaedics,,0.33
-OPD-43KUSZPU,2,Emergency/Casualty,,0.013
+OPD-43KUSZPU,2,Emergency/Casualty,RF_RESP_DISTRESS,0.013
 OPD-YJIATB7K,5,Ophthalmology,,0.694
 OPD-E6CUFK4H,4,General Medicine,,0.362
 OPD-CM3MNCZJ,5,Obstetrics & Gynaecology,,0.901
@@ -8827,14 +8827,14 @@ OPD-89KDDCKR,4,General Medicine,,0.601
 OPD-B2OEWNQL,3,Pulmonology/Chest & TB,,0.843
 OPD-9CHQWW91,4,General Medicine,,0.431
 OPD-57CZH22W,4,General Medicine,,0.839
-OPD-G488NNVU,2,Emergency/Casualty,RF_ALTERED_SENSORIUM,0.75
+OPD-G488NNVU,2,Emergency/Casualty,,0.75
 OPD-IJM8QCXJ,4,ENT,,0.508
 OPD-YIZN7DIV,ABSTAIN,,,0.3
 OPD-DSJC2QUP,4,General Medicine,,0.75
 OPD-CDRU6HLW,5,Obstetrics & Gynaecology,,0.954
 OPD-9YGMJVZ7,4,Ophthalmology,,0.336
 OPD-WZV527CA,4,Paediatrics,,0.815
-OPD-G57VRPF7,2,Emergency/Casualty,,0.086
+OPD-G57VRPF7,2,Emergency/Casualty,RF_RESP_DISTRESS,0.086
 OPD-HMAYJ3YG,4,General Medicine,,0.52
 OPD-DFHMWA17,5,Dermatology,,0.938
 OPD-MHZTVI1F,2,Emergency/Casualty,,0.181
@@ -8842,7 +8842,7 @@ OPD-NDFNL7KK,4,Orthopaedics,,0.677
 OPD-J3V3OD69,4,General Medicine,,0.387
 OPD-FGNEDPJV,4,General Medicine,,0.809
 OPD-OMEFQEKA,4,General Medicine,,0.791
-OPD-17AENSIH,2,Emergency/Casualty,,0.012
+OPD-17AENSIH,2,Emergency/Casualty,RF_RESP_DISTRESS,0.012
 OPD-BEHYYZLU,3,Pulmonology/Chest & TB,,0.018
 OPD-Z0XUDSCV,4,General Medicine,,0.626
 OPD-D5CSOTA2,4,General Medicine,,0.324
@@ -8850,7 +8850,7 @@ OPD-CQ7BRFQU,4,General Surgery,,0.371
 OPD-FEAXFY4N,2,General Surgery,,0.087
 OPD-MG9GRBJK,4,Paediatrics,,0.84
 OPD-7L1D0G4L,4,General Medicine,,0.929
-OPD-7GBDXS2T,2,Emergency/Casualty,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.139
+OPD-7GBDXS2T,2,Emergency/Casualty,RF_SEVERE_BLEEDING;RF_TRAUMA_MAJOR,0.48
 OPD-4IHY35GD,4,General Medicine,,0.929
 OPD-JINLM8X0,3,Paediatrics,,0.996
 OPD-LQ2HBQ56,2,Emergency/Casualty,,0.013
@@ -8863,7 +8863,7 @@ OPD-FLRFZFJO,ABSTAIN,,,0.3
 OPD-7VK6VURT,ABSTAIN,,,0.3
 OPD-FQZHXZ3Q,4,Dental,,0.235
 OPD-MLPVUGRP,4,Orthopaedics,,0.85
-OPD-S2VF10Q5,2,Emergency/Casualty,,0.027
+OPD-S2VF10Q5,2,Emergency/Casualty,RF_RESP_DISTRESS,0.027
 OPD-ZBMOV0E5,2,Emergency/Casualty,,0.161
 OPD-F6GFG9PM,2,General Surgery,,0.06
 OPD-6THZHR6H,2,General Surgery,,0.177

@@ -31,6 +31,7 @@ import { StaffLoginPage } from './pages/StaffLoginPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { FAQsPage } from './pages/FAQsPage';
+import { PreArrivalPage, PreArrivalStatusPage } from './pages/PreArrivalPage';
 import { DriverPage } from './pages/DriverPage';
 import { AmbulancesPage } from './pages/AmbulancesPage';
 import { PatientDetailPage } from './pages/PatientDetailPage';
@@ -52,6 +53,8 @@ import { SettingsPage }         from './components/views/SettingsPage';
 import { Section8RulesPage }    from './components/views/Section8RulesPage';
 import { MetricsPage }          from './components/views/MetricsPage';
 import { ArrivalLogsPage }      from './components/views/ArrivalLogsPage';
+import { AlertsPage }           from './components/views/AlertsPage';
+import { WaitingDisplayPage }   from './components/views/WaitingDisplayPage';
 import { TransfersPage }        from './components/views/TransfersPage';
 
 export default function App() {
@@ -72,6 +75,8 @@ export default function App() {
                       <Route path="about"               element={<AboutPage />} />
                       <Route path="contact"             element={<ContactPage />} />
                       <Route path="faqs"                element={<FAQsPage />} />
+                      <Route path="arriving"            element={<PreArrivalPage />} />
+                      <Route path="arriving/status/:code" element={<PreArrivalStatusPage />} />
                     </Route>
 
                     {/* ── Standalone (no layout) ─────────────────────── */}
@@ -79,6 +84,9 @@ export default function App() {
                     <Route path="403"         element={<ForbiddenPage />} />
                     <Route path="offline"     element={<OfflinePage />} />
                     <Route path="driver/:token" element={<DriverPage />} />
+
+                    {/* Full-screen token board: tokens only, opened by signed-in staff */}
+                    <Route path="staff/display" element={<ProtectedRoute><WaitingDisplayPage /></ProtectedRoute>} />
 
                     {/* ── Staff portal (ProtectedRoute + StaffLayout) ─── */}
                     <Route
@@ -97,6 +105,7 @@ export default function App() {
                       <Route path="triage"              element={<TriagePage />} />
                       <Route path="bed-board"           element={<RealtimeBedBoardPage />} />
                       <Route path="queues"              element={<RealtimeQueuePage />} />
+                      <Route path="alerts"              element={<AlertsPage />} />
                       <Route path="ambulances"          element={<AmbulancesPage />} />
                       <Route path="analytics"           element={<AnalyticsPage />} />
                       <Route path="audit-log"           element={<AuditLogPage />} />

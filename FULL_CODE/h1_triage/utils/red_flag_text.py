@@ -7,7 +7,12 @@ import pandas as pd
 
 from .keywords import RF_KEYWORDS
 from .text_features import extract
+from .red_flags import evaluate_red_flags
 from .vitals import _age_years, clean
+
+SAFETY_KEYWORD_UNION_CODES = {
+    "RF_RESP_DISTRESS", "RF_POISONING", "RF_SEVERE_BLEEDING",
+}
 
 
 def _text(value: Any) -> str:
@@ -41,6 +46,9 @@ def keyword_flags(row: Mapping[str, Any]) -> set[str]:
     complaint = _text(row.get("chief_complaint")).lower().strip()
     fired = {code for code, keywords in RF_KEYWORDS.items()
              if any(keyword in complaint for keyword in keywords)}
+    # Use the negation-aware shared feature rules for these safety unions; the
+    # baseline substring dictionary would flag phrases such as "no pesticide".
+    fired.difference_update(SAFETY_KEYWORD_UNION_CODES)
 
     age = _age_years(row.get("age_years"), row.get("age_months"))
     cv = clean(
@@ -52,6 +60,21 @@ def keyword_flags(row: Mapping[str, Any]) -> set[str]:
     )
     if age < 0.25 and cv.temp is not None and cv.temp >= 38.0:
         fired.add("RF_HIGH_FEVER_INFANT")
+    # These primer-critical cues use the deterministic, negation-aware rules
+    # as a union with the classifier. A per-code model threshold must not hide
+    # severe breathing, poisoning, or uncontrolled bleeding language.
+    rule_features = extract(
+        chief_complaint=complaint,
+        known_conditions=_text(row.get("known_conditions")),
+        current_medications=_text(row.get("current_medications")),
+        age_years=age,
+        age_months=row.get("age_months"),
+        sex=_text(row.get("sex")),
+        pregnant=_text(row.get("pregnant")),
+    )
+    fired.update(set(evaluate_red_flags(
+        rule_features, cv, age, sex=_text(row.get("sex")), pregnant=_text(row.get("pregnant"))
+    )) & SAFETY_KEYWORD_UNION_CODES)
     return fired
 
 
@@ -64,6 +87,7 @@ def _symptom_gate(row: Mapping[str, Any], code: str) -> bool:
     feature = {
         "RF_RESP_DISTRESS": "rf_resp_distress",
         "RF_ECLAMPSIA_SIGNS": "rf_eclampsia_signs",
+        "RF_ALTERED_SENSORIUM": "rf_altered_sensorium",
     }.get(code)
     if feature is None:
         return True
@@ -100,11 +124,13 @@ def apply_red_flag_policies(frame: pd.DataFrame, bundle: Mapping[str, Any]) -> l
             hits = kw_hits
         else:
             hits = [False] * len(frame)
-        if code in {"RF_RESP_DISTRESS", "RF_ECLAMPSIA_SIGNS"}:
+        if code in {"RF_RESP_DISTRESS", "RF_ECLAMPSIA_SIGNS", "RF_ALTERED_SENSORIUM"}:
             records = frame.to_dict(orient="records")
             hits = [bool(hit) and _symptom_gate(records[i], code)
                     for i, hit in enumerate(hits)]
         for i, hit in enumerate(hits):
             if hit:
                 output[i].add(code)
+    for index, keyword_hits in enumerate(keywords):
+        output[index].update(keyword_hits & SAFETY_KEYWORD_UNION_CODES)
     return [sorted(row) for row in output]

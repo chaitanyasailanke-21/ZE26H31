@@ -48,6 +48,8 @@ function clearCachedAppData() {
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
+  // Older versions saved searched patient names in this browser.
+  useEffect(() => { localStorage.removeItem('gh-recent-searches'); }, []);
   const [isLoading, setIsLoading] = useState(true);
   const [signedOutMessage, setSignedOutMessage] = useState<string | null>(null);
   const [idleWarningSeconds, setIdleWarningSeconds] = useState<number | null>(null);

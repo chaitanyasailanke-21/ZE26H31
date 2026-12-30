@@ -36,3 +36,12 @@ def test_demo_api_returns_live_section8_rule_ids_for_critical_vitals():
     if result["level"] == "ABSTAIN":
         assert result["department"] == ""
     assert "SPO2_CRITICAL_85" in result["vitalRules"]
+
+
+def test_model_flags_do_not_relabel_negated_or_historical_unconsciousness():
+    result = predict_payload({
+        "visitId": "SYNTHETIC-DEMO-NEGATION",
+        "ageYears": 35,
+        "complaint": "not unconscious; history of pesticide ingestion years ago",
+    })
+    assert "RF_ALTERED_SENSORIUM" not in result["redFlags"]

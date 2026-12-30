@@ -40,6 +40,10 @@ describe('fair queue ordering', () => {
     expect(level5CalledAt).toBeLessThanOrEqual(60);
   });
 
+  it('orders ABSTAIN and untriaged visits with Level 2, not as routine', () => {
+    expect([null, '', 'ABSTAIN', '9'].map(level => waitCapMinutes(level))).toEqual([10, 10, 10, 10]);
+  });
+
   it('rejects admin wait caps above 60 minutes', () => {
     expect(validateWaitCaps(DEFAULT_WAIT_CAPS)).toBe(true);
     expect(validateWaitCaps({ ...DEFAULT_WAIT_CAPS, level3: 61 })).toBe(false);

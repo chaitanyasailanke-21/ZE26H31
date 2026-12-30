@@ -24,6 +24,12 @@ import { HOSPITAL_METRICS_BASELINE } from '../data/mockData';
 import type { TriageRawResult } from '../triage/intake';
 import { useAuth } from './AuthContext';
 import { requireLocalApi, localApi } from '../lib/localApi';
+import { toPatient, toQueueItem, type VisitRow } from '../services/visitMapping';
+import { deriveAlerts, type AlertBedRow, type AlertStateRow, type AlertTransferRow } from '../services/alerts';
+import { DEFAULT_WAIT_CAPS, validateWaitCaps, type QueueWaitCaps } from '../triage/queueOrder';
+
+/** How often staff pages re-read the local database. */
+const REFRESH_INTERVAL_MS = 10_000;
 
 interface HospitalContextType {
   activeRole: UserRole;
@@ -52,7 +58,7 @@ interface HospitalContextType {
   // Actions
   updateBedStatus: (bedId: string, status: BedStatus) => void;
   reserveBed: (bedId: string, patientName: string) => void;
-  reviewTriage: (patientId: string, decision: 'confirm' | 'override', overridePriority?: AcuityPriority, reason?: string) => void;
+  reviewTriage: (patientId: string, decision: 'confirm' | 'override', overridePriority?: AcuityPriority, reason?: string) => Promise<AcuityPriority>;
   submitNewTriageCase: (data: {
     name: string;
     age: number;
@@ -90,10 +96,11 @@ interface HospitalContextType {
   addQueueItem: (data: { queueType: QueueType; patientName: string; priority: AcuityPriority; station?: string }) => void;
   updateQueueItemAction: (queueId: string, action: 'call_next' | 'in_progress' | 'complete' | 'cancel') => void;
   advanceLabSampleStage: (sampleId: string, nextStage: LabStage) => void;
-  acknowledgeAlert: (alertId: string) => void;
-  assignAlert: (alertId: string, role: UserRole) => void;
-  resolveAlert: (alertId: string) => void;
-  markTriageReviewStatus: (patientId: string, status: 'Clinician Confirmed' | 'Needs Clinician Review' | 'Pending Review', notes?: string) => void;
+  acknowledgeAlert: (alertId: string) => Promise<void>;
+  assignAlert: (alertId: string, role: UserRole) => Promise<void>;
+  alertsError: string | null;
+  resolveAlert: (alertId: string) => Promise<void>;
+  flagForClinicianReview: (patientId: string, reason: string) => Promise<void>;
   
   // Notification Toasts
   toasts: ToastNotification[];
@@ -113,7 +120,7 @@ interface HospitalContextType {
     error?: string;
   };
   isLoadingPatients: boolean;
-  refreshPatients: () => Promise<void>;
+  refreshPatients: (quiet?: boolean) => Promise<void>;
 
   // Bed Management Service API state
   bedSourceMeta: {
@@ -123,7 +130,7 @@ interface HospitalContextType {
     error?: string;
   };
   isLoadingBeds: boolean;
-  refreshBeds: () => Promise<void>;
+  refreshBeds: (quiet?: boolean) => Promise<void>;
 
   // Queue & Lab Pipeline Service API state
   queueSourceMeta: {
@@ -133,7 +140,7 @@ interface HospitalContextType {
     error?: string;
   };
   isLoadingQueues: boolean;
-  refreshQueues: () => Promise<void>;
+  refreshQueues: (quiet?: boolean) => Promise<void>;
 
   // Mobile navigation
   mobileSidebarOpen: boolean;
@@ -176,6 +183,7 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
   const [labSamples, setLabSamples] = useState<LabSample[]>([]);
   const [transfers, setTransfers] = useState<TransferRequest[]>([]);
   const [alerts, setAlerts] = useState<HospitalAlert[]>([]);
+  const [alertsError, setAlertsError] = useState<string | null>(null);
   const [partnerHospitals, setPartnerHospitals] = useState<PartnerHospital[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
   
@@ -204,20 +212,15 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
   });
   const [isLoadingPatients, setIsLoadingPatients] = useState<boolean>(false);
 
-  const refreshPatients = async () => {
-    setIsLoadingPatients(true);
+  const refreshPatients = async (quiet = false) => {
+    if (!quiet) setIsLoadingPatients(true);
     try {
       const { data, error } = await requireLocalApi().from('visits').select('*').order('created_at', { ascending: false });
       if (error) throw error;
-      setPatients((data ?? []).map((row: Record<string, any>) => ({
-        id: row.id, mrn: row.id, name: row.display_name || 'Name not recorded', age: row.age_years ?? 0,
-        gender: row.sex === 'F' ? 'Female' : row.sex === 'M' ? 'Male' : 'Other',
-        department: row.department || 'Emergency', arrivalTime: row.created_at, chiefComplaint: row.complaint || '',
-        vitals: row.vitals || {}, acuityPriority: Number(String(row.level || '3').replace(/\D/g, '')) || 3,
-        status: row.stage === 'waiting' ? 'Waiting Triage' : 'Triaged', triageNotes: '',
-        knownConditions: row.known_conditions ? [row.known_conditions] : [], currentMedicines: [],
-        clinicianReviewStatus: 'Pending Review', journey: [],
-      } as Patient)));
+      setPatients(previous => {
+        const known = new Map(previous.map(patient => [patient.id, patient]));
+        return ((data ?? []) as VisitRow[]).map(row => toPatient(row, known.get(row.id)));
+      });
       setPatientSourceMeta({
         source: 'live_backend', timestamp: new Date().toISOString(), isLive: true,
       });
@@ -241,8 +244,8 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
   });
   const [isLoadingBeds, setIsLoadingBeds] = useState<boolean>(false);
 
-  const refreshBeds = async () => {
-    setIsLoadingBeds(true);
+  const refreshBeds = async (quiet = false) => {
+    if (!quiet) setIsLoadingBeds(true);
     try {
       const { data, error } = await requireLocalApi().from('beds').select('*').order('ward').order('label');
       if (error) throw error;
@@ -274,18 +277,12 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
   });
   const [isLoadingQueues, setIsLoadingQueues] = useState<boolean>(false);
 
-  const refreshQueues = async () => {
-    setIsLoadingQueues(true);
+  const refreshQueues = async (quiet = false) => {
+    if (!quiet) setIsLoadingQueues(true);
     try {
       const { data, error } = await requireLocalApi().from('visits').select('*').order('created_at', { ascending: true });
       if (error) throw error;
-      setQueues((data ?? []).map((row: Record<string, any>) => ({
-        id: row.id, token: row.id.slice(0, 8), queueType: 'OPD', patientId: row.id,
-        patientName: row.display_name || 'Name not recorded', priority: Number(String(row.level || '3').replace(/\D/g, '')) || 3,
-        arrivalTime: row.created_at, stage: row.stage === 'called' || row.stage === 'with_doctor' ? 'In Consultation' : row.stage === 'completed' ? 'Completed' : 'Waiting Call',
-        estimatedWaitMins: 0, assignedDoctorOrStation: row.department || 'Triage',
-        status: row.stage === 'completed' ? 'Completed' : 'Active',
-      } as QueueItem)));
+      setQueues(((data ?? []) as VisitRow[]).map(toQueueItem));
       setLabSamples([]);
       setQueueSourceMeta({ source: 'live_backend', timestamp: new Date().toISOString(), isLive: true });
     } catch (err: unknown) {
@@ -296,11 +293,47 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
   };
 
+  const refreshAlerts = async () => {
+    const client = requireLocalApi();
+    const [visitResult, bedResult, transferResult, capResult, stateResult] = await Promise.all([
+      client.from('visits').select('id,visit_code,created_at,level,stage,reasons'),
+      client.from('beds').select('id,care_level,enabled,status,held_until'),
+      client.from('transfer_requests').select('id,reference_no,status,created_at'),
+      client.from('settings').select('value').eq('key', 'queue_wait_caps').maybeSingle(),
+      client.rpc('list_alert_states'),
+    ]);
+    if ([visitResult, bedResult, transferResult, capResult, stateResult].some(result => result.error)) {
+      // Do not show an empty list: staff could read it as "no alerts".
+      setAlertsError('Alerts could not be updated. Check the queue and bed board directly.');
+      return;
+    }
+    const savedCaps = { ...DEFAULT_WAIT_CAPS, ...((capResult.data?.value ?? {}) as Partial<QueueWaitCaps>) };
+    setAlerts(deriveAlerts({
+      visits: (visitResult.data ?? []) as VisitRow[],
+      beds: (bedResult.data ?? []) as AlertBedRow[],
+      transfers: (transferResult.data ?? []) as AlertTransferRow[],
+      states: (stateResult.data ?? []) as AlertStateRow[],
+      caps: validateWaitCaps(savedCaps) ? savedCaps : DEFAULT_WAIT_CAPS,
+      now: Date.now(),
+    }));
+    setAlertsError(null);
+  };
+
   useEffect(() => {
-    if (!isAuthenticated) return;
-    refreshPatients();
-    refreshBeds();
-    refreshQueues();
+    if (!isAuthenticated) {
+      // The next person to sign in must not see the previous session's records.
+      setPatients([]); setBeds([]); setQueues([]); setAlerts([]); setAlertsError(null); setSelectedPatientId(null);
+      return;
+    }
+    const refreshAll = (quiet: boolean) => {
+      void refreshPatients(quiet);
+      void refreshBeds(quiet);
+      void refreshQueues(quiet);
+      void refreshAlerts();
+    };
+    refreshAll(false);
+    const timer = window.setInterval(() => refreshAll(true), REFRESH_INTERVAL_MS);
+    return () => window.clearInterval(timer);
   }, [isAuthenticated]);
 
   const selectedPatient = patients.find(p => p.id === selectedPatientId) || null;
@@ -404,27 +437,39 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
     if (localApi) void localApi.rpc('hold_bed', { p_bed: bedId, p_name: patientName });
   };
 
-  const reviewTriage = (
+  const reviewTriage = async (
     patientId: string,
     decision: 'confirm' | 'override',
     overridePriority?: AcuityPriority,
     reason?: string
-  ) => {
+  ): Promise<AcuityPriority> => {
     const savedReason =
       (reason ?? '').trim() ||
       (decision === 'confirm'
         ? 'Nurse verified advisory priority, red flags, and department routing'
         : 'Clinician clinical assessment override');
 
-    let resultingPriority: AcuityPriority = overridePriority ?? 3;
+    const existingPatient = patients.find(patient => patient.id === patientId);
+    if (!existingPatient) throw new Error('The patient record is no longer available. Refresh the queue and retry.');
+    const resultingPriority: AcuityPriority = decision === 'override' && overridePriority
+      ? overridePriority
+      : existingPatient.acuityPriority;
+
+    const { error } = await requireLocalApi().rpc('review_triage', {
+      p_visit: patientId,
+      p_decision: decision,
+      p_level: resultingPriority,
+      p_reason: savedReason,
+    });
+    if (error) throw new Error(`Could not save the nurse review: ${error.message}`);
 
     setPatients(prev => prev.map(p => {
       if (p.id === patientId) {
         const finalPriority = decision === 'override' && overridePriority ? overridePriority : p.acuityPriority;
-        resultingPriority = finalPriority;
         return {
           ...p,
           acuityPriority: finalPriority,
+          triageSnapshot: p.triageSnapshot && { ...p.triageSnapshot, abstained: false },
           clinicianReviewStatus: decision === 'confirm' ? 'Clinician Confirmed' : 'Clinician Overridden',
           triageDecisionReason: savedReason,
           clinicianOverrideReason: decision === 'override' ? savedReason : undefined,
@@ -451,17 +496,6 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
       return p;
     }));
 
-    if (localApi) {
-      const nextLevel = decision === 'override' && overridePriority ? String(overridePriority) : String(resultingPriority);
-      void localApi.from('visits').update({
-        level: nextLevel, overridden: decision === 'override', override_reason: decision === 'override' ? savedReason : null,
-      }).eq('id', patientId);
-      void localApi.from('audit_log').insert({
-        actor_name: actorLabel, action: decision === 'override' ? 'triage_override' : 'triage_accepted', target: patientId,
-        details: { level: nextLevel, reason: savedReason },
-      });
-    }
-
     if (decision === 'confirm') {
       logAction(
         'Clinician Confirmation',
@@ -477,6 +511,8 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
       );
       notify('Triage Priority Overridden', `Acuity set to P${overridePriority}: ${savedReason}`, 'warning');
     }
+    void refreshAlerts();
+    return resultingPriority;
   };
 
   const submitNewTriageCase = async (data: {
@@ -629,8 +665,8 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
 
     // Add to Queue
     const newQueueItem: QueueItem = {
-      id: `q-${Date.now()}`,
-      token: data.department === 'Emergency' ? `EMG-${Math.floor(100 + Math.random() * 900)}` : `OPD-${Math.floor(200 + Math.random() * 800)}`,
+      id: newId,
+      token: `T-${newMrn.slice(-4)}`,
       queueType: 'OPD',
       patientId: newId,
       patientName: data.name,
@@ -822,70 +858,29 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   };
 
-  const acknowledgeAlert = (alertId: string) => {
-    setAlerts(prev => prev.map(a => {
-      if (a.id === alertId) {
-        return { ...a, acknowledged: true, acknowledgedBy: `${activeRole} (Active Session)` };
-      }
-      return a;
-    }));
-    logAction('Alert Acknowledged', `Alert ID ${alertId} acknowledged`, { referenceId: alertId });
-    notify('Alert Acknowledged', `Incident acknowledged by ${activeRole}`, 'warning');
+  const saveAlertAction = async (alertId: string, action: 'acknowledge' | 'assign' | 'resolve', role?: UserRole) => {
+    const { error } = await requireLocalApi().rpc('set_alert_state', { p_alert: alertId, p_action: action, p_role: role ?? null });
+    if (error) {
+      notify('Alert was not updated', 'The change was not saved. Check the local service and try again.', 'error');
+      return;
+    }
+    await refreshAlerts();
+    if (action === 'resolve') notify('Alert resolved', 'The action was saved in the audit log.', 'success');
+    else notify(action === 'assign' ? `Alert assigned to ${role}` : 'Alert acknowledged', undefined, 'info');
   };
+  const acknowledgeAlert = (alertId: string) => saveAlertAction(alertId, 'acknowledge');
+  const assignAlert = (alertId: string, role: UserRole) => saveAlertAction(alertId, 'assign', role);
+  const resolveAlert = (alertId: string) => saveAlertAction(alertId, 'resolve');
 
-  const assignAlert = (alertId: string, role: UserRole) => {
-    setAlerts(prev => prev.map(a => {
-      if (a.id === alertId) {
-        return { ...a, assignedRole: role };
-      }
-      return a;
-    }));
-    logAction('Alert Assigned', `Alert ID ${alertId} reassigned to ${role}`, { referenceId: alertId });
-    notify('Alert Assigned', `Incident assigned to ${role}`, 'info');
-  };
-
-  const resolveAlert = (alertId: string) => {
-    setAlerts(prev => prev.map(a => {
-      if (a.id === alertId) {
-        return { ...a, resolved: true };
-      }
-      return a;
-    }));
-    notify('Alert Resolved', 'System operational parameter restored to normal', 'success');
-  };
-
-  const markTriageReviewStatus = (
-    patientId: string, 
-    status: 'Clinician Confirmed' | 'Needs Clinician Review' | 'Pending Review',
-    notes?: string
-  ) => {
-    setPatients(prev => prev.map(p => {
-      if (p.id === patientId) {
-        const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        return {
-          ...p,
-          clinicianReviewStatus: status,
-          reviewedBy: status === 'Clinician Confirmed' ? `${activeRole} (Signed-Off)` : p.reviewedBy,
-          reviewedAt: status === 'Clinician Confirmed' ? timeNow : p.reviewedAt,
-          journey: [
-            ...p.journey,
-            {
-              id: `j-${Date.now()}`,
-              timestamp: timeNow,
-              stage: 'Triage',
-              location: 'Triage Suite',
-              performer: `${activeRole}`,
-              notes: notes || `Clinician review status marked as: "${status}"`,
-              completed: status === 'Clinician Confirmed',
-            }
-          ]
-        };
-      }
-      return p;
-    }));
-
-    logAction('Clinician Confirmation', `Patient ${patientId} triage status updated to "${status}". ${notes || ''}`, { patientId });
-    notify('Triage Status Updated', `Patient triage status set to "${status}"`, status === 'Clinician Confirmed' ? 'success' : 'info');
+  const flagForClinicianReview = async (patientId: string, reason: string): Promise<void> => {
+    const patient = patients.find(item => item.id === patientId);
+    if (!patient) throw new Error('The patient record is no longer available. Refresh and retry.');
+    const { error } = await requireLocalApi().rpc('review_triage', {
+      p_visit: patientId, p_decision: 'flag', p_level: patient.acuityPriority, p_reason: reason,
+    });
+    if (error) throw new Error(`Could not flag this visit: ${error.message}`);
+    setPatients(prev => prev.map(item => item.id === patientId ? { ...item, clinicianReviewStatus: 'Needs Clinician Review' } : item));
+    notify('Flagged for clinician review', undefined, 'info');
   };
 
   return (
@@ -904,6 +899,7 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
         labSamples,
         transfers,
         alerts,
+        alertsError,
         partnerHospitals,
         auditLogs,
         selectedPatientId,
@@ -922,7 +918,7 @@ export const HospitalProvider: React.FC<{ children: ReactNode }> = ({ children }
         acknowledgeAlert,
         assignAlert,
         resolveAlert,
-        markTriageReviewStatus,
+        flagForClinicianReview,
         toasts,
         dismissToast,
         notify,

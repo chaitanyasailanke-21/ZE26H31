@@ -1,0 +1,28 @@
+{
+  "release_status": "CANDIDATE_NOT_FROZEN",
+  "created_utc": "2026-12-19T04:41:26.141727+00:00",
+  "git_commit": "bde411cafe666bbace72affcf68433feb5ea23e9",
+  "working_tree_dirty": true,
+  "code_fingerprint": {
+    "sha256": "48fc4d5581250e3873ce3edb79848e380964336595d236a5e433c54f6fdf793f",
+    "files": 238,
+    "scope": "FULL_CODE source/config/test files with listed source extensions; excludes model directories, generated reports, installed/build/cache directories, and FULL_CODE/web/public/validation.json.",
+    "algorithm": "Sort relative POSIX paths; SHA-256 update path UTF-8, NUL byte, file bytes, NUL byte for each file."
+  },
+  "portable_model_tree_sha256": "560b99249901afe66a515ac522643e660ebf3de72d951ed1b4120ada6425b515",
+  "validation_predictions_sha256": "0c28a6c8d4f5a42d6a03957497310039c257217898dfd85c552014e7b52950f2",
+  "validation_truth_sha256": "0d24ce2f5b7247c92e7c8f5e80c63a65af0e97bfe70fb1d002947fa8184c2da5",
+  "submission_sha256": "601229095039f41c2de55c8c7a0cbb761ae743bc437db25cc460b2c17506d731",
+  "official_evaluation": {
+    "primary_score": 0.554419,
+    "strict_emergency_recall": 0.72093,
+    "abstain_inclusive_emergency_recall": 0.827907,
+    "reproduction": "Official evaluator re-scored the saved validation predictions and truth in the current environment. This did not rerun model inference and was not a clean-environment reproduction.",
+    "clean_environment": "UNVERIFIED"
+  },
+  "manifest_source_hashes_match": true,
+  "source_hash_mismatches": [],
+  "package_archive": "UNVERIFIED: expected FINAL6 archive is not present in the workspace; no packaged-model reproduction was possible.",
+  "clean_app_install": "UNVERIFIED: FULL_CODE/run-local.ps1 failed creating the local venv because ensurepip exited nonzero in this sandbox; FastAPI and SQLAlchemy are unavailable here.",
+  "validation_independence": "Retrospective only; no fresh untouched labeled period is available without a new experiment, and this task did not train or tune."
+}

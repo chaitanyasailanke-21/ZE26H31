@@ -97,6 +97,8 @@ FEATURES: list[tuple[str, list[str]]] = [
     # ── RF_RESP_DISTRESS ──────────────────────────────────────────────────
     ("rf_resp_distress", [
         "cannot breathe", "can not breathe", "breathing difficulty",
+        "severe difficulty breathing", "severe breathing difficulty",
+        "difficulty breathing severe", "struggling for breath",
         "gasping", "choking", "struggling to breathe",
         "saans nahi le", "saans bilkul", "saans ukhad", "saans nahi aa",
         "pasli chal", "pasli chalti", "chest indrawing",
@@ -159,7 +161,8 @@ FEATURES: list[tuple[str, list[str]]] = [
         "black stool", "black tarry", "kaali tatti", "dark stool", "malaena",
         "coughing blood", "blood in sputum", "haemoptysis",
         "bleeding not stop", "khoon band nahi", "uncontrolled bleeding",
-        "wound bleed",
+        "uncontrolled major bleeding", "uncontrolled wound bleeding",
+        "wound bleed", "bleeding a lot", "lot of blood",
     ]),
 
     # ── RF_PREGNANCY_BLEEDING ─────────────────────────────────────────────

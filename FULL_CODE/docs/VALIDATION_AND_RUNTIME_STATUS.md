@@ -1,38 +1,30 @@
 # Validation and runtime status
 
-This is the current status record. Older score claims and blockers in prior audit documents describe earlier artifacts; use the model and report hashes below for the current run.
-
 ## Current model and submission
 
-- Data: synthetic organizer pack; training rows through 2026-08-22; validation 2026-08-23 to 2026-08-29; test intake has 8,872 rows and no labels were read.
-- Validation was scored once in this run by the organizer scoring implementation. Primary score: **0.571363**; strict emergency recall (explicit Level 1/2 only): **72.09%**; ABSTAIN-inclusive recall: **82.79%**; explicit Level 1/2 precision: **15.996%**.
-- Other validation metrics: safety 0.464246; department accuracy 0.668252; red-flag micro-F1 0.604082; 37 missed emergencies; 276 ABSTAIN calls, including 99 truly unassessable and 177 assessable cases referred under the documented 5% training-OOF cap.
-- The 99 Section 7 referrals matched the 99 unassessable validation labels (zero mismatch). ABSTAIN-inclusive recall must always be shown beside strict recall.
-- The official loader accepted `submission/H1_predictions.csv`; the file has exactly 8,872 rows and its IDs match the organizer test intake in exact order. Portable model and submission SHA-256 values match the validation manifest.
-- Validation predictions and their truth are saved as ID/label/output-only CSVs under `FULL_CODE/h1_triage/reports/`. They omit complaint text, vitals and names and allow a reviewer to rerun the official scorer.
-- See [`H1_CURRENT_METRICS.md`](../h1_triage/reports/H1_CURRENT_METRICS.md), [`validation.json`](../h1_triage/reports/validation.json) and [`current_run_manifest.json`](../h1_triage/reports/current_run_manifest.json) for full metrics, runtime versions, split, hashes, policy and timing.
+- Synthetic split: training through 2026-08-22; validation 2026-08-23 to 2026-08-29 (5,533 rows, 215 emergencies); test intake 8,872 rows, labels unread.
+- Current official validation score: **0.554419**. Strict recall: **72.09%**; ABSTAIN-inclusive recall: **82.79%**; explicit Level 1/2 precision: **16.00%**.
+- Safety 0.464246; department accuracy 0.668252; red-flag micro-F1 0.434650; missed emergencies 37.
+- ABSTAIN: 276 total (99 truly unassessable; 177 assessable referrals under the frozen training-OOF 5% expected-cost cap). The Section 7 count matches 99 labeled unassessable cases.
+- Official loader and exact ordered-ID comparison pass for 8,872 test visits. Validation prediction/truth IDs align for 5,533 visits. Model and submission hashes are in `FULL_CODE/h1_triage/reports/current_run_manifest.json`.
+- Current score JSON is synchronized to the web Metrics page and docs.
 
-## Model path and leakage controls
+## Prediction path and safeguards
 
-- Submission and local API inference both use `FULL_CODE/h1_triage/predict_portable.py` with `FULL_CODE/h1_triage/models/portable/`.
-- The portable model was fit on labeled training rows through 2026-08-22. The same frozen artifact generated the saved validation predictions and test CSV. The test intake was prediction-only.
-- Red-flag text vocabularies are fitted separately inside each training OOF fold; the validation text does not fit vocabulary, rules, thresholds or model parameters.
-- LightGBM uses fixed seed 1701, single-thread deterministic training; level OOF split seed is 7 and red-flag OOF split seed is 17. Exact runtime and code/data/model hashes are in the manifest.
-- Older conflicting scores in `FULL_CODE/docs/reports/RESULTS_TABLE.md`, `FULL_CODE/docs/audit/` and previous `H1_RESULTS.md` history refer to earlier model paths. They are not current-score sources.
+- Submission and backend prediction use `FULL_CODE/h1_triage/predict_portable.py` with `FULL_CODE/h1_triage/models/portable/`.
+- OOF text vocabularies are fit inside training folds; hidden test intake is prediction-only.
+- Direct synthetic checks pass for severe breathing, pesticide ingestion, unconsciousness, pregnancy danger signs/bleeding, active seizure, major bleeding, critical oxygen and unassessable intake. Negated/historical unconsciousness does not receive a current altered-sensorium flag.
+- Strict recall is above baseline; explicit-call precision remains low and over-triage is substantial.
 
-## Safety and API tests
+## Checks
 
-- Python regression tests cover severe breathing difficulty, pesticide ingestion, unconsciousness, seizure, major bleeding, pregnancy danger signs, negated text and historical mentions.
-- The HTTP test exercises the actual local `/api/triage` endpoint using the portable model and synthetic emergency/unassessable inputs; its result is reported after it runs.
-- Critical vital rules remain explicit hard floors. Model output cannot lower a Section 8 urgency floor. Staff review/override and queue handoff remain manual.
-- The web app and API handle synthetic examples only in this project. This software is not clinically validated and must not be used to make care decisions without a clinician.
+- Run on 2026-12-28. Model and safety suite (`FULL_CODE/h1_triage/tests`): 38 passed. Backend API suite (`FULL_CODE/backend`): 25 passed, including the vital-boundary and multilingual emergency cases.
+- Web: 27 files / 208 tests passed; TypeScript lint passed; production build passed; secret scan passed.
+- Direct portable predictor safety checks passed. 
+- Browser run on 2026-12-28 with DEMO data and a temporary database: pre-arrival, intake, review and override, queue and doctor count, bed hold to cleaning, outgoing transfer, exit log, alerts, waiting display and analytics. Six pages were checked at 320 px wide. Ambulance trips, driver links and phone access were not checked.
+- The official evaluator re-scored the saved validation predictions/truth in the current Python environment and reproduced 0.554419 (37 emergencies below Level 2; 276 ABSTAIN). This is not a clean-environment inference reproduction.
+- Batch parity: scoring all 8,872 test visits together reproduced every level, department and red flag in `submission/H1_predictions.csv`. Scoring visits one at a time does not, because the 5% ABSTAIN cap applies to a batch; see `project/KNOWN_LIMITS.md`.
 
-## Clean install and checks
+## Runtime and package
 
-The model requirements now match the environment that generated the current portable artifact. The API requires the additional packages in `FULL_CODE/backend/requirements.txt`. A clean install is VERIFIED only if a new virtual environment can install those files and the API scenario test passes.
-
-The browser workflow, hosted deployment, real hospital use, and actual external map routing are not verified by a unit test. Mark them UNVERIFIED until manually launched and clicked on the target machine. No phone or live-location test was performed in this report.
-
-## Final team archive
-
-`FULL_CODE/h1_triage/package_team.py` creates a ZIP containing root `README.md`, root `.gitignore`, `FULL_CODE/` and `submission/H1_predictions.csv`. It verifies the official loader, exact test-ID order, validation pair alignment, and model/submission hashes; excludes `.git`, data packs, environment files, local databases, caches and unused legacy `FULL_CODE/web/model_artifacts/`. The archive has not been uploaded to the organizer portal; upload is a separate manual step.
+Direct single-intake portable inference measured 532.62 ms median / 561.63 ms p95 across 21 warmed calls, including model bundle loading. Batch inference timing is recorded separately in the run manifest. Neither number includes the HTTP or browser path. The previously inspected `M1887_H1_FINAL6.zip` is no longer present in the workspace, so the exact packaged model cannot be checked or reproduced now. Repackage from the current tree before upload.

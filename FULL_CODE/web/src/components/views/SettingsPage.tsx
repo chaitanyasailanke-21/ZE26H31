@@ -40,7 +40,7 @@ export const SettingsPage: React.FC = () => {
     <section className="rounded-lg border border-border bg-surface p-5">
       <h2 className="font-semibold text-text">Bed configuration</h2>
       <p className="mt-1 text-sm text-text-muted">Add wards and bed blocks or enable and disable beds.</p>
-      <Link to="/staff/bed-setup" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white">
+      <Link to="/staff/bed-setup" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-contrast">
         <BedDouble className="h-4 w-4" aria-hidden="true" />
         Open Bed Setup
       </Link>
@@ -52,7 +52,7 @@ export const SettingsPage: React.FC = () => {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {([['level2', 'Level 2'], ['level3', 'Level 3'], ['level4And5', 'Levels 4–5']] as const).map(([key, label]) => <label key={key} className="text-sm">{label} minutes<input type="number" min="1" max="60" step="1" value={caps[key]} onChange={event => update(key, event.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-border bg-surface px-3" /></label>)}
       </div>
-      <button type="button" onClick={() => void saveCaps()} disabled={saving} className="mt-4 min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white disabled:opacity-50">{saving ? 'Saving…' : 'Save wait targets'}</button>
+      <button type="button" onClick={() => void saveCaps()} disabled={saving} className="mt-4 min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-contrast disabled:opacity-50">{saving ? 'Saving…' : 'Save wait targets'}</button>
       {message && <p role="status" className="mt-3 text-sm text-text-muted">{message}</p>}
     </section>
 

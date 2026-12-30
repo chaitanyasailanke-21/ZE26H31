@@ -143,7 +143,7 @@ size-garbage: 0 bytes
 
 **FACT:** `H1ReplayPanel.tsx` is not imported by the active triage page; only its own test imports it. No page or asset was deleted.
 
-**FACT:** The active triage page renders fired Section 8 rule IDs. `MetricsPage.tsx` renders strict and ABSTAIN-inclusive emergency recall, but reads `/validation.json`; the checked-in public JSON reflects the older 0.550157 run.
+**FACT:** The active triage page renders fired Section 8 rule IDs. `MetricsPage.tsx` renders strict and ABSTAIN-inclusive emergency recall, but reads `/validation.json`; the public JSON now matches the current 0.554419 score; this audit statement is historical.
 
 **FACT:** Network call sites include Supabase auth/database, Google Routes API (`FULL_CODE/web/api/route-estimate.ts`), Google Gemini symptom-tag extraction (`FULL_CODE/web/api/symptom-tags.ts` sends complaint text), and OpenStreetMap tiles. No complaint redaction/opt-in step was found in the source path. Live use was not tested.
 

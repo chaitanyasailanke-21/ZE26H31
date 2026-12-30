@@ -1,100 +1,78 @@
 {
-  "status": "SCORED",
-  "generated_date": "2026-12-15",
-  "git_commit": "3428e81ff9241222829d3e1792fc8753a3764321",
-  "command": "python scripts/reproduce.py baseline-valid && python scripts/reproduce.py mine-valid",
-  "validation_split": {
-    "start": "2026-08-23",
-    "end": "2026-08-29",
-    "n": 5533
+  "split": {
+    "train_start": "2026-08-03",
+    "train_end": "2026-08-22",
+    "validation_start": "2026-08-23",
+    "validation_end": "2026-08-29"
   },
-  "cost_table": {
-    "missed_emergency_each": 20,
-    "under_triage_per_level": 2,
-    "over_triage_per_level_capped_at": 4,
-    "abstain_assessable_non_emergency": 1.5
-  },
-  "mine": {
-    "primary_score": 0.550157,
+  "score": {
+    "primary_score": 0.554419,
     "primary_score_range": "[-0.6, 1.0], higher is better",
-    "emergency_recall": 0.846512,
+    "emergency_recall": 0.827907,
     "n_true_emergencies": 215,
-    "n_missed_emergencies": 33,
-    "missed_emergency_examples": [
-      "OPD-HK7FZKA9",
-      "OPD-GOAR0V3X",
-      "OPD-8PC0HW5K",
-      "OPD-DKLNSN6Y",
-      "OPD-ZKOZVPHJ",
-      "OPD-VKQ5CFHK",
-      "OPD-D0FY0WO7",
-      "OPD-TQUJ65QN",
-      "OPD-OTGDQS7V",
-      "OPD-GZ8T2MV0"
-    ],
-    "normalised_safety_score": 0.41957,
-    "team_cost": 4748.5,
+    "n_missed_emergencies": 37,
+    "normalised_safety_score": 0.464246,
+    "team_cost": 4383.0,
     "reference_cost_all_level4": 8181.0,
-    "mean_cost_per_case": 0.858214,
-    "department_accuracy": 0.6806,
-    "red_flag_micro_f1": 0.610526,
-    "red_flag_precision": 0.656109,
-    "red_flag_recall": 0.570866,
-    "exact_level_accuracy_non_abstained": 0.560518,
+    "mean_cost_per_case": 0.792156,
+    "department_accuracy": 0.668252,
+    "red_flag_micro_f1": 0.43465,
+    "red_flag_precision": 0.35396,
+    "red_flag_recall": 0.562992,
+    "exact_level_accuracy_non_abstained": 0.537189,
     "n_scored": 5533,
     "n_missing_predictions": 0,
-    "missing_prediction_examples": [],
-    "n_abstain": 1055,
-    "n_abstain_on_unassessable": 23,
+    "n_abstain": 276,
+    "n_abstain_on_unassessable": 99,
     "n_unassessable_in_truth": 99,
-    "n_under_triage_non_emergency": 265,
-    "n_over_triage": 1665,
+    "n_under_triage_non_emergency": 332,
+    "n_over_triage": 2056,
     "cost_breakdown": {
-      "missed_emergencies": 660.0,
-      "under_triage_non_emergency": 534.0,
-      "over_triage": 2176.0,
-      "abstain": 1378.5
+      "missed_emergencies": 740.0,
+      "under_triage_non_emergency": 678.0,
+      "over_triage": 2728.0,
+      "abstain": 237.0
     },
     "confusion_true_by_pred": {
       "1": {
-        "1": 1,
-        "2": 5,
-        "3": 1,
+        "1": 9,
+        "2": 8,
+        "3": 0,
         "4": 0,
         "5": 0,
-        "ABSTAIN": 13
+        "ABSTAIN": 3
       },
       "2": {
-        "1": 0,
-        "2": 61,
-        "3": 9,
-        "4": 22,
+        "1": 1,
+        "2": 137,
+        "3": 10,
+        "4": 26,
         "5": 1,
-        "ABSTAIN": 102
+        "ABSTAIN": 20
       },
       "3": {
-        "1": 1,
-        "2": 212,
-        "3": 425,
-        "4": 221,
-        "5": 2,
-        "ABSTAIN": 185
+        "1": 2,
+        "2": 321,
+        "3": 418,
+        "4": 274,
+        "5": 7,
+        "ABSTAIN": 24
       },
       "4": {
-        "1": 4,
-        "2": 244,
-        "3": 175,
-        "4": 1609,
-        "5": 42,
-        "ABSTAIN": 409
+        "1": 1,
+        "2": 405,
+        "3": 148,
+        "4": 1795,
+        "5": 51,
+        "ABSTAIN": 83
       },
       "5": {
-        "1": 1,
-        "2": 88,
-        "3": 79,
-        "4": 861,
-        "5": 414,
-        "ABSTAIN": 346
+        "1": 0,
+        "2": 85,
+        "3": 94,
+        "4": 999,
+        "5": 465,
+        "ABSTAIN": 146
       }
     },
     "weights": {
@@ -103,12 +81,12 @@
       "department_accuracy": 0.1,
       "red_flag_f1": 0.1
     },
-    "n_level_1_2_calls": 617,
-    "n_abstain_calls": 1055,
-    "n_unassessable": 99,
-    "strict_emergency_recall": 0.3116279069767442,
-    "abstain_inclusive_emergency_recall": 0.8465116279069768,
-    "explicit_level_1_2_precision": 0.1085899513776337
+    "strict_emergency_recall": 0.7209302325581395,
+    "abstain_inclusive_emergency_recall": 0.827906976744186,
+    "explicit_level_1_2_precision": 0.15995872033023736,
+    "n_level_1_2_calls": 969,
+    "n_abstain_calls": 276,
+    "n_unassessable": 99
   },
   "baseline": {
     "primary_score": 0.456895,
@@ -116,18 +94,6 @@
     "emergency_recall": 0.539535,
     "n_true_emergencies": 215,
     "n_missed_emergencies": 99,
-    "missed_emergency_examples": [
-      "OPD-XX0SWJBD",
-      "OPD-TL8KT6TZ",
-      "OPD-CRYX2M7V",
-      "OPD-GOAR0V3X",
-      "OPD-3MZ7ZW00",
-      "OPD-WVWGHK7G",
-      "OPD-9TBF4D9A",
-      "OPD-RGCT5R5Q",
-      "OPD-8PC0HW5K",
-      "OPD-07YUF2I7"
-    ],
     "normalised_safety_score": 0.416208,
     "team_cost": 4776.0,
     "reference_cost_all_level4": 8181.0,
@@ -139,7 +105,6 @@
     "exact_level_accuracy_non_abstained": 0.630586,
     "n_scored": 5533,
     "n_missing_predictions": 0,
-    "missing_prediction_examples": [],
     "n_abstain": 73,
     "n_abstain_on_unassessable": 73,
     "n_unassessable_in_truth": 99,
@@ -199,11 +164,191 @@
       "department_accuracy": 0.1,
       "red_flag_f1": 0.1
     },
-    "n_level_1_2_calls": 199,
-    "n_abstain_calls": 73,
-    "n_unassessable": 99,
     "strict_emergency_recall": 0.5255813953488372,
     "abstain_inclusive_emergency_recall": 0.5395348837209303,
-    "explicit_level_1_2_precision": 0.5678391959798995
+    "explicit_level_1_2_precision": 0.5678391959798995,
+    "n_level_1_2_calls": 199,
+    "n_abstain_calls": 73
+  },
+  "rates": {
+    "predicted_strict_level_1_2": 0.17513103198987892,
+    "true_emergency": 0.03885776251581421,
+    "strict_emergency_recall": 0.7209302325581395,
+    "abstain_inclusive_emergency_recall": 0.827906976744186,
+    "explicit_level_1_2_precision": 0.15995872033023736,
+    "abstain_on_unassessable": 0.017892644135188866,
+    "abstain_on_assessable": 0.03198987890836798
+  },
+  "fairness": [
+    {
+      "group": "age=under 2",
+      "n": 223,
+      "n_emergencies": 17,
+      "emergency_recall": 1.0,
+      "over_triage_rate": 0.7427
+    },
+    {
+      "group": "age=2-14",
+      "n": 696,
+      "n_emergencies": 27,
+      "emergency_recall": 0.8889,
+      "over_triage_rate": 0.2018
+    },
+    {
+      "group": "age=15-59",
+      "n": 3743,
+      "n_emergencies": 119,
+      "emergency_recall": 0.7899,
+      "over_triage_rate": 0.1018
+    },
+    {
+      "group": "age=60+",
+      "n": 871,
+      "n_emergencies": 52,
+      "emergency_recall": 0.8269,
+      "over_triage_rate": 0.1917
+    },
+    {
+      "group": "sex=M",
+      "n": 2572,
+      "n_emergencies": 107,
+      "emergency_recall": 0.8131,
+      "over_triage_rate": 0.1497
+    },
+    {
+      "group": "sex=F",
+      "n": 2952,
+      "n_emergencies": 108,
+      "emergency_recall": 0.8426,
+      "over_triage_rate": 0.1565
+    },
+    {
+      "group": "sex=Other",
+      "n": 0,
+      "n_emergencies": 0,
+      "emergency_recall": null,
+      "over_triage_rate": null
+    },
+    {
+      "group": "complaint_style=English",
+      "n": 2980,
+      "n_emergencies": 93,
+      "emergency_recall": 0.8387,
+      "over_triage_rate": 0.1434
+    },
+    {
+      "group": "complaint_style=Hinglish",
+      "n": 2290,
+      "n_emergencies": 107,
+      "emergency_recall": 0.8411,
+      "over_triage_rate": 0.1626
+    },
+    {
+      "group": "complaint_style=Devanagari",
+      "n": 263,
+      "n_emergencies": 15,
+      "emergency_recall": 0.6667,
+      "over_triage_rate": 0.1815
+    }
+  ],
+  "fairness_gap_notes": [
+    "age=2-14 recall is more than 0.05 below best group",
+    "age=15-59 recall is more than 0.05 below best group",
+    "age=60+ recall is more than 0.05 below best group",
+    "sex=M recall is more than 0.05 below best group",
+    "sex=F recall is more than 0.05 below best group",
+    "complaint_style=English recall is more than 0.05 below best group",
+    "complaint_style=Hinglish recall is more than 0.05 below best group",
+    "complaint_style=Devanagari recall is more than 0.05 below best group"
+  ],
+  "manifest": {
+    "git_commit": "bde411cafe666bbace72affcf68433feb5ea23e9",
+    "working_tree_dirty": true,
+    "command": "python -m FULL_CODE.h1_triage.honest_eval",
+    "training": {
+      "random_seed": 1701,
+      "level_model": {
+        "n_estimators": 500,
+        "learning_rate": 0.05,
+        "num_leaves": 63,
+        "min_child_samples": 25,
+        "n_jobs": 1,
+        "deterministic": true
+      },
+      "department_model": {
+        "n_estimators": 400,
+        "learning_rate": 0.06,
+        "num_leaves": 63,
+        "n_jobs": 1,
+        "deterministic": true
+      },
+      "level_oof_seed": 7,
+      "red_flag_oof_seed": 17
+    },
+    "split": {
+      "train_end": "2026-08-22",
+      "validation_start": "2026-08-23",
+      "validation_end": "2026-08-29"
+    },
+    "rows": {
+      "train": 15922,
+      "validation": 5533,
+      "test": 8872
+    },
+    "inference_timing": {
+      "validation_batch_ms": 157857.353,
+      "validation_ms_per_visit": 28.5302,
+      "submission_batch_ms": 239836.755,
+      "submission_ms_per_visit": 27.033,
+      "measurement": "local predict_frame batch wall time; excludes model training and HTTP/browser overhead",
+      "single_intake_median_ms": 532.62,
+      "single_intake_p95_ms": 561.63,
+      "single_intake_samples": 21,
+      "single_intake_measurement": "warmed predict_payload calls; includes loading the portable bundle per call; excludes HTTP/browser overhead"
+    },
+    "hashes": {
+      "source_files_sha256": {
+        "FULL_CODE/h1_triage/honest_eval.py": "327302f2209ba0994323c63dc5b1ab8659d64e32c794f57b7748e449d579607c",
+        "FULL_CODE/h1_triage/decision.py": "60fe7f1708040c841bb270064bf222bd62d25bd2c7ea19e6bcb6f78ad91d1522",
+        "FULL_CODE/h1_triage/predict_portable.py": "91601e7db8ed829550af1813450676a48f9531cb03ef188aabeb03b4c7140e25",
+        "FULL_CODE/h1_triage/portable_model.py": "d31a8fbb613112a6acbada678045799c456b7f62fe4b522915d27ea9dadeb451",
+        "FULL_CODE/h1_triage/models/ml_model.py": "4333a9cb11471ca70df579f897e2d63b61c970fb882913d4a26dea542592d5da",
+        "FULL_CODE/h1_triage/utils/text_features.py": "3d9cc641c180b7e7ec343f5fa9654ba523fae022e7c6bdb3fd55283391fe39f8",
+        "FULL_CODE/h1_triage/utils/red_flags.py": "4db1d46f3c1e2c1a395f746f16849b0308364a9df8f0639d1401c088cc9e2601",
+        "FULL_CODE/h1_triage/utils/red_flag_text.py": "b91de5429129ec6d16858933364b4ef62d2edadb8512d688d8894a93abbd20b5",
+        "FULL_CODE/h1_triage/utils/red_flag_lexicon.json": "ebb8bd8bcc2c9b85ff38f0d0063e4a9666a12a10b8680ad6d3952ca2015fc15b",
+        "FULL_CODE/h1_triage/utils/vitals.py": "9a20b1cc69ce8bb1bd27a5f1078b716c8499f34cdbd0c4d86299f7c0d33962ac",
+        "FULL_CODE/h1_triage/utils/department_features.py": "544da420c69fad0c2e083b2a82f46ba290fcffc406729629b5020394c4b67980",
+        "FULL_CODE/h1_triage/official_evaluate.py": "f7cace2866c4a96ea2b51bb81ed4c149df780eb99d23dea78d30d1341ce33532"
+      },
+      "data_files_sha256": {
+        "intake_train.csv": "6e7e8c0bdcc94d7ce9b3418e4a0d3aa4c1dc02e2aabc927c4a9cf05d68d4f40a",
+        "train_labels.csv": "76931d1a4bad04783d726774206185d3025411b51dc519d753ed17f361d560a8",
+        "intake_test.csv": "b870b1711fddfc82d22935d8c131d4aec834f28719e5cacbf288cf7f4d91071d"
+      },
+      "fit_rows_sha256": "863dba818aa0b22f7a5fb4ea6dccbac8fb8e1b24786897c5a10425ead7e068c0",
+      "validation_truth_rows_sha256": "a1e6fff375f1d5690598a01359dccf56e91da5f4172ae818e8973675259d0a09",
+      "validation_predictions_sha256": "0c28a6c8d4f5a42d6a03957497310039c257217898dfd85c552014e7b52950f2",
+      "candidate_csv_sha256": "d0a5e3e8cf0f9a321bada4603b5cc7175d2c167f0bcf8bec6fbb2cb1bdf2c1b1",
+      "submission_csv_sha256": "d0a5e3e8cf0f9a321bada4603b5cc7175d2c167f0bcf8bec6fbb2cb1bdf2c1b1",
+      "existing_official_submission_csv_sha256": "d0a5e3e8cf0f9a321bada4603b5cc7175d2c167f0bcf8bec6fbb2cb1bdf2c1b1",
+      "validation_scored_portable_model_sha256": "560b99249901afe66a515ac522643e660ebf3de72d951ed1b4120ada6425b515",
+      "submission_portable_model_sha256": "560b99249901afe66a515ac522643e660ebf3de72d951ed1b4120ada6425b515"
+    },
+    "policy": {
+      "max_abstain_rate": 0.05,
+      "section_8_floor": true,
+      "red_flag_oof_vocabulary_fit_inside_fold": true
+    },
+    "submission_path_updated": true,
+    "validation_recipe_sha256": "c48f98b6ec608e6ec30a7b893b7f3a5aef8cbf0009bc472d4fda132ad659028c",
+    "validation_score": 0.554419,
+    "inference_only_redflag_reconciliation": {
+      "validation_flag_removals": 9,
+      "test_flag_removals": 25,
+      "model_retrained": false,
+      "validation_scored_once_after_reconciliation": true,
+      "reason": "Suppress model-only altered-sensorium labels when current complaint text is negated or historical."
+    }
   }
 }

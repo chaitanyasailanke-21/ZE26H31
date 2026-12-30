@@ -4,6 +4,7 @@ import { BedDouble, Clock, RefreshCw } from 'lucide-react';
 import { localApi } from '../../lib/localApi';
 import { useAuth } from '../../context/AuthContext';
 import { localApiMessage } from '../../services/localApiMessage';
+import { assessedLevel, displayPriority } from '../../services/visitMapping';
 
 interface Bed {
   id: string; ward: string; row_label: string | null; label: string; care_level: string;
@@ -17,7 +18,7 @@ interface Visit {
 }
 
 const recommendation = (level: Visit['level']): string[] => {
-  const n = String(level).toUpperCase() === 'ABSTAIN' ? 2 : Number(level);
+  const n = displayPriority(level);
   if (n === 1) return ['resuscitation', 'icu'];
   if (n === 2) return ['hdu', 'emergency'];
   if (n === 3) return ['general', 'observation'];
@@ -25,7 +26,7 @@ const recommendation = (level: Visit['level']): string[] => {
 };
 
 function recommendationLabel(level: Visit['level']): string {
-  const n = String(level).toUpperCase() === 'ABSTAIN' ? 2 : Number(level);
+  const n = displayPriority(level);
   if (n === 1) return 'Resuscitation Ward (Monitor + O₂) or ICU';
   if (n === 2) return 'HDU or Emergency';
   if (n === 3) return 'General Ward or Observation';
@@ -39,7 +40,7 @@ function patientLabel(visit: Visit): string {
 }
 
 function levelLabel(level: Visit['level']): string {
-  return String(level).toUpperCase() === 'ABSTAIN' ? 'Nurse review' : `Level ${level ?? 'pending'}`;
+  return assessedLevel(level) === null ? 'Nurse review' : `Level ${level}`;
 }
 
 export const RealtimeBedBoardPage: React.FC = () => {
@@ -52,21 +53,22 @@ export const RealtimeBedBoardPage: React.FC = () => {
   const [heldForVisit, setHeldForVisit] = useState('');
   const [activeWard, setActiveWard] = useState('');
   const [message, setMessage] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [now, setNow] = useState(Date.now());
   const [busy, setBusy] = useState(false);
   const selected = visits.find(visit => visit.id === selectedVisit);
 
   const reload = useCallback(async () => {
-    if (!localApi) { setMessage('Bed data is unavailable until local database API is ready.'); return; }
+    if (!localApi) { setLoadError('Bed data is unavailable until local database API is ready.'); return; }
     const client = localApi;
     const [{ data: bedRows, error: bedError }, { data: visitRows, error: visitError }] = await Promise.all([
       client.from('beds').select('id,ward,row_label,label,care_level,equipment,enabled,status,held_by,held_by_name,held_until,visit_id').order('ward').order('row_label').order('label'),
       client.from('visits').select('id,display_name,age_years,age_months,sex,level,department,complaint,red_flags,created_at,stage').order('created_at'),
     ]);
-    if (bedError || visitError) { setMessage('Could not load beds or visits. Check staff access and the database schema.'); return; }
+    if (bedError || visitError) { setLoadError('Could not load beds or visits. Check staff access and the database schema.'); return; }
     setBeds((bedRows ?? []) as Bed[]);
     setVisits((visitRows ?? []) as Visit[]);
-    setMessage('');
+    setLoadError('');
   }, []);
 
   useEffect(() => {
@@ -105,7 +107,8 @@ export const RealtimeBedBoardPage: React.FC = () => {
     if (heldBedRecord && !activeHold) {
       setHeldBed('');
       setHeldForVisit('');
-      setMessage('The 90-second bed hold expired. Select a free bed to try again.');
+      // A confirmed or cancelled bed is no longer 'held'; only a timed-out hold has expired.
+      if (heldBedRecord.status === 'held') setMessage('The 90-second bed hold expired. Select a free bed to try again.');
     }
   }, [activeHold, beds, heldBed, heldBedRecord, now, user?.id]);
 
@@ -116,10 +119,19 @@ export const RealtimeBedBoardPage: React.FC = () => {
     setBusy(false);
     if (error) { setMessage(localApiMessage(error) ?? 'Could not hold this bed. Refresh and verify staff access.'); return; }
     if (data !== true) { setMessage('This bed was taken by another staff member or is no longer available.'); return; }
+    await reload();
     setHeldBed(bed.id);
     setHeldForVisit(selected.id);
     setMessage(`${bed.label} held for 90 seconds. Confirm or cancel.`);
+  };
+
+  const finishCleaning = async (bed: Bed) => {
+    if (!localApi) return;
+    setBusy(true);
+    const { data, error } = await localApi.rpc('finish_cleaning', { p_bed: bed.id });
+    setBusy(false);
     await reload();
+    setMessage(error ? localApiMessage(error) ?? 'Could not update this bed.' : data === true ? `${bed.label} is clean and free.` : 'This bed is no longer waiting for cleaning.');
   };
 
   const cancel = async () => {
@@ -150,11 +162,12 @@ export const RealtimeBedBoardPage: React.FC = () => {
     </div>
 
     <section className="flex flex-wrap items-start justify-between gap-3" aria-labelledby="bed-board-heading">
-      <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 id="bed-board-heading" className="text-xl font-semibold text-text">OPD Bed Board</h1><p className="mt-1 max-w-3xl text-xs text-text-muted">Choose a waiting patient before holding a free bed. Ward tabs remain selectable without a patient; occupied beds open patient details.</p></div><div className="flex gap-2"><button type="button" onClick={() => void reload()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs"><RefreshCw size={14}/> Refresh</button>{user?.role === 'Admin' && <Link to="/staff/bed-setup" className="inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-xs font-semibold text-white">Bed setup</Link>}</div></div>
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 id="bed-board-heading" className="text-xl font-semibold text-text">OPD Bed Board</h1><p className="mt-1 max-w-3xl text-xs text-text-muted">Choose a waiting patient before holding a free bed. Ward tabs remain selectable without a patient; occupied beds open patient details.</p></div><div className="flex gap-2"><button type="button" onClick={() => void reload()} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs"><RefreshCw size={14}/> Refresh</button>{user?.role === 'Admin' && <Link to="/staff/bed-setup" className="inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-xs font-semibold text-primary-contrast">Bed setup</Link>}</div></div>
       <div className="flex flex-wrap gap-2 rounded-lg border border-border bg-surface p-2 text-[11px]" aria-label="Bed status legend">
         <span className="flex items-center gap-1"><i className="h-3 w-3 rounded-sm border border-green-300 bg-green-100"/>Free ({freeCount})</span>
         <span className="flex items-center gap-1"><i className="h-3 w-3 rounded-sm border border-red-300 bg-red-100"/>Occupied ({occupiedCount})</span>
         <span className="flex items-center gap-1"><i className="h-3 w-3 rounded-sm border border-slate-400 bg-slate-200"/>Held ({heldCount})</span>
+        <span>Cleaning ({beds.filter(bed => bed.enabled && bed.status === 'cleaning').length})</span>
       </div>
     </section>
 
@@ -170,17 +183,18 @@ export const RealtimeBedBoardPage: React.FC = () => {
       <section aria-live="polite" className="flex min-w-0 flex-col justify-between gap-2 rounded-lg border border-border bg-surface p-3 lg:col-span-5">
         <div className="flex items-center justify-between gap-2"><div className="min-w-0"><span className="block text-[10px] text-text-muted">Active Bed Hold</span><strong className="block truncate text-sm text-text">{activeHold ? `${activeHold.label} (${activeHold.ward})` : 'None'}</strong></div><span className="shrink-0 font-mono text-xs text-primary">{activeHold ? `${holdSeconds}s remaining` : 'No active hold'}</span></div>
         {activeHold && heldVisit && <p className="text-[10px] text-text-muted">Reserved for {patientLabel(heldVisit)}</p>}
-        <div className="flex items-center gap-2"><button type="button" disabled={busy || !activeHold || !(heldForVisit || selectedVisit)} onClick={() => void confirm()} className="min-h-10 flex-1 rounded-lg bg-primary px-3 text-xs font-semibold text-white disabled:opacity-50">{busy ? 'Saving…' : 'Confirm bed'}</button><button type="button" disabled={busy || !activeHold} onClick={() => void cancel()} className="min-h-10 rounded-lg border border-border px-3 text-xs disabled:opacity-50">Cancel hold</button></div>
+        <div className="flex items-center gap-2"><button type="button" disabled={busy || !activeHold || !(heldForVisit || selectedVisit)} onClick={() => void confirm()} className="min-h-10 flex-1 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-contrast disabled:opacity-50">{busy ? 'Saving…' : 'Confirm bed'}</button><button type="button" disabled={busy || !activeHold} onClick={() => void cancel()} className="min-h-10 rounded-lg border border-border px-3 text-xs disabled:opacity-50">Cancel hold</button></div>
       </section>
     </div>
 
+    {loadError && <p role="alert" className="rounded-lg border border-danger/30 bg-danger/5 p-2 text-xs text-danger">{loadError}</p>}
     {message && <p role="status" className="rounded-lg border border-border bg-surface p-2 text-xs text-text-muted">{message}</p>}
-    {beds.length === 0 ? <div className="rounded-lg border border-border bg-surface p-6 text-sm text-text-muted"><p>No bed records are available from the hospital database.</p>{user?.role === 'Admin' && <Link to="/staff/bed-setup" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-xs font-semibold text-white">Configure physical beds</Link>}</div> : <section aria-label="Ward selection and bed grid" className="rounded-lg border border-border bg-surface p-3">
+    {beds.length === 0 ? <div className="rounded-lg border border-border bg-surface p-6 text-sm text-text-muted"><p>No bed records are available from the hospital database.</p>{user?.role === 'Admin' && <Link to="/staff/bed-setup" className="mt-3 inline-flex min-h-10 items-center rounded-lg bg-primary px-3 text-xs font-semibold text-primary-contrast">Configure physical beds</Link>}</div> : <section aria-label="Ward selection and bed grid" className="rounded-lg border border-border bg-surface p-3">
       <div role="tablist" aria-label="Hospital wards" className="flex gap-2 overflow-x-auto border-b border-border pb-2">
         {wards.map(ward => {
           const wardRows = beds.filter(bed => bed.ward === ward);
           const selectedTab = selectedWard === ward;
-          return <button key={ward} type="button" role="tab" aria-selected={selectedTab} onClick={() => setActiveWard(ward)} className={`min-h-9 shrink-0 rounded-lg border px-2.5 text-[11px] font-semibold ${selectedTab ? 'border-primary bg-primary text-white' : 'border-border bg-surface-muted text-text'}`}>
+          return <button key={ward} type="button" role="tab" aria-selected={selectedTab} onClick={() => setActiveWard(ward)} className={`min-h-9 shrink-0 rounded-lg border px-2.5 text-[11px] font-semibold ${selectedTab ? 'border-primary bg-primary text-primary-contrast' : 'border-border bg-surface-muted text-text'}`}>
             {ward} <span className="ml-1 font-mono text-[10px]">{wardRows.filter(isFree).length}/{wardRows.length} free</span>
           </button>;
         })}
@@ -196,12 +210,12 @@ export const RealtimeBedBoardPage: React.FC = () => {
                 const occupant = visits.find(visit => visit.id === bed.visit_id);
                 const isRecommended = Boolean(selected && recommended.includes(bed.care_level.toLowerCase()));
                 const seconds = bed.held_until ? Math.max(0, Math.ceil((Date.parse(bed.held_until) - now) / 1000)) : 0;
-                const visibleStatus = !bed.enabled ? 'Disabled' : bed.status === 'held' && seconds > 0 ? `Held (${seconds}s)` : free ? 'Free · Click to hold' : bed.status === 'cleaning' ? 'Cleaning' : 'Occupied';
+                const visibleStatus = !bed.enabled ? 'Disabled' : bed.status === 'held' && seconds > 0 ? `Held (${seconds}s)` : free ? 'Free · Click to hold' : bed.status === 'cleaning' ? 'Cleaning · Click when clean' : 'Occupied';
                 const details = bed.status === 'occupied'
                   ? `${occupant ? patientLabel(occupant) : 'Patient details unavailable'} · ${levelLabel(occupant?.level ?? null)} · ${occupant?.created_at ? new Date(occupant.created_at).toLocaleString() : 'arrival time unavailable'}${occupant?.red_flags?.length ? ` · ${occupant.red_flags.join(', ')}` : ''}`
                   : bed.status === 'held' ? `${bed.held_by_name || 'Staff'} · ${seconds}s remaining · ${bed.visit_id || 'Bed reserved'}`
                     : `${bed.ward} · ${bed.care_level} · ${(bed.equipment ?? []).join(', ') || 'No equipment listed'}`;
-                return <button key={bed.id} type="button" disabled={busy || (!free && bed.status !== 'occupied')} onClick={() => { if (bed.status === 'occupied' && bed.visit_id) navigate(`/staff/patients/${bed.visit_id}`); else if (free) void hold(bed); }} aria-label={`${bed.label}, ${visibleStatus}${isRecommended ? ', recommended for selected patient' : ''}`} title={details} className={`min-h-[72px] w-full rounded-lg border p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${free ? 'border-green-300 bg-green-100 text-green-950' : bed.status === 'held' && seconds > 0 ? 'border-slate-400 bg-slate-200 text-slate-800' : bed.status === 'occupied' ? 'border-red-300 bg-red-100 text-red-950' : 'border-border bg-surface-muted text-text-muted'} ${isRecommended ? 'ring-2 ring-primary' : ''}`}>
+                return <button key={bed.id} type="button" disabled={busy || !bed.enabled || (!free && bed.status !== 'occupied' && bed.status !== 'cleaning')} onClick={() => { if (bed.status === 'cleaning') void finishCleaning(bed); else if (bed.status === 'occupied' && bed.visit_id) navigate(`/staff/patients/${bed.visit_id}`); else if (free) void hold(bed); }} aria-label={`${bed.label}, ${visibleStatus}${isRecommended ? ', recommended for selected patient' : ''}`} title={details} className={`min-h-[72px] w-full rounded-lg border p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${free ? 'border-green-300 bg-green-100 text-green-950' : bed.status === 'held' && seconds > 0 ? 'border-slate-400 bg-slate-200 text-slate-800' : bed.status === 'occupied' ? 'border-red-300 bg-red-100 text-red-950' : 'border-border bg-surface-muted text-text-muted'} ${isRecommended ? 'ring-2 ring-primary' : ''}`}>
                   <span className="block truncate font-mono text-[10px] font-semibold">{bed.label}</span><span className="mt-1 block text-[10px] font-medium">{bed.status === 'occupied' ? 'Occupied' : visibleStatus}</span>
                   <span className="mt-0.5 block truncate text-[10px]">{bed.status === 'occupied' ? occupant?.display_name || 'Patient' : bed.status === 'held' ? bed.held_by_name || 'Held by staff' : free ? 'Click to hold' : bed.care_level}</span>
                 </button>;

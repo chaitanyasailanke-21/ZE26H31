@@ -76,6 +76,7 @@ describe('primer-based synthetic intake checks', () => {
     { name: 'unresponsive', intake: { ageYears: 70, complaint: 'unresponsive', vitals: {} }, level: 1, flag: 'RF_ALTERED_SENSORIUM' },
     { name: 'snakebite', intake: { ageYears: 31, complaint: 'snake bite, no symptoms', vitals: {} }, level: 2, flag: 'RF_SNAKEBITE' },
     { name: 'uncontrolled major bleeding', intake: { ageYears: 35, complaint: 'wound bleeding will not stop', vitals: {} }, level: 1, flag: 'RF_SEVERE_BLEEDING' },
+    { name: 'bleeding a lot', intake: { ageYears: 40, complaint: 'bleeding a lot', vitals: {} }, level: 2, flag: 'RF_SEVERE_BLEEDING' },
     { name: 'mild fever', intake: { ageYears: 24, complaint: 'mild fever', vitals: { temperatureC: 37.5 } }, level: 4 },
     { name: 'fever in an infant under three months', intake: { ageYears: 0, ageMonths: 2, complaint: 'fever', vitals: { temperatureC: 38.2 } }, level: 2, flag: 'RF_HIGH_FEVER_INFANT' },
     { name: 'pregnancy danger signs and severe BP', intake: { ageYears: 30, sex: 'Female', pregnant: 'yes', complaint: 'severe headache and blurred vision', vitals: { bloodPressureSys: 165, bloodPressureDia: 112 } }, level: 2, flag: 'RF_ECLAMPSIA_SIGNS' },

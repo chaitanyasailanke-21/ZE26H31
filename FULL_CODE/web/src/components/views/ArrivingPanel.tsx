@@ -38,14 +38,15 @@ function FitArrivals({ points }: { points: [number, number][] }) {
 export const ArrivingPanel: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const [rows, setRows] = useState<ArrivalRow[]>([]);
   const [message, setMessage] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
   const [now, setNow] = useState(Date.now());
   const reload = useCallback(async () => {
-    if (!localApi) { setMessage('Arrival updates are unavailable until local database API is ready.'); return; }
+    if (!localApi) { setLoadError('Arrival updates are unavailable until local database API is ready.'); return; }
     const { data, error } = await localApi.from('pre_arrival').select('id,case_code,created_at,name,age,sex,travel_mode,emergency_types,description,self_sbp,self_dbp,self_hr,provisional_level,lat,lng,location_updated_at').eq('arrived', false).order('created_at', { ascending: true });
-    if (error) { setMessage('Could not load pre-arrival cases.'); return; }
+    if (error) { setLoadError('Could not load pre-arrival cases.'); return; }
     setRows((data ?? []) as ArrivalRow[]);
-    setMessage('');
+    setLoadError('');
   }, []);
   useEffect(() => {
     void reload();
@@ -73,12 +74,12 @@ export const ArrivingPanel: React.FC<{ compact?: boolean }> = ({ compact = false
   return <section className={`relative z-0 isolate rounded-lg border border-border bg-surface ${compact ? 'p-3' : 'p-4'}`}>
     <div className="flex items-center justify-between gap-2"><h2 className="font-semibold text-text">Arriving</h2><span className="rounded-full bg-surface-muted px-2 py-1 text-xs">{rows.length}</span></div>
     <p className="mt-1 text-xs text-text-muted">Self-reported and unverified · re-measure on arrival.</p>
-    {message && <p role="status" className="mt-2 text-xs text-text-muted">{message}</p>}
+    {loadError && <p role="alert" className="mt-2 text-xs text-danger">{loadError}</p>}{message && <p role="status" className="mt-2 text-xs text-text-muted">{message}</p>}
     {locatedRows.length > 0 && <div className="relative z-0 isolate mt-3 overflow-hidden rounded-lg border border-border"><div className="h-48"><MapContainer center={HOSPITAL} zoom={11} scrollWheelZoom={false} className="relative z-0 isolate h-full w-full" aria-label="Live map of consented incoming patient locations"><TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="&copy; OpenStreetMap"/><FitArrivals points={mapPoints}/><Marker position={HOSPITAL} icon={hospitalIcon} title="Hospital"/>{locatedRows.map(row => { const eta = calcEta(row.lat as number, row.lng as number, HOSPITAL[0], HOSPITAL[1], transportSpeed[row.travel_mode ?? ''] ?? 20); const lastFix = Date.parse(row.location_updated_at ?? row.created_at); const live = now - lastFix <= 30_000; return <Marker key={row.id} position={[row.lat as number, row.lng as number]} icon={arrivalIcon(row.travel_mode, eta.etaMinutes, live)} title={live ? 'Recent consented location' : 'Position lost'}><Popup>{row.name} · {row.case_code}<br/>{transportEmoji[row.travel_mode ?? ''] ?? '📍'} {row.travel_mode ?? 'Travel mode unknown'}<br/>{live ? `Estimated arrival: ${eta.etaMinutes} min` : 'Position lost · showing last location'}</Popup></Marker>; })}</MapContainer></div><p className="border-t border-border p-2 text-xs text-text-muted">Consent-based location · ETA is an estimate · {locatedRows.length} location{locatedRows.length === 1 ? '' : 's'}</p></div>}
     {rows.length === 0 ? <p className="mt-3 text-sm text-text-muted">No one is arriving right now.</p> : <ul className={`mt-2 space-y-2 overflow-y-auto ${compact ? 'max-h-44' : 'max-h-[28rem]'}`}>
       {rows.map(row => <li key={row.id} className={`rounded-lg border border-border ${compact ? 'p-2' : 'p-3'}`}>
         <div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="truncate text-sm font-semibold">{row.name} · {row.age ?? 'Age unknown'}</p><p className="text-xs text-text-muted">{row.emergency_types.join(', ') || row.description || 'Details not provided'}</p><p className="text-xs text-text-muted">{transportEmoji[row.travel_mode ?? ''] ?? '📍'} {row.travel_mode || 'Travel mode unknown'} · Case {row.case_code}</p>{row.lat !== null && row.lng !== null && <p className="text-xs font-medium text-primary">{now - Date.parse(row.location_updated_at ?? row.created_at) > 30_000 ? 'Position lost · last known location shown' : `${calcEta(row.lat, row.lng, HOSPITAL[0], HOSPITAL[1], transportSpeed[row.travel_mode ?? ''] ?? 20).etaMinutes} min estimated · live location`}</p>}{row.lat === null && <p className="text-xs text-text-muted">Location not shared</p>}</div>
-        <button type="button" disabled={busy === row.id} onClick={() => void markArrived(row)} className="min-h-10 shrink-0 rounded-lg bg-primary px-2 text-xs font-semibold text-white disabled:opacity-50">{busy === row.id ? 'Saving…' : 'Arrived'}</button></div>
+        <button type="button" disabled={busy === row.id} onClick={() => void markArrived(row)} className="min-h-10 shrink-0 rounded-lg bg-primary px-2 text-xs font-semibold text-primary-contrast disabled:opacity-50">{busy === row.id ? 'Saving…' : 'Arrived'}</button></div>
       </li>)}
     </ul>}
   </section>;

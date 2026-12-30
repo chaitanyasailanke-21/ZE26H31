@@ -80,8 +80,8 @@ export const ArrivalLogsPage: React.FC = () => {
       <button type="button" onClick={() => { setLoading(true); void load(); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-sm font-medium text-text"><RefreshCw size={16}/> Refresh</button>
     </header>
     <div role="tablist" aria-label="Arrival log source" className="inline-flex rounded-lg border border-border bg-surface p-1">
-      <button role="tab" aria-selected={view === 'live'} onClick={() => setView('live')} className={`min-h-10 rounded-md px-3 text-sm ${view === 'live' ? 'bg-primary text-white' : 'text-text-muted'}`}>Live arrivals</button>
-      <button role="tab" aria-selected={view === 'exits'} onClick={() => setView('exits')} className={`min-h-10 rounded-md px-3 text-sm ${view === 'exits' ? 'bg-primary text-white' : 'text-text-muted'}`}>Exit logs</button>
+      <button role="tab" aria-selected={view === 'live'} onClick={() => setView('live')} className={`min-h-10 rounded-md px-3 text-sm ${view === 'live' ? 'bg-primary text-primary-contrast' : 'text-text-muted'}`}>Live arrivals</button>
+      <button role="tab" aria-selected={view === 'exits'} onClick={() => setView('exits')} className={`min-h-10 rounded-md px-3 text-sm ${view === 'exits' ? 'bg-primary text-primary-contrast' : 'text-text-muted'}`}>Exit logs</button>
     </div>
     <label className="relative block max-w-md"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"/><span className="sr-only">Search arrival logs</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search visit ID, token, or name" className="min-h-11 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-sm text-text"/></label>
     {message && <p role="status" className="rounded-lg border border-border bg-surface p-3 text-sm text-text">{message}</p>}

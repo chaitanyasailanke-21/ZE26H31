@@ -56,6 +56,16 @@ def allowed_file(path: Path, full_code: Path) -> bool:
         # These legacy .joblib files are not imported by the local API. Keep
         # them in the repository, but don't ship a second ambiguous model.
         return False
+    if rel.as_posix().startswith((
+        "FULL_CODE/web/api/_h1_runtime/",
+        "FULL_CODE/web/api/portable_model/",
+    )):
+        # Old Vercel copies are unreferenced; the local backend imports the
+        # canonical FULL_CODE/h1_triage predictor and portable artifacts.
+        return False
+    if rel.as_posix() == "FULL_CODE/docs/audit/intake_valid.csv":
+        # Raw organizer intake rows; the pack's data files stay out of the ZIP.
+        return False
     if path.suffix.lower() in SKIP_SUFFIXES:
         return False
     if path.name.lower().startswith(".env") and path.name not in {".env.example"}:
@@ -128,12 +138,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--team-id", default="M1887", help="registered team identifier")
     parser.add_argument("--data-pack", type=Path, required=True, help="organizer ZIP, used for ID checking only")
+    parser.add_argument(
+        "--output-name",
+        default=None,
+        help="ZIP filename (default: <team-id>_H1.zip); choose another name to preserve an existing archive",
+    )
     args = parser.parse_args()
     if not args.team_id.replace("_", "").replace("-", "").isalnum():
         raise SystemExit("Team ID may contain only letters, numbers, underscores and hyphens.")
     if not args.data_pack.is_file():
         raise SystemExit(f"Organizer data ZIP not found: {args.data_pack}")
-    output = ROOT / f"{args.team_id}_H1.zip"
+    output_name = args.output_name or f"{args.team_id}_H1.zip"
+    if Path(output_name).name != output_name or not output_name.lower().endswith(".zip"):
+        raise SystemExit("Output name must be a .zip filename without a directory path.")
+    output = ROOT / output_name
     if output.exists():
         raise SystemExit(f"Refusing to overwrite existing archive: {output.name}")
     full_code = ROOT / "FULL_CODE"
@@ -147,7 +165,7 @@ def main() -> None:
         "validation": report["score"],
         "verification": verification,
         "files": {path.relative_to(ROOT).as_posix(): sha256_file(path) for path in files},
-        "exclusions": [".git", "data", "local databases", "environment files", "virtual environments", "node_modules", "dist", "legacy unused web/model_artifacts"],
+        "exclusions": [".git", "data", "organizer intake rows", "local databases", "environment files", "virtual environments", "node_modules", "dist", "legacy unused web/model_artifacts", "unreferenced legacy Vercel API runtime and portable-model copies"],
     }
     with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in files:

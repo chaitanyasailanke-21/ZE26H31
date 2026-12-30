@@ -6,7 +6,7 @@ Public pages:
 
 | URL | Purpose |
 |---|---|
-| `/` | Public home and links to arrival information. |
+| `/` | Redirects to `/about`. |
 | `/about` | Hospital and product overview. |
 | `/faqs` | Answers common visitor questions. |
 | `/contact` | Contact form. |
@@ -24,6 +24,8 @@ Staff pages (protected by staff sign-in):
 | `/staff` | Redirects to triage. |
 | `/staff/triage` | Enter intake, get advisory triage and add a visit. |
 | `/staff/queues` | Move visits through waiting, called, doctor, bed and exit stages; track today's doctor capacity. |
+| `/staff/alerts` | Acknowledge, assign and resolve alerts built from saved records. |
+| `/staff/display` | Full-screen waiting display with tokens only. |
 | `/staff/patients` | Find registered visits. |
 | `/staff/patients/:id` | View one visit's details. |
 | `/staff/bed-board` | View beds, hold a free bed and confirm/cancel a hold. |
@@ -33,7 +35,7 @@ Staff pages (protected by staff sign-in):
 | `/staff/logs` | Review arrival and exit/consultation logs. |
 | `/staff/rules` | Read the Section 8 rule reference. |
 | `/staff/metrics` | View available model metrics and limits. |
-| `/staff/analytics` | View operational summaries. |
+| `/staff/analytics` | View arrivals, exits and bed use counted from saved records. |
 | `/staff/audit-log` | Review staff actions. |
 | `/staff/settings` | Configure bed and queue wait settings. |
 
@@ -45,13 +47,11 @@ These components have no production route/import in `App.tsx` at this checkout. 
 
 | Candidate | What it appears to be | Dependency note |
 |---|---|---|
-| `FULL_CODE/web/src/components/views/AlertsPage.tsx` | Old alerts screen. | No import found in `src/`; check whether a test or external demo relies on it before removal. |
-| `FULL_CODE/web/src/components/views/WaitingDisplayPage.tsx` | Waiting-room display/kiosk screen. | No import found in `src/`. |
 | `TrackPage` export in `FULL_CODE/web/src/pages/StaticPages.tsx` | Older tracking page. | File is still used for other static page exports; remove only the export and its dependencies if approved. |
 | `FULL_CODE/web/src/components/common/QueueEscalationTimer.tsx` | Older queue timer widget. | No import found in `src/`. |
 | `FULL_CODE/web/src/components/common/CriticalAlertBanner.tsx` | Older alert banner. | No import found in `src/`. |
 | `FULL_CODE/web/src/components/common/LanguageToggle.tsx` | Standalone language picker. | No import found in `src/`. |
-| `FULL_CODE/web/src/components/views/H1ReplayPanel.tsx` | H1 replay panel. | Only its own test imports it; the production app does not. Keep if replay is part of the judging demo. |
+| `FULL_CODE/web/src/components/views/H1ReplayPanel.tsx` | H1 replay panel. | Only its own test imports it; the production app does not. Its data file `public/h1-replay.json` has no records. |
 | `FULL_CODE/web/src/pages/legal/TermsPage.tsx` | Duplicate Terms screen. | `App.tsx` uses `TermsPage` exported by `StaticPages.tsx` instead. |
 | `FULL_CODE/web/src/pages/legal/DisclaimerPage.tsx` | Duplicate Disclaimer screen. | `App.tsx` uses `DisclaimerPage` exported by `StaticPages.tsx` instead. |
 
@@ -72,7 +72,7 @@ The earlier “Skills” label is not a routed page in the current `App.tsx`. Do
 
 On the Queue page, a nurse sets the number of doctors on duty for the current day. The count is saved in local SQLite and recorded in the audit log. Moving a patient into “At doctor” atomically claims one free doctor slot. If no slot is free, the API rejects the move; moving that patient out of consultation releases the slot. The count input is locked while any patient is in consultation, and the API enforces the same restriction so another browser tab cannot bypass it. The daily count is stored with the local date and starts at zero on a new day.
 
-Before presenting this workflow, run the app locally and confirm that the API starts, the queue loads, setting a count works, the first patient occupies a slot, a second patient is blocked when all slots are occupied, finishing the consultation frees the slot, and count editing is blocked during an active consultation. This browser/API flow remains UNVERIFIED until run on the target computer.
+Before presenting this workflow, run the app locally and confirm that the API starts, the queue loads, setting a count works, the first patient occupies a slot, a second patient is blocked when all slots are occupied, finishing the consultation frees the slot, and count editing is blocked during an active consultation. On 2026-12-28 the browser run covered setting a count, assigning one patient, the count lock and completing the visit. The refusal when every doctor is busy is covered by an automated API test, not the browser run.
 
 ## Tomorrow morning: quick sequence
 

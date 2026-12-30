@@ -1,5 +1,7 @@
 # M5 abstention-cap policy
 
+> **Historical experiment — superseded for the current release.** This M5 report records an earlier model and its 10% cap; it is not the policy or score for the current portable model. The current run manifest records a 5% cap and current validation score 0.554419. Use `FULL_CODE/h1_triage/reports/H1_CURRENT_METRICS.md` for current figures. Do not cite the M5 validation score as current.
+
 ## Selection rule (frozen before OOF cap results)
 
 Use training-only out-of-fold predictions for every comparison. Treat the uncapped expected-cost policy as the reference. Among the fixed caps 15%, 10%, and 5%, choose the **smallest cap** whose official primary score is no more than 0.01 below the uncapped training-OOF primary score. If no capped option meets that limit, choose the capped option with the highest training-OOF primary score; break ties in favour of the smaller cap. Do not use validation results to change this choice.

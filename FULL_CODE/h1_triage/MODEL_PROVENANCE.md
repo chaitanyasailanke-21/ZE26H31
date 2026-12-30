@@ -2,17 +2,16 @@
 
 ## Current rebuilt model — 2026-12-19
 
-The old statements below describe earlier submissions and do not apply to the current working-tree artifact. This session fit a seeded portable model on 15,922 labeled rows through 2026-08-22, scored the 5,533-row Aug 23–29 validation window once, then used that same frozen model for all 8,872 test predictions. The hidden test labels were not read.
+The frozen portable model was fit on 15,922 labeled training rows through 2026-08-22. It produced predictions for the 5,533-row 2026-08-23 to 2026-08-29 retrospective validation window and the 8,872-row unlabeled test intake. Hidden test labels were not read. A post-fit negation-aware flag gate removes model-only current altered-sensorium labels when complaint text is negated or historical; it did not retrain or tune on validation.
 
-- Validation primary score: **0.571363**; strict emergency recall: **155/215 = 0.720930**; ABSTAIN-inclusive recall: **178/215 = 0.827907**; explicit L1/L2 precision: **155/969 = 0.159959**.
-- Official loader: PASS. Ordered validation IDs: 5,533/5,533; test IDs: 8,872/8,872.
-- Portable model SHA-256: `915a62a61f9729bbf6eaeb2baa4b12f277c1bc82a36f583394cff977aee2197b`.
-- Submission SHA-256: `2bcd050eac2feaa0dae00b0b1d4588285f4e20f87db0801721a3d9ffddcaa872`.
-- Exact source, evaluator, synthetic data, run parameters and prediction hashes: [`reports/current_run_manifest.json`](reports/current_run_manifest.json). Validation predictions and truth are saved without complaint text or vitals in the same reports directory.
-- Red-flag TF-IDF vocabularies are fitted inside each OOF training fold. The same `predict_portable.predict_frame` inference path is used by the submission generator and local API.
-- The reported 16.0% explicit precision means over-triage remains a substantial limitation. The validation interval is retrospective because it was reported in earlier work; this score must not be described as a fresh untouched holdout or clinical validation.
-
-The historical statements below are preserved for audit trail only.
+- Current primary score: **0.554419**; strict recall **0.720930** (155/215); ABSTAIN-inclusive recall **0.827907** (178/215); explicit L1/L2 precision **0.159959**.
+- Department accuracy: 0.668252; red-flag micro-F1: 0.434650.
+- Official loader accepted 8,872 rows. Ordered test IDs match the organizer input; validation prediction/truth IDs align.
+- Portable model SHA-256: `560b99249901afe66a515ac522643e660ebf3de72d951ed1b4120ada6425b515`.
+- Submission SHA-256: `d0a5e3e8cf0f9a321bada4603b5cc7175d2c167f0bcf8bec6fbb2cb1bdf2c1b1`.
+- Exact runtime, source, model and data hashes are in [`reports/current_run_manifest.json`](reports/current_run_manifest.json). Validation artifacts omit complaint text and vitals.
+- Submission and backend inference use `predict_portable.predict_frame`; direct predictor tests pass. HTTP API and browser execution remain unverified because FastAPI is unavailable here.
+- This validation is retrospective, not a fresh holdout or clinical validation. Explicit Level 1/2 precision remains low.
 
 ## What produced the committed submission
 
@@ -26,20 +25,20 @@ The historical statements below are preserved for audit trail only.
 
 **FACT:** `reports/validation.json` reports **0.550157**, says it was generated 2026-12-15, and records command `python scripts/reproduce.py baseline-valid && python scripts/reproduce.py mine-valid` with run commit `3428e81ff9241222829d3e1792fc8753a3764321`. Its paired `reports/validation_predictions.csv` scores **0.550157** when passed to the organizer evaluator.
 
-**FACT:** `FULL_CODE/h1_triage/reports/validation.json` reports **0.570597** on the same date range and 5,533-row validation window. The submission-changing commit's report says it came from the `honest_eval.py` run at 14:48 on Dec 14. These are different training/evaluation paths and prediction artifacts; the raw validation predictions for the 0.570597 run are not present in this checkout.
+**FACT:** `FULL_CODE/h1_triage/reports/validation.json` reports **0.570597** on the same date range and 5,533-row validation window. The submission-changing commit's report says it came from the `honest_eval.py` run at 14:48 on Dec 14. These were different historical training/evaluation paths and prediction artifacts. Both are superseded by the current rebuilt model and saved prediction/truth pair documented above.
 
-**FACT:** The difference is **0.020440 primary-score points**. It is not explained by a different validation date window or a different row count. The metric JSONs show different outcomes: 0.550157 has 1,055 abstentions and 33 missed emergencies; 0.570597 has 1,236 abstentions and 19 missed emergencies. The two reports cannot be reconciled to one prediction file with the available evidence. Neither score is a score of the current API model artifact path.
+**FACT:** Those historical reports used different model paths and are not comparable to the current score. Use only the current score/hash pair at the top of this file; historical JSON/Markdown is retained as audit evidence.
 
 ## Historical version evidence and new rebuild pins
 
 **FACT:** Scikit-learn estimator serialization in the older historical bundle emits the recorded estimator version **1.10.0**. The embedded LightGBM model text reports format marker `version=v4`, which is not the LightGBM package version. Python, LightGBM package, NumPy and pandas versions at that historical fit are not stored in the bundle. Their exact historical versions are **unknown**.
 
-**MEASUREMENT:** The exact rebuild/export environment now pinned in `requirements.txt` and loaded in an isolated Python 3.13.17 venv is: LightGBM 4.7.0, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.10.0, SciPy 1.18.1, joblib 1.6.0, narwhals 2.31.0, python-dateutil 4.0.0, threadpoolctl 3.8.0, tzdata 2026.6, cloudpickle 3.1.3. This is the reproducible rebuild environment, not a claim about every historical fit dependency.
+**MEASUREMENT:** The final run manifest records Python 3.13.17, LightGBM 4.7.0, NumPy 2.5.2, pandas 3.0.5, scikit-learn 1.9.0, and SciPy 1.18.1. A clean installation was not verified: package-index access failed in this environment. These are the versions that ran the final model, not a claim about historical artifacts.
 
 ## Portable artifact format
 
 **FACT:** `portable_model.py` exports LightGBM model text files, JSON metadata/vocabularies/IDF/calibration/policies, and an NPZ containing numeric logistic coefficients. `load_bundle()` reads these formats and does not call pickle/joblib deserialization. `test_portable_model.py` verifies a trained test bundle round-trip. The isolated venv load check loaded the local 70-feature level model, 77-feature department model, 41,167 text features and 30 red-flag policies.
 
-**FACT:** The current local portable artifact directory was generated by converting the earlier historical Git bundle solely to exercise this export/load path. Run `python -m FULL_CODE.h1_triage.train_portable --data-dir data` to retrain from organizer training files and regenerate the portable artifacts plus a candidate prediction file under `submission_candidate/`. The current submission remains untouched.
+**FACT:** The current portable artifact directory was generated by the final seeded training run from the supplied synthetic training data. `load_bundle()` reads native LightGBM text, JSON and NPZ; it does not deserialize pickle/joblib. Python and model artifact files are included in the final team ZIP.
 
-**LIMITATION:** The complete retraining command was not completed during this integration. In a later session, the official scorer was run once on the current portable artifacts and the fixed 5,533-row 2026-08-23–29 window. It returned primary score 0.826308, emergency recall 1.000000, department accuracy 0.961446, red-flag micro-F1 0.837383, cost 2,094 and 553 ABSTAINs. Because the artifact was converted from the historical bundle and its training-row provenance is unknown, this apparent validation score may include leakage and must not be claimed as a valid held-out score. The earlier 80-row engine parity check had zero output mismatches, LightGBM probability differences of 0.0, and maximum TF-IDF value difference `1.44e-8` against the historical source bundle.
+**HISTORICAL NOTE (SUPERSEDED):** A prior converted historical artifact produced a score of 0.826308, but its training provenance was unknown and that result is not valid for the current model. Use only the current retrained result and hashes at the top of this document. The earlier 80-row bundle parity measurements refer to that old artifact.

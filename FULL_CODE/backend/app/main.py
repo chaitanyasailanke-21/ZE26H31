@@ -53,6 +53,25 @@ TABLE_COLUMNS: dict[str, set[str]] = {
 JSON_COLUMNS = {"vitals", "tags", "red_flags", "reasons", "rule_ids", "equipment", "emergency_types", "details", "value"}
 PUBLIC_INSERTS = {"pre_arrival", "contact_messages"}
 PUBLIC_INSERT_TIMES: dict[str, list[datetime]] = {}
+VISIT_STAGES = {"on_the_way", "waiting", "called", "with_doctor", "in_bed", "completed", "left"}
+CLOSED_STAGES = {"completed", "left"}
+# A clinician moves each request forward; closed requests cannot be reopened.
+TRANSFER_TRANSITIONS = {
+    "pending_review": {"accepted", "declined", "cancelled"},
+    "accepted": {"in_transit", "cancelled"},
+    "in_transit": {"completed"},
+}
+TRAVEL_MODES = {"Ambulance", "Bike", "Auto", "Cab", "Private vehicle", "Walking", "Other"}
+# The generic route may only do what the pages need. Everything else goes through a checked operation.
+STAFF_WRITES = {
+    "visits": {"insert", "update", "delete"}, "audit_log": {"insert"},
+    "contact_messages": {"insert"}, "ambulance_trips": {"insert", "update"},
+}
+ADMIN_WRITES = {"beds": {"insert", "update", "upsert"}, "settings": {"upsert"}}
+VISIT_EDITABLE = {"reasons", "visit_notes"}
+# These clear when the patient is assessed or seen; nobody can dismiss them.
+PATIENT_ALERTS = ("unassessed:", "level1:", "overdue:")
+ALERT_ID = re.compile(r"[a-z0-9_-]{1,40}:[A-Za-z0-9 _:./-]{1,120}")
 
 
 def now() -> str:
@@ -122,6 +141,9 @@ def startup() -> None:
     with ENGINE.begin() as conn:
         conn.exec_driver_sql("""CREATE TABLE IF NOT EXISTS staff_sessions (
           token_hash TEXT PRIMARY KEY, staff_id TEXT NOT NULL REFERENCES staff(id), expires_at TEXT NOT NULL)""")
+        conn.exec_driver_sql("""CREATE TABLE IF NOT EXISTS alert_states (
+          alert_id TEXT PRIMARY KEY, acknowledged_by TEXT, assigned_role TEXT,
+          resolved INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL)""")
         conn.exec_driver_sql("ALTER TABLE pre_arrival ADD COLUMN location_updated_at TEXT") if not _has_column(conn, "pre_arrival", "location_updated_at") else None
         conn.exec_driver_sql("ALTER TABLE pre_arrival ADD COLUMN tracking_hash TEXT") if not _has_column(conn, "pre_arrival", "tracking_hash") else None
         conn.exec_driver_sql("ALTER TABLE visits ADD COLUMN doctor_slot_id INTEGER") if not _has_column(conn, "visits", "doctor_slot_id") else None
@@ -256,8 +278,6 @@ def db_operation(table: str, body: DbBody, request: Request, authorization: str 
         raise HTTPException(401, "Staff session required.")
     if table in {"audit_log", "contact_messages"} and body.action == "select" and staff["role"] != "admin":
         raise HTTPException(403, "Admin role required.")
-    if table == "settings" and staff["role"] != "admin" and body.action in {"insert", "update", "upsert", "delete"}:
-        raise HTTPException(403, "Admin role required.")
     if table == "audit_log" and body.action in {"update", "delete", "upsert"}:
         raise HTTPException(403, "Audit log is append-only.")
     params: dict[str, Any] = {}
@@ -288,6 +308,15 @@ def db_operation(table: str, body: DbBody, request: Request, authorization: str 
             for row in rows if isinstance(row, dict)
         ):
             raise HTTPException(400, "Doctor assignments must be made through the queue workflow.")
+        if body.action == "update" and any(key not in VISIT_EDITABLE for row in rows if isinstance(row, dict) for key in row):
+            raise HTTPException(403, "Use the triage review to change an assessment.")
+    if body.action in {"insert", "update", "upsert", "delete"} and body.action not in STAFF_WRITES.get(table, set()):
+        if body.action not in ADMIN_WRITES.get(table, set()):
+            raise HTTPException(403, "This record can only be changed through its own workflow.")
+        if staff["role"] != "admin":
+            raise HTTPException(403, "Admin role required.")
+    if table == "settings" and body.action == "upsert" and not body.on_conflict:
+        body.on_conflict = ["key"]  # Without this, saving a setting a second time fails.
     if body.action in {"insert", "upsert"}:
         if not rows: return {"data": []}
         inserted = []
@@ -305,7 +334,7 @@ def db_operation(table: str, body: DbBody, request: Request, authorization: str 
                     row = {key: value for key, value in row.items() if key != "website"}
                 if any(k not in columns for k in row): raise HTTPException(400, "Invalid local table field.")
                 normalized = {k: db_json(v) for k, v in row.items()}
-                if table == "audit_log": normalized.setdefault("at", now()); normalized.setdefault("actor", staff["id"])
+                if table == "audit_log": normalized.update({"at": now(), "actor": staff["id"], "actor_name": staff["staff_id"]})
                 if table == "contact_messages": normalized.setdefault("id", str(uuid4())); normalized.setdefault("created_at", now())
                 if table == "ambulance_trips": normalized.setdefault("id", str(uuid4())); normalized.setdefault("created_at", now()); normalized.setdefault("updated_at", now())
                 if table == "beds": normalized.setdefault("id", str(uuid4()))
@@ -342,9 +371,41 @@ def db_operation(table: str, body: DbBody, request: Request, authorization: str 
         return {"data": [{**row, "_updated": result.rowcount}]}
     if body.action == "delete":
         if not body.filters: raise HTTPException(400, "Deletes require a row filter.")
-        with ENGINE.begin() as conn: conn.execute(text(f'DELETE FROM "{table}" WHERE {where}'), params)
+        # Only a visit whose first audit entry failed may be removed; a recorded visit is permanent.
+        with ENGINE.begin() as conn:
+            conn.execute(text(f'DELETE FROM "visits" WHERE {where} AND NOT EXISTS (SELECT 1 FROM audit_log WHERE target="visits"."id")'), params)
         return {"data": []}
     raise HTTPException(400, "Unknown local database operation.")
+
+
+def _audit(conn, staff: dict[str, Any], action: str, target: str, details: dict[str, Any]) -> None:
+    conn.execute(text("""INSERT INTO audit_log(at,actor,actor_name,action,target,details)
+        VALUES(:at,:actor,:name,:action,:target,:details)"""), {
+        "at": now(), "actor": staff["id"], "name": staff["staff_id"], "action": action,
+        "target": target, "details": json.dumps(details, ensure_ascii=False),
+    })
+
+
+def _close_visit(conn, visit_id: str, stage: str, stamp: str, actor: str, destination: str | None = None) -> None:
+    """Record one exit and send the patient's bed for cleaning. Call only for an open visit."""
+    v = conn.execute(text("SELECT * FROM visits WHERE id=:id"), {"id": visit_id}).mappings().one()
+    conn.execute(text("""INSERT INTO visit_exit_logs(visit_id,visit_code,patient_name,patient_age,patient_sex,triage_level,department,chief_complaint,red_flags,arrival_at,exit_at,disposition,destination_hospital,recorded_by)
+      VALUES(:id,:code,:name,:age,:sex,:level,:dept,:complaint,:flags,:arrival,:exit,:disp,:dest,:actor)"""), {
+        "id": v["id"], "code": v["visit_code"], "name": v["display_name"] or "Name not recorded",
+        "age": v["age_years"], "sex": v["sex"], "level": v["level"], "dept": v["department"],
+        "complaint": v["complaint"], "flags": v["red_flags"], "arrival": v["created_at"], "exit": stamp,
+        "disp": "transferred" if destination else stage, "dest": destination, "actor": actor,
+    })
+    conn.execute(text("UPDATE beds SET status='cleaning',visit_id=NULL,held_by=NULL,held_by_name=NULL,held_until=NULL WHERE visit_id=:id"), {"id": visit_id})
+    conn.execute(text("UPDATE visits SET bed_id=NULL WHERE id=:id"), {"id": visit_id})
+
+
+def _optional_number(value: Any, low: float, high: float, label: str) -> float | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
+        raise HTTPException(400, f"{label} must be a number from {low} to {high}.")
+    return value
 
 
 @app.post("/api/rpc")
@@ -355,6 +416,61 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
     public_operations = {"create_pre_arrival", "get_case_status", "update_prearrival_location", "enable_prearrival_tracking", "driver_update"}
     if not staff and name not in public_operations:
         raise HTTPException(401, "Staff session required.")
+    if name == "review_triage":
+        if not staff or staff["role"] not in {"nurse", "admin"}:
+            raise HTTPException(403, "Nurse or Admin access required.")
+        decision = args.get("p_decision")
+        level = args.get("p_level")
+        reason = str(args.get("p_reason") or "").strip()
+        visit_id = str(args.get("p_visit") or "")
+        if decision not in {"confirm", "override", "flag"}:
+            raise HTTPException(400, "Triage review decision is invalid.")
+        if isinstance(level, bool) or not isinstance(level, int) or level not in range(1, 6):
+            raise HTTPException(400, "Triage level must be from 1 to 5.")
+        if not visit_id or not reason or len(reason) > 1000:
+            raise HTTPException(400, "A visit and review reason are required.")
+        # Serialize the revision and audit event so a saved decision cannot lose its history.
+        with ENGINE.connect() as conn:
+            conn.exec_driver_sql("BEGIN IMMEDIATE")
+            try:
+                previous = conn.execute(text("SELECT level FROM visits WHERE id=:id"), {"id": visit_id}).first()
+                if not previous:
+                    raise HTTPException(404, "Visit not found.")
+                previous_level = str(previous[0]) if previous[0] is not None else None
+                if decision == "confirm":
+                    # An ABSTAIN or untriaged visit has no level to accept: a nurse must choose one.
+                    if previous_level not in {"1", "2", "3", "4", "5"}:
+                        raise HTTPException(409, "This visit has no assessed level. Use Override Level to record the nurse's assessment.")
+                    if previous_level != str(level):
+                        raise HTTPException(409, "The triage level changed since this page loaded. Refresh and review it again.")
+                if decision == "flag":
+                    # provisional=2 keeps the visit marked for a second clinician; the level is unchanged.
+                    conn.execute(text("UPDATE visits SET provisional=2 WHERE id=:id"), {"id": visit_id})
+                    _audit(conn, staff, "triage_flagged", visit_id, {"level": previous_level, "reason": reason})
+                    conn.commit()
+                    return {"data": {"level": previous_level, "overridden": False}}
+                stamp = now()
+                conn.execute(text("""UPDATE visits SET level=:level, overridden=:overridden,
+                    override_reason=:reason, provisional=0 WHERE id=:id"""), {
+                    "level": str(level), "overridden": 1 if decision == "override" else 0,
+                    "reason": reason if decision == "override" else None, "id": visit_id,
+                })
+                details = json.dumps({
+                    "decision": decision, "from_level": previous_level, "to_level": str(level),
+                    "reason": reason,
+                }, ensure_ascii=False)
+                conn.execute(text("""INSERT INTO audit_log(at,actor,actor_name,action,target,details)
+                    VALUES(:at,:actor,:name,:action,:target,:details)"""), {
+                    "at": stamp, "actor": staff["id"], "name": staff["staff_id"],
+                    "action": "triage_override" if decision == "override" else "triage_accepted",
+                    "target": visit_id, "details": details,
+                })
+                conn.commit()
+            except Exception:
+                conn.rollback()
+                raise
+        return {"data": {"level": str(level), "overridden": decision == "override"}}
+
     if name in {"get_doctor_roster", "set_doctor_count", "set_visit_stage"}:
         if not staff or staff["role"] not in {"nurse", "admin"}:
             raise HTTPException(403, "Nurse or Admin access required.")
@@ -386,6 +502,8 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
                     return {"data": roster}
 
                 visit_id, target_stage = args.get("p_visit"), args.get("p_stage")
+                if target_stage not in VISIT_STAGES:
+                    raise HTTPException(400, "Visit stage is invalid.")
                 previous = conn.execute(text("SELECT stage,doctor_slot_id FROM visits WHERE id=:id"), {"id": visit_id}).first()
                 if not previous:
                     raise HTTPException(404, "Visit not found.")
@@ -405,12 +523,9 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
                 elif target_stage == "with_doctor":
                     doctor_slot = previous[1]
                 stamp = now()
-                result = conn.execute(text("UPDATE visits SET stage=:stage,stage_changed_at=:at,stage_changed_by_name=:actor,doctor_slot_id=:slot WHERE id=:id"), {"stage": target_stage, "at": stamp, "actor": args.get("p_actor_name"), "slot": doctor_slot if target_stage == "with_doctor" else None, "id": visit_id})
-                if result.rowcount and target_stage in {"left", "completed"} and previous[0] not in {"left", "completed"}:
-                    v = conn.execute(text("SELECT * FROM visits WHERE id=:id"), {"id": visit_id}).mappings().first()
-                    if v:
-                        conn.execute(text("""INSERT INTO visit_exit_logs(visit_id,visit_code,patient_name,patient_age,patient_sex,triage_level,department,chief_complaint,red_flags,arrival_at,exit_at,disposition,recorded_by)
-                          VALUES(:id,:code,:name,:age,:sex,:level,:dept,:complaint,:flags,:arrival,:exit,:disp,:actor)"""), {"id":v["id"],"code":v["visit_code"],"name":v["display_name"] or "Name not recorded","age":v["age_years"],"sex":v["sex"],"level":v["level"],"dept":v["department"],"complaint":v["complaint"],"flags":v["red_flags"],"arrival":v["created_at"],"exit":stamp,"disp":target_stage,"actor":args.get("p_actor_name")})
+                result = conn.execute(text("UPDATE visits SET stage=:stage,stage_changed_at=:at,stage_changed_by_name=:actor,doctor_slot_id=:slot WHERE id=:id"), {"stage": target_stage, "at": stamp, "actor": staff["staff_id"], "slot": doctor_slot if target_stage == "with_doctor" else None, "id": visit_id})
+                if result.rowcount and target_stage in CLOSED_STAGES and previous[0] not in CLOSED_STAGES:
+                    _close_visit(conn, visit_id, target_stage, stamp, staff["staff_id"])
                 conn.commit()
                 return {"data": result.rowcount == 1}
             except Exception:
@@ -419,7 +534,7 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
     with ENGINE.begin() as conn:
         if name == "hold_bed":
             until = (datetime.now(timezone.utc) + timedelta(seconds=90)).isoformat()
-            result = conn.execute(text("UPDATE beds SET status='held',held_by=:actor,held_by_name=:name,held_until=:until WHERE id=:id AND status='free' AND enabled=1"), {"actor": staff["id"], "name": args.get("p_name"), "until": until, "id": args.get("p_bed")})
+            result = conn.execute(text("UPDATE beds SET status='held',held_by=:actor,held_by_name=:name,held_until=:until WHERE id=:id AND enabled=1 AND (status='free' OR (status='held' AND held_until<=:now))"), {"actor": staff["id"], "name": args.get("p_name"), "until": until, "now": now(), "id": args.get("p_bed")})
             return {"data": result.rowcount == 1}
         if name == "cancel_bed":
             result = conn.execute(text("UPDATE beds SET status='free',held_by=NULL,held_by_name=NULL,held_until=NULL WHERE id=:id AND status='held' AND held_by=:actor"), {"id": args.get("p_bed"), "actor": staff["id"]})
@@ -427,14 +542,48 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
         if name == "confirm_bed":
             row = conn.execute(text("SELECT held_by,held_until FROM beds WHERE id=:id AND status='held'"), {"id": args.get("p_bed")}).first()
             if not row or row[0] != staff["id"] or not row[1] or row[1] < now(): return {"data": False}
+            visit = conn.execute(text("SELECT stage FROM visits WHERE id=:id"), {"id": args.get("p_visit")}).first()
+            if not visit or visit[0] in CLOSED_STAGES:
+                raise HTTPException(409, "This visit is closed or no longer exists.")
+            if conn.execute(text("SELECT 1 FROM beds WHERE visit_id=:id AND status='occupied'"), {"id": args.get("p_visit")}).first():
+                raise HTTPException(409, "This patient already has a bed.")
             result = conn.execute(text("UPDATE beds SET status='occupied',visit_id=:visit,held_until=NULL WHERE id=:id AND held_by=:actor"), {"visit": args.get("p_visit"), "id": args.get("p_bed"), "actor": staff["id"]})
+            conn.execute(text("UPDATE visits SET bed_id=:bed WHERE id=:id"), {"bed": args.get("p_bed"), "id": args.get("p_visit")})
+            _audit(conn, staff, "bed_assigned", str(args.get("p_visit")), {"bed": args.get("p_bed")})
             return {"data": result.rowcount == 1}
+        if name == "finish_cleaning":
+            result = conn.execute(text("UPDATE beds SET status='free' WHERE id=:id AND status='cleaning' AND enabled=1"), {"id": args.get("p_bed")})
+            if result.rowcount:
+                _audit(conn, staff, "bed_cleaned", str(args.get("p_bed")), {})
+            return {"data": result.rowcount == 1}
+        if name == "list_alert_states":
+            return {"data": [dict(r) for r in conn.execute(text("SELECT * FROM alert_states")).mappings()]}
+        if name == "set_alert_state":
+            alert_id, action, role = str(args.get("p_alert") or ""), args.get("p_action"), args.get("p_role")
+            if not ALERT_ID.fullmatch(alert_id) or action not in {"acknowledge", "assign", "resolve"}:
+                raise HTTPException(400, "Alert action is invalid.")
+            if action == "resolve" and alert_id.startswith(PATIENT_ALERTS):
+                raise HTTPException(409, "This alert clears when the patient is assessed or seen.")
+            if action == "assign" and role not in {"Nurse", "Admin"}:
+                raise HTTPException(400, "Alerts can be assigned to Nurse or Admin.")
+            conn.execute(text("INSERT OR IGNORE INTO alert_states(alert_id,updated_at) VALUES(:id,:at)"), {"id": alert_id, "at": now()})
+            column, value = {"acknowledge": ("acknowledged_by", staff["staff_id"]), "assign": ("assigned_role", role), "resolve": ("resolved", 1)}[action]
+            conn.execute(text(f"UPDATE alert_states SET {column}=:value,updated_at=:at WHERE alert_id=:id"), {"value": value, "at": now(), "id": alert_id})
+            _audit(conn, staff, f"alert_{action}", alert_id, {"role": role} if action == "assign" else {})
+            return {"data": True}
         if name == "arrive_prearrival":
             row = conn.execute(text("SELECT * FROM pre_arrival WHERE id=:id"), {"id": args.get("p_case")}).mappings().first()
-            if not row: return {"data": None}
+            if not row: raise HTTPException(404, "Arrival case unavailable.")
+            # Claim the case first so a double click cannot register the same patient twice.
+            claimed = conn.execute(text("UPDATE pre_arrival SET arrived=1,stage='arrived',lat=NULL,lng=NULL,tracking_hash=NULL WHERE id=:id AND arrived=0"), {"id": args.get("p_case")})
+            if claimed.rowcount != 1: raise HTTPException(409, "Arrival case unavailable: it was already registered.")
             visit_id = str(uuid4()); code = "OPD-" + visit_id[:8].upper()
-            conn.execute(text("INSERT INTO visits(id,visit_code,created_at,display_name,age_years,sex,arrival_mode,complaint,stage,stage_changed_at) VALUES(:id,:code,:at,:name,:age,:sex,:mode,:complaint,'waiting',:at)"), {"id": visit_id, "code": code, "at": now(), "name": row["name"], "age": row["age"], "sex": row["sex"], "mode": row["travel_mode"], "complaint": row["description"] or ""})
-            conn.execute(text("UPDATE pre_arrival SET arrived=1,stage='arrived',lat=NULL,lng=NULL,tracking_hash=NULL WHERE id=:id"), {"id": args.get("p_case")})
+            # Keep the ticked symptoms: a "Chest pain" arrival must not reach the queue without a complaint.
+            try: symptoms = json.loads(row["emergency_types"] or "[]")
+            except ValueError: symptoms = []
+            complaint = "; ".join([*(symptoms if isinstance(symptoms, list) else []), *filter(None, [row["description"]])])
+            conn.execute(text("INSERT INTO visits(id,visit_code,created_at,display_name,age_years,sex,arrival_mode,complaint,stage,stage_changed_at) VALUES(:id,:code,:at,:name,:age,:sex,:mode,:complaint,'waiting',:at)"), {"id": visit_id, "code": code, "at": now(), "name": row["name"], "age": row["age"], "sex": row["sex"], "mode": row["travel_mode"], "complaint": complaint})
+            _audit(conn, staff, "arrival_registered", visit_id, {"case_code": row["case_code"]})
             return {"data": visit_id}
         if name == "get_case_status":
             row = conn.execute(text("SELECT stage,provisional_level FROM pre_arrival WHERE case_code=:code"), {"code": args.get("p_code")}).mappings().first()
@@ -446,6 +595,19 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
                 raise HTTPException(400, "Arrival details are invalid.")
             if any(re.search(r"\d{10,}", str(values.get(k) or "")) for k in ("p_description", "p_transfer_note", "p_manual_address")):
                 raise HTTPException(400, "Free text cannot contain phone or identity numbers.")
+            patient_name = str(values.get("p_name") or "").strip()
+            age = values.get("p_age")
+            if not 1 <= len(patient_name) <= 80 or isinstance(age, bool) or not isinstance(age, int) or not 0 <= age <= 120:
+                raise HTTPException(400, "Enter a name and an age from 0 to 120.")
+            if values.get("p_sex") not in {"M", "F", "Other"} or values.get("p_travel_mode") not in TRAVEL_MODES:
+                raise HTTPException(400, "Choose a listed sex and travel mode.")
+            types = values.get("p_emergency_types") or []
+            if not isinstance(types, list) or len(types) > 10 or any(not isinstance(t, str) or len(t) > 40 for t in types):
+                raise HTTPException(400, "Emergency types are invalid.")
+            if any(len(str(values.get(k) or "")) > 500 for k in ("p_transfer_note", "p_manual_address")):
+                raise HTTPException(400, "Notes and address must be 500 characters or fewer.")
+            for key, low, high, label in (("p_self_sbp", 0, 400, "Systolic BP"), ("p_self_dbp", 0, 300, "Diastolic BP"), ("p_self_hr", 0, 400, "Heart rate"), ("p_lat", -90, 90, "Latitude"), ("p_lng", -180, 180, "Longitude")):
+                _optional_number(values.get(key), low, high, label)
             recent = PUBLIC_INSERT_TIMES.get(request.client.host if request.client else "local", [])
             cutoff = datetime.now(timezone.utc) - timedelta(minutes=10)
             recent = [stamp for stamp in recent if stamp > cutoff]
@@ -453,10 +615,11 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
                 raise HTTPException(429, "Please wait before submitting another arrival.")
             PUBLIC_INSERT_TIMES[request.client.host if request.client else "local"] = [*recent, datetime.now(timezone.utc)]
             conn.execute(text("""INSERT INTO pre_arrival(id,case_code,created_at,name,age,sex,travel_mode,emergency_types,description,self_sbp,self_dbp,self_hr,transfer_note,lat,lng,manual_address,provisional_level,stage,arrived)
-              VALUES(:id,:code,:at,:name,:age,:sex,:mode,:types,:description,:sbp,:dbp,:hr,:note,:lat,:lng,:address,:level,'received',0)"""), {"id":row_id,"code":case_code,"at":now(),"name":values.get("p_name","Patient"),"age":values.get("p_age"),"sex":values.get("p_sex"),"mode":values.get("p_travel_mode"),"types":db_json(values.get("p_emergency_types", [])),"description":values.get("p_description"),"sbp":values.get("p_self_sbp"),"dbp":values.get("p_self_dbp"),"hr":values.get("p_self_hr"),"note":values.get("p_transfer_note"),"lat":values.get("p_lat"),"lng":values.get("p_lng"),"address":values.get("p_manual_address"),"level":values.get("p_provisional_level")})
+              VALUES(:id,:code,:at,:name,:age,:sex,:mode,:types,:description,:sbp,:dbp,:hr,:note,:lat,:lng,:address,:level,'received',0)"""), {"id":row_id,"code":case_code,"at":now(),"name":patient_name,"age":age,"sex":values.get("p_sex"),"mode":values.get("p_travel_mode"),"types":db_json(values.get("p_emergency_types", [])),"description":values.get("p_description"),"sbp":values.get("p_self_sbp"),"dbp":values.get("p_self_dbp"),"hr":values.get("p_self_hr"),"note":values.get("p_transfer_note"),"lat":values.get("p_lat"),"lng":values.get("p_lng"),"address":values.get("p_manual_address"),"level":None})
             return {"data": [{"id": row_id, "case_code": case_code}]}
         if name == "update_prearrival_location":
             token_value = str(args.get("p_token", "")); token_hash = hashlib.sha256(token_value.encode()).hexdigest()
+            _optional_number(args.get("p_lat"), -90, 90, "Latitude"); _optional_number(args.get("p_lng"), -180, 180, "Longitude")
             result = conn.execute(text("UPDATE pre_arrival SET lat=:lat,lng=:lng,location_updated_at=:at WHERE case_code=:code AND tracking_hash=:hash AND arrived=0"), {"lat":args.get("p_lat"),"lng":args.get("p_lng"),"at":now(),"code":args.get("p_code"),"hash":token_hash})
             return {"data": result.rowcount == 1}
         if name == "enable_prearrival_tracking":
@@ -480,8 +643,20 @@ def rpc(body: RpcBody, request: Request, authorization: str | None = Header(defa
               VALUES(:id,:ref,:visit,:code,:patient,:age,:sex,:complaint,:flags,:level,'Chandrapuri District Hospital',:target,:indication,:mode,'pending_review',:at,:at,:actor,:actor_name)"""), {"id":transfer_id,"ref":reference,"visit":visit["id"],"code":visit["visit_code"],"patient":visit["display_name"] or "Name not recorded","age":visit["age_years"],"sex":visit["sex"],"complaint":visit["complaint"],"flags":visit["red_flags"],"level":int(visit["level"]),"target":args.get("p_target_hospital"),"indication":args.get("p_indication"),"mode":args.get("p_transport_mode"),"at":stamp,"actor":staff["id"],"actor_name":staff["staff_id"]})
             return {"data": [{"id":transfer_id,"reference_no":reference}]}
         if name == "set_transfer_status":
-            result = conn.execute(text("UPDATE transfer_requests SET status=:status,updated_at=:at,updated_by_name=:actor WHERE id=:id"), {"status":args.get("p_status"),"at":now(),"actor":staff["staff_id"],"id":args.get("p_transfer")})
-            return {"data": result.rowcount == 1}
+            status = args.get("p_status")
+            row = conn.execute(text("SELECT status,visit_id,target_hospital,origin_hospital FROM transfer_requests WHERE id=:id"), {"id": args.get("p_transfer")}).mappings().first()
+            if not row or status not in TRANSFER_TRANSITIONS.get(row["status"], set()): return {"data": False}
+            stamp = now()
+            result = conn.execute(text("UPDATE transfer_requests SET status=:status,updated_at=:at,updated_by_name=:actor WHERE id=:id AND status=:previous"), {"status": status, "at": stamp, "actor": staff["staff_id"], "id": args.get("p_transfer"), "previous": row["status"]})
+            if result.rowcount != 1: return {"data": False}
+            if status == "in_transit":
+                visit = conn.execute(text("SELECT stage FROM visits WHERE id=:id"), {"id": row["visit_id"]}).first()
+                if visit and visit[0] not in CLOSED_STAGES:
+                    conn.execute(text("UPDATE visits SET stage='left',stage_changed_at=:at,stage_changed_by_name=:actor,doctor_slot_id=NULL WHERE id=:id"), {"at": stamp, "actor": staff["staff_id"], "id": row["visit_id"]})
+                    _close_visit(conn, row["visit_id"], "left", stamp, staff["staff_id"], row["target_hospital"])
+                conn.execute(text("UPDATE transfer_requests SET exited_at=:at WHERE id=:id"), {"at": stamp, "id": args.get("p_transfer")})
+            _audit(conn, staff, "transfer_status", str(args.get("p_transfer")), {"from": row["status"], "to": status})
+            return {"data": True}
     raise HTTPException(404, "This local operation is not implemented.")
 
 

@@ -1,3 +1,5 @@
+> Historical audit snapshot from 2026-12-18. Its score and runtime findings are superseded by `FULL_CODE/docs/VALIDATION_AND_RUNTIME_STATUS.md` and `FULL_CODE/h1_triage/reports/H1_CURRENT_METRICS.md` (current score 0.554419, with validation and submission hashes).
+
 # ZENITH ’26 H1 — audit report
 
 **FACT:** Audit date: 2026-12-18. Scope: current checked-out repository and supplied synthetic organizer pack. Submission and data were treated as read-only; no hidden test labels were accessed. Browser/network limitations and runtime failures are marked below. Detailed evidence is in [INVENTORY.md](INVENTORY.md), [VERIFIED_FINDINGS.md](VERIFIED_FINDINGS.md), [COMPLIANCE_MATRIX.md](COMPLIANCE_MATRIX.md), and [data_profile.md](data_profile.md).

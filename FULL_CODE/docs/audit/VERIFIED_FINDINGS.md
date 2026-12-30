@@ -1,3 +1,5 @@
+> Historical audit snapshot from 2026-12-18. Its score and runtime findings are superseded by `FULL_CODE/docs/VALIDATION_AND_RUNTIME_STATUS.md` and `FULL_CODE/h1_triage/reports/H1_CURRENT_METRICS.md` (current score 0.554419, with validation and submission hashes).
+
 # Verified findings
 
 **FACT:** Read-only evidence digest for the ZENITH H1 audit on 2026-12-18. Full evidence: [INVENTORY.md](INVENTORY.md), [data_profile.md](data_profile.md), `*_score.json`, and the executed [hidden_checks.ts](hidden_checks.ts). This is not clinical validation.

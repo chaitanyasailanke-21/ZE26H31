@@ -1,39 +1,31 @@
 # Current H1 model metrics
 
-Generated: 2026-12-19T06:38:13.637604+05:30
-Git commit: `0ba49111d4f48088f862baf72934873dd9a124b7` (working tree dirty: True)
-Command: `python -m FULL_CODE.h1_triage.honest_eval` with `--data-dir <organizer-data>`
-Training window: through 2026-08-22 (15922 rows); validation: 2026-08-23 to 2026-08-29 (5533 rows)
-Test predictions: 8872 rows; test labels were not read.
+Generated: 2026-12-19; final inference-only safety reconciliation.
+Git commit: `bde411cafe666bbace72affcf68433feb5ea23e9` (working tree dirty: true)
+Training rows through 2026-08-22: 15,922; validation 2026-08-23 to 2026-08-29: 5,533 rows.
+Test predictions: 8,872 rows; hidden test labels were not read.
 
 ## Validation result (official scoring implementation)
 
-- Primary score: **0.571363**
+- Primary score: **0.554419**
 - Safety: 0.464246; cost 4383.000 / reference 8181.000
-- Strict emergency recall (explicit Level 1/2 only): **0.720930** (155/215)
+- Strict emergency recall: **0.720930** (155/215)
 - ABSTAIN-inclusive emergency recall: **0.827907** (178/215)
 - Explicit Level 1/2 precision: 0.159959 (155/969)
-- ABSTAIN: 276 total; 99 unassessable; 177 assessable under frozen expected-cost policy.
-- Section 7 forced referrals: 99; forced-referral vs label unassessable mismatches: 0.
-- Department accuracy: 0.668252; red-flag micro-F1: 0.604082; missed emergencies: 37.
-- Baseline strict recall: 0.525581; baseline ABSTAIN-inclusive recall: 0.539535; baseline explicit Level 1/2 precision: 0.567839.
+- ABSTAIN: 276 total; 99 truly unassessable; 177 assessable referrals under the frozen training-OOF 5% expected-cost cap.
+- Department accuracy: 0.668252; red-flag micro-F1: 0.434650; missed emergencies: 37.
+- Baseline primary: 0.456895; strict recall: 0.525581; inclusive recall: 0.539535.
 
-## Model and data identity
+Rule update 2026-12-30: "bleeding a lot" and "lot of blood" now raise RF_SEVERE_BLEEDING. No retraining. Validation predictions were rerun and are identical, so every score above is unchanged. In the submission, OPD-J9CEFXU0 gains the flag and four rows have a new confidence value.
 
-- Validation-scored portable model SHA-256: `915a62a61f9729bbf6eaeb2baa4b12f277c1bc82a36f583394cff977aee2197b`
-- Submission CSV SHA-256: `2bcd050eac2feaa0dae00b0b1d4588285f4e20f87db0801721a3d9ffddcaa872`
-- Validation recipe SHA-256: `08571684a188309fc6a3c53c19c8879c0ea2482e6c28894c27630bb31fbb4dd2`
-- Data file SHA-256 values: `{"intake_test.csv": "b870b1711fddfc82d22935d8c131d4aec834f28719e5cacbf288cf7f4d91071d", "intake_train.csv": "6e7e8c0bdcc94d7ce9b3418e4a0d3aa4c1dc02e2aabc927c4a9cf05d68d4f40a", "train_labels.csv": "76931d1a4bad04783d726774206185d3025411b51dc519d753ed17f361d560a8"}`
-- Model package versions: `{"lightgbm": "4.7.0", "numpy": "2.5.2", "pandas": "3.0.5", "scikit-learn": "1.9.0", "scipy": "1.18.1"}`; Python `3.13.17`.
-- The deployed demo API and the batch submission both call `predict_portable.predict_frame` with this same artifact directory.
-- The model was fit on the earlier training window only; the same model scored validation and generated test predictions. No validation labels were used to fit it.
+## Artifact identity
 
-## Local inference timing
-
-- Validation batch: 128654.438 ms total; 23.2522 ms/visit.
-- Test batch: 206500.526 ms total; 23.2755 ms/visit.
-- This is local batch prediction time, not HTTP or browser response latency.
+- Portable model SHA-256: `560b99249901afe66a515ac522643e660ebf3de72d951ed1b4120ada6425b515`
+- Submission CSV SHA-256: `d0a5e3e8cf0f9a321bada4603b5cc7175d2c167f0bcf8bec6fbb2cb1bdf2c1b1`
+- Validation predictions SHA-256: `0c28a6c8d4f5a42d6a03957497310039c257217898dfd85c552014e7b52950f2`
+- Single-intake local predictor timing: median 532.62 ms, p95 561.63 ms over 21 warmed calls, including portable bundle loading; excludes HTTP/browser overhead. The run manifest also records faster batch timing where the bundle is loaded once.
+- Re-score the saved validation pair with: `python -m FULL_CODE.h1_triage.official_evaluate --submission FULL_CODE/h1_triage/reports/validation_predictions.csv --truth FULL_CODE/h1_triage/reports/validation_truth.csv --out <score.json>`
 
 ## Limits
 
-All data is synthetic. This is advisory decision support, not a clinical device. The validation interval has been used in prior reports and is therefore a retrospective time split, not a newly untouched holdout. The hidden test labels are unavailable.
+Synthetic data only; retrospective time split, not a fresh holdout or clinical validation. Hidden test labels are unavailable. API/browser execution remains unverified.

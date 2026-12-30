@@ -70,6 +70,10 @@
         "cannot breathe",
         "can not breathe",
         "breathing difficulty",
+        "severe difficulty breathing",
+        "severe breathing difficulty",
+        "difficulty breathing severe",
+        "struggling for breath",
         "gasping",
         "choking",
         "struggling to breathe",
@@ -218,7 +222,11 @@
         "bleeding not stop",
         "khoon band nahi",
         "uncontrolled bleeding",
-        "wound bleed"
+        "uncontrolled major bleeding",
+        "uncontrolled wound bleeding",
+        "wound bleed",
+        "bleeding a lot",
+        "lot of blood"
       ]
     },
     {
@@ -979,6 +987,9 @@
         "shortness of breath",
         "short of breath",
         "difficulty breathing",
+        "severe difficulty breathing",
+        "severe breathing difficulty",
+        "struggling for breath",
         "labored breathing",
         "laboured breathing",
         "struggling to breathe",

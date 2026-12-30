@@ -39,6 +39,7 @@ import conditionCatalog from '../data/conditions_catalog.json';
 const TAB_TO_ROUTE: Record<string, string> = {
   triage: '/staff/triage',
   queues: '/staff/queues',
+  alerts: '/staff/alerts',
   'bed-board': '/staff/bed-board',
   ambulances: '/staff/ambulances',
   transfers: '/staff/transfers',
@@ -54,6 +55,7 @@ const TAB_TO_ROUTE: Record<string, string> = {
 const STAFF_SEARCH_PAGES = [
   { label: 'Triage', path: '/staff/triage', tab: 'triage', keywords: 'quick intake' },
   { label: 'Queue', path: '/staff/queues', tab: 'queues', keywords: 'waiting called journey' },
+  { label: 'Alerts', path: '/staff/alerts', tab: 'alerts', keywords: 'overdue capacity warning' },
   { label: 'Bed Board', path: '/staff/bed-board', tab: 'bed-board', keywords: 'beds ward' },
   { label: 'Ambulances', path: '/staff/ambulances', tab: 'ambulances', keywords: 'driver location tracking eta' },
   { label: 'Transfers', path: '/staff/transfers', tab: 'transfers', keywords: 'hospital transfer referral destination' },
@@ -73,9 +75,9 @@ const Sidebar: React.FC = () => {
 
   const currentTab = getTabForPath(location.pathname);
 
-  const pendingTriage = patients.filter(p => p.clinicianReviewStatus === 'Pending Review').length;
-  const icuAvail = beds.filter(b => b.careLevel === 'ICU' && b.status === 'Available').length;
-  const activeQ = queues.filter(q => q.status === 'Active' || q.status === 'Fast-Track').length;
+  const pendingTriage = patients.filter(p => p.status === 'Waiting Triage').length;
+  const icuAvail = beds.filter(b => b.careLevel.toUpperCase() === 'ICU' && b.status === 'Available').length;
+  const activeQ = queues.filter(q => q.stage === 'Waiting Call' || q.stage === 'In Consultation').length;
   const labBottlenecks = labSamples.filter(s => s.isBottleneck).length;
   const pendingTransfers = transfers.filter(t => t.status === 'Pending Review' || t.status === 'In-Transit').length;
   interface NavItem { id: string; label: string; icon: React.ComponentType<{className?:string}>; badge?: number|string; badgeColor?: string; subtext?: string; }
@@ -83,6 +85,7 @@ const Sidebar: React.FC = () => {
     { title: 'CARE', items: [
       { id: 'triage', label: 'Triage', icon: Stethoscope, badge: pendingTriage || undefined, badgeColor: 'bg-amber-500' },
       { id: 'queues', label: 'Queue', icon: ListOrdered, badge: activeQ },
+      { id: 'alerts', label: 'Alerts', icon: AlertTriangle, badge: alerts.filter(a => !a.resolved).length || undefined, badgeColor: 'bg-red-600' },
       { id: 'bed-board', label: 'Bed Board', icon: BedDouble, subtext: `${icuAvail} ICU` },
       { id: 'ambulances', label: 'Ambulances', icon: PhoneForwarded },
       { id: 'transfers', label: 'Transfers', icon: ClipboardEdit },
@@ -111,7 +114,7 @@ const Sidebar: React.FC = () => {
   };
 
   const content = (
-    <div className="flex flex-col h-full bg-[#14532D] text-slate-100 select-none">
+    <div className="flex w-full min-w-0 flex-col h-full bg-[#14532D] text-slate-100 select-none">
       {/* Brand */}
       <div className="p-3.5 border-b border-neutral-700/80 flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -197,9 +200,7 @@ const StaffHeader: React.FC<{ onQuickTriage: () => void }> = ({ onQuickTriage })
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [recentSearches, setRecentSearches] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem('gh-recent-searches') ?? '[]').slice(0, 5); } catch { return []; }
-  });
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const searchRef = useRef<HTMLInputElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -231,12 +232,12 @@ const StaffHeader: React.FC<{ onQuickTriage: () => void }> = ({ onQuickTriage })
     : [];
   const hasMatches = matchPatients.length > 0 || matchBeds.length > 0 || matchTokens.length > 0 || matchConditions.length > 0 || matchPages.length > 0;
 
+  // Search terms are often patient names, so they stay in memory and end with the session.
   const rememberSearch = () => {
     const term = globalSearch.trim();
     if (!term) return;
     const next = [term, ...recentSearches.filter(item => item.toLowerCase() !== term.toLowerCase())].slice(0, 5);
     setRecentSearches(next);
-    try { localStorage.setItem('gh-recent-searches', JSON.stringify(next)); } catch { /* Optional browser preference. */ }
   };
 
   useEffect(() => {
@@ -361,7 +362,7 @@ const StaffHeader: React.FC<{ onQuickTriage: () => void }> = ({ onQuickTriage })
         {/* Right: language + role switcher + theme toggle + notifications + profile */}
         <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
           <button type="button" onClick={onQuickTriage}
-            className="min-h-[44px] rounded-lg bg-primary px-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="min-h-[44px] rounded-lg bg-primary px-3 text-sm font-semibold text-primary-contrast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label="Open Quick Triage">Quick Triage</button>
           <ThemeToggle compact />
 
@@ -402,9 +403,9 @@ const StaffHeader: React.FC<{ onQuickTriage: () => void }> = ({ onQuickTriage })
                   }
                 </div>
                 <div className="px-3 pt-2 border-t border-border text-center">
-                  <button onClick={() => { navigate('/staff/queues'); setShowNotifications(false); }}
+                  <button onClick={() => { navigate('/staff/alerts'); setShowNotifications(false); }}
                     className="w-full min-h-[44px] py-2 text-xs text-primary font-semibold flex items-center justify-center gap-1 hover:underline">
-                    Open patient queue <ExternalLink className="w-3 h-3" />
+                    Open all alerts <ExternalLink className="w-3 h-3" />
                   </button>
                 </div>
               </div>

@@ -63,7 +63,7 @@ export const MetricsPage: React.FC = () => {
     <main className="space-y-6 p-4 md:p-6">
       <header>
         <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">H1 validation metrics</h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Untouched validation window: 2026-08-23 to 2026-08-29 ({count(score.n_scored)} visits).</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Retrospective validation window, already used in earlier reports: 2026-08-23 to 2026-08-29 ({count(score.n_scored)} visits).</p>
       </header>
 
       <section aria-label="Emergency recall definitions" className="rounded-lg border border-green-800 bg-green-900 p-5 text-white">

@@ -9,6 +9,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useHospital } from '../../context/HospitalContext';
 import { AlertSeverity, UserRole } from '../../types';
+import { canResolveAlert } from '../../services/alerts';
 import { EmptyState } from '../ui/EmptyState';
 
 interface AlertsPageProps {
@@ -18,7 +19,7 @@ interface AlertsPageProps {
 export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
   const navigate = useNavigate();
   const _navigateTab = onNavigateTab ?? ((tabId: string) => navigate(`/staff/${tabId}`));
-  const { alerts, acknowledgeAlert, assignAlert, resolveAlert, activeRole } = useHospital();
+  const { alerts, acknowledgeAlert, assignAlert, resolveAlert, activeRole, alertsError } = useHospital();
   const [filterSeverity, setFilterSeverity] = useState<string>('All');
   const [filterCategory, setFilterCategory] = useState<string>('All');
 
@@ -35,7 +36,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
       case 'Warning':
         return 'bg-amber-400 text-[#202720] border-amber-500 font-bold';
       default:
-        return 'bg-primary text-white border-primary font-semibold';
+        return 'bg-primary text-primary-contrast border-primary font-semibold';
     }
   };
 
@@ -49,7 +50,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
             <h2 className="text-base font-bold text-text">Hospital Operations Alerts &amp; Incident Resolution</h2>
           </div>
           <p className="text-xs text-text-muted mt-0.5">
-            Automated threshold surveillance for capacity saturation, long emergency wait times, stale bed telemetry feeds, and bottlenecks.
+            Built from saved visits, beds and transfers. An alert clears when its cause is fixed. A clinician decides.
           </p>
         </div>
 
@@ -94,11 +95,10 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
             className="min-h-[44px] bg-surface-muted border border-border rounded-lg px-3 py-2 text-text font-semibold"
           >
             <option value="All">All Categories</option>
-            <option value="Capacity">Capacity Threshold</option>
-            <option value="Wait Time">Wait Time SLA</option>
-            <option value="Stale Feed">Stale Sensor Telemetry</option>
-            <option value="Lab Bottleneck">Lab Bottleneck</option>
-            <option value="Transfer Delay">Transfer Delay</option>
+            <option value="Clinical Triage">Clinical triage</option>
+            <option value="Wait Time">Wait limit</option>
+            <option value="Capacity">Bed capacity</option>
+            <option value="Transfer Delay">Transfer delay</option>
           </select>
         </div>
 
@@ -107,6 +107,8 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
         </span>
       </div>
 
+      {alertsError && <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{alertsError}</p>}
+
       {/* Alert Cards */}
       <div className="space-y-3">
         {filteredAlerts.length === 0 ? (
@@ -114,7 +116,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
             <EmptyState
               icon={<CheckCircle2 className="w-8 h-8" />}
               title="No operational alerts match the selected filters"
-              description="Reset filters to view all active and resolved hospital alerts."
+              description="Alerts appear here when a patient, bed or transfer needs attention."
               action={
                 (filterSeverity !== 'All' || filterCategory !== 'All') ? (
                   <button
@@ -123,7 +125,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
                       setFilterSeverity('All');
                       setFilterCategory('All');
                     }}
-                    className="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold hover:bg-primary-hover transition-colors cursor-pointer"
+                    className="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-primary-contrast text-xs font-semibold hover:bg-primary-hover transition-colors cursor-pointer"
                   >
                     Clear alert filters
                   </button>
@@ -173,13 +175,11 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
                     id={`assign-${alert.id}`}
                     disabled={alert.resolved}
                     value={alert.assignedRole || ''}
-                    onChange={(e) => assignAlert(alert.id, e.target.value as UserRole)}
+                    onChange={(e) => void assignAlert(alert.id, e.target.value as UserRole)}
                     className="min-h-[44px] bg-surface-muted border border-border rounded-lg px-2.5 py-2 text-xs font-semibold text-text disabled:opacity-50"
                   >
-                    <option value="Bed Manager">Bed Manager</option>
-                    <option value="Doctor">Doctor</option>
+                    <option value="" disabled>Not assigned</option>
                     <option value="Nurse">Nurse</option>
-                    <option value="Lab Technician">Lab Technician</option>
                     <option value="Admin">Admin</option>
                   </select>
                 </div>
@@ -195,7 +195,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
                     onClick={() => _navigateTab(alert.targetLink!.replace('/', ''))}
                     className="min-h-[44px] text-primary hover:underline font-semibold flex items-center gap-1.5 text-xs cursor-pointer"
                   >
-                    <span>Open associated workflow module</span>
+                    <span>Open related page</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </button>
                 ) : <div />}
@@ -204,17 +204,21 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onNavigateTab }) => {
                   {!alert.acknowledged && !alert.resolved && (
                     <button
                       type="button"
-                      onClick={() => acknowledgeAlert(alert.id)}
+                      onClick={() => void acknowledgeAlert(alert.id)}
                       className="min-h-[44px] px-3.5 py-2 bg-surface border border-border hover:bg-surface-muted text-text font-semibold rounded-lg text-xs transition-colors cursor-pointer"
                     >
                       Acknowledge (as {activeRole})
                     </button>
                   )}
 
-                  {!alert.resolved && (
+                  {!alert.resolved && !canResolveAlert(alert.id) && (
+                    <span className="text-text-muted">Clears when the patient is assessed or seen</span>
+                  )}
+
+                  {!alert.resolved && canResolveAlert(alert.id) && (
                     <button
                       type="button"
-                      onClick={() => resolveAlert(alert.id)}
+                      onClick={() => void resolveAlert(alert.id)}
                       className="min-h-[44px] px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg text-xs shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />

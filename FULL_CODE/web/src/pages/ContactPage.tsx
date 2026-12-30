@@ -173,7 +173,7 @@ export function ContactPage() {
         <button
           type="submit"
           disabled={state === 'pending'}
-          className="w-full min-h-[48px] bg-primary hover:bg-primary/90 disabled:opacity-60 text-white font-semibold rounded-lg px-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] focus-visible:ring-offset-2"
+          className="w-full min-h-[48px] bg-primary hover:bg-primary/90 disabled:opacity-60 text-primary-contrast font-semibold rounded-lg px-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14532D] focus-visible:ring-offset-2"
         >
           {state === 'pending' ? 'Sending…' : 'Send message'}
         </button>

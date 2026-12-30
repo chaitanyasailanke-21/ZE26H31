@@ -4,6 +4,7 @@ import { ArrowRight, Clock, Loader2, Search, UserPlus } from 'lucide-react';
 import { localApi } from '../../lib/localApi';
 import { useAuth } from '../../context/AuthContext';
 import { localApiMessage } from '../../services/localApiMessage';
+import { assessedLevel } from '../../services/visitMapping';
 import { DEFAULT_WAIT_CAPS, QUEUE_STAGES, queueDeadline, queueLevel, sortFairQueue, validateWaitCaps, waitCapMinutes, type QueueStage, type QueueWaitCaps } from '../../triage/queueOrder';
 
 interface Visit {
@@ -253,7 +254,7 @@ export const RealtimeQueuePage: React.FC = () => {
           </div>
           <p className="mt-0.5 text-xs text-text-muted">Patient wait times are actively monitored and adjusted by the Triage team.</p>
         </div>
-        <Link to="/staff/triage" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-primary px-3 text-xs font-semibold text-primary"><UserPlus size={14}/>New intake</Link>
+        <div className="flex flex-wrap gap-2"><Link to="/staff/display" className="inline-flex min-h-10 items-center rounded-lg border border-border px-3 text-xs font-semibold text-text">Waiting display</Link><Link to="/staff/triage" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-primary px-3 text-xs font-semibold text-primary"><UserPlus size={14}/>New intake</Link></div>
       </div>
       <div className="mt-3 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {summary.map(item => <div key={item.label} className="min-w-0 rounded-lg border border-border bg-surface-muted p-2">
@@ -272,7 +273,7 @@ export const RealtimeQueuePage: React.FC = () => {
         <label className="text-xs text-text-muted">Number of doctors
           <input aria-label="Number of doctors on duty" type="number" min="0" max="50" step="1" value={doctorCountDraft} disabled={occupiedDoctors > 0 || savingDoctorCount} onChange={event => setDoctorCountDraft(event.target.value)} className="mt-1 min-h-10 w-28 rounded-lg border border-border bg-surface px-3 text-sm text-text disabled:opacity-60" />
         </label>
-        <button type="button" onClick={() => void saveDoctorCount()} disabled={occupiedDoctors > 0 || savingDoctorCount || Number(doctorCountDraft) === doctorCount} className="min-h-10 rounded-lg bg-primary px-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{savingDoctorCount ? 'Saving…' : 'Set today’s count'}</button>
+        <button type="button" onClick={() => void saveDoctorCount()} disabled={occupiedDoctors > 0 || savingDoctorCount || Number(doctorCountDraft) === doctorCount} className="min-h-10 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-contrast disabled:cursor-not-allowed disabled:opacity-50">{savingDoctorCount ? 'Saving…' : 'Set today’s count'}</button>
       </div>
       {occupiedDoctors > 0 && <p className="w-full text-xs text-amber-800">The count is locked until every active consultation ends.</p>}
     </section>
@@ -308,13 +309,13 @@ export const RealtimeQueuePage: React.FC = () => {
                 const consult = visit.stage === 'with_doctor' ? consultationMinutes(visit.reasons, now) : null;
                 const nextStage = NEXT_STAGE[visit.stage];
                 return <li key={visit.id} className={`rounded-md border p-1.5 ${overdue ? 'border-red-400 bg-red-50 dark:bg-red-950/20' : 'border-border'}`}>
-                  <div className="flex items-start justify-between gap-1"><span className="truncate font-mono text-[10px] text-text-muted">{visitCode(visit)}</span><span className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold ${level <= 2 ? 'bg-red-100 text-red-800' : level === 3 ? 'bg-amber-100 text-amber-900' : 'bg-surface-muted text-text-muted'}`}>L{level} · {waitCapMinutes(visit.level, caps)}m</span></div>
+                  <div className="flex items-start justify-between gap-1"><span className="truncate font-mono text-[10px] text-text-muted">{visitCode(visit)}</span><span className={`shrink-0 rounded px-1 py-0.5 text-[9px] font-bold ${level <= 2 ? 'bg-red-100 text-red-800' : level === 3 ? 'bg-amber-100 text-amber-900' : 'bg-surface-muted text-text-muted'}`}>{assessedLevel(visit.level) === null ? 'Nurse review' : `L${level}`} · {waitCapMinutes(visit.level, caps)}m</span></div>
                   {visit.stage === 'called' && <p className="mt-1 rounded bg-red-50 px-1 py-0.5 text-[9px] font-semibold text-red-800">Called · ready for doctor</p>}
                   {overdue && <p className="mt-1 text-[9px] font-semibold text-red-700">◷ {elapsed}m · Overdue</p>}
                   <p className="mt-1 line-clamp-2 text-[11px] font-semibold leading-tight text-text">{visit.display_name || 'Patient'} · {ageLabel(visit)}</p>
                   <p className="line-clamp-2 text-[10px] leading-tight text-text-muted">{visit.complaint || visit.department || 'Complaint pending'}</p>
                   {visit.stage === 'with_doctor' && <p className="mt-1 text-[9px] text-text-muted">Doctor {visit.doctor_slot_id ?? 'assigned'} · Consulting{consult !== null ? ` · ${consult}m` : ''}</p>}
-                  {nextStage && <button type="button" disabled={moving === visit.id} onClick={() => void move(visit, nextStage)} className="mt-1.5 inline-flex min-h-8 w-full items-center justify-center gap-0.5 rounded-md bg-primary px-1 text-[10px] font-semibold text-white disabled:opacity-50">{moving === visit.id ? 'Saving…' : stageAction(visit.stage)}<ArrowRight size={11}/></button>}
+                  {nextStage && <button type="button" disabled={moving === visit.id} onClick={() => void move(visit, nextStage)} className="mt-1.5 inline-flex min-h-8 w-full items-center justify-center gap-0.5 rounded-md bg-primary px-1 text-[10px] font-semibold text-primary-contrast disabled:opacity-50">{moving === visit.id ? 'Saving…' : stageAction(visit.stage)}<ArrowRight size={11}/></button>}
                   {visit.stage === 'left' && <p className="mt-1 rounded bg-emerald-50 px-1 py-0.5 text-[9px] font-medium text-emerald-800">Exit logged</p>}
                 </li>;
               })}

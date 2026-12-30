@@ -262,7 +262,9 @@ export const PatientsPage: React.FC<PatientsPageProps> = ({ onOpenNewTriage }) =
 
                     {/* Acuity Badge (Number + Word) */}
                     <td className="py-3 px-3">
-                      <PriorityBadge priority={patient.acuityPriority} />
+                      {patient.triageSnapshot?.abstained
+                        ? <span className="rounded border border-red-300 bg-red-100 px-2 py-1 text-xs font-bold text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200">Nurse review</span>
+                        : <PriorityBadge priority={patient.acuityPriority} />}
                     </td>
 
                     {/* Dept & Arrival */}
@@ -270,7 +272,7 @@ export const PatientsPage: React.FC<PatientsPageProps> = ({ onOpenNewTriage }) =
                       <div className="font-medium text-text">{patient.department}</div>
                       <div className="text-xs text-text-muted flex items-center gap-1">
                         <Clock className="w-3 h-3" />
-                        <span>{patient.arrivalTime}</span>
+                        <span>{new Date(patient.arrivalTime).toLocaleString()}</span>
                       </div>
                     </td>
 
@@ -283,11 +285,11 @@ export const PatientsPage: React.FC<PatientsPageProps> = ({ onOpenNewTriage }) =
                     <td className="py-3 px-3">
                       <div className="flex items-center gap-2 text-xs text-text-muted font-mono">
                         <span title="Heart Rate" className={patient.vitals.heartRate > 110 ? 'text-[#B91C1C] dark:text-red-400 font-bold' : ''}>
-                          HR {patient.vitals.heartRate}
+                          HR {patient.vitals.heartRate || '—'}
                         </span>
                         <span>•</span>
                         <span title="SpO2" className={patient.vitals.spO2 < 92 ? 'text-[#B91C1C] dark:text-red-400 font-bold' : ''}>
-                          SpO2 {patient.vitals.spO2}%
+                          SpO2 {patient.vitals.spO2 ? `${patient.vitals.spO2}%` : '—'}
                         </span>
                       </div>
                     </td>

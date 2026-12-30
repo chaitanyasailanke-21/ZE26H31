@@ -8,9 +8,13 @@ The browser SDK and database credentials were removed from the web package. Host
 
 ## Verification
 
+Latest run: 2026-12-28.
+
 - `npm run lint`: PASS.
-- `npm test -- --pool=threads --maxWorkers=1`: PASS, 23 files / 177 tests.
+- `npm test`: PASS, 27 files / 208 tests.
 - `npm run build`: PASS, including the secret scan.
-- Python syntax compilation: PASS.
-- Local API startup, login, SQLite CRUD through the browser, and phone tracking: UNVERIFIED because FastAPI and SQLAlchemy are not installed in this environment and no browser session was run.
+- `python -m pytest FULL_CODE/h1_triage/tests`: PASS, 38 tests.
+- `python -m pytest FULL_CODE/backend`: PASS, 25 tests.
+- Main staff workflows: checked in a browser with DEMO data. See `../VALIDATION_AND_RUNTIME_STATUS.md`.
+- Phone tracking, driver links and ambulance trips: UNVERIFIED.
 - Hosted records were not read, migrated, or changed.

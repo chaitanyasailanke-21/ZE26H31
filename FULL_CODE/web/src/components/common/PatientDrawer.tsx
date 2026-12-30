@@ -18,27 +18,64 @@ import { useHospital } from '../../context/HospitalContext';
 import { AcuityPriority } from '../../types';
 import { PriorityBadge, TRIAGE_LEVEL_META } from '../ui/Badge';
 
+/** A new key per patient discards any half-typed override or error from the previous patient. */
 export const PatientDrawer: React.FC = () => {
-  const { selectedPatient, setSelectedPatientId, reviewTriage, markTriageReviewStatus, activeRole, beds } = useHospital();
+  const { selectedPatientId } = useHospital();
+  return <PatientDrawerContent key={selectedPatientId ?? 'closed'} />;
+};
+
+const PatientDrawerContent: React.FC = () => {
+  const { selectedPatient, setSelectedPatientId, reviewTriage, flagForClinicianReview, activeRole, beds } = useHospital();
   const [showOverrideForm, setShowOverrideForm] = useState(false);
   const [overridePriority, setOverridePriority] = useState<AcuityPriority>(2);
   const [overrideReason, setOverrideReason] = useState('');
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [reviewPending, setReviewPending] = useState(false);
 
   if (!selectedPatient) return null;
 
   const assignedBed = beds.find(b => b.id === selectedPatient.assignedBedId);
   const levelMeta = TRIAGE_LEVEL_META[selectedPatient.acuityPriority];
+  const unassessed = selectedPatient.triageSnapshot?.abstained === true;
 
-  const handleConfirmReview = () => {
-    reviewTriage(selectedPatient.id, 'confirm');
+  const handleConfirmReview = async () => {
+    setReviewError(null);
+    setReviewPending(true);
+    try {
+      await reviewTriage(selectedPatient.id, 'confirm');
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : 'Could not save the nurse review.');
+    } finally {
+      setReviewPending(false);
+    }
   };
 
-  const handleOverrideSubmit = (e: React.FormEvent) => {
+  const handleFlag = async () => {
+    setReviewError(null);
+    setReviewPending(true);
+    try {
+      await flagForClinicianReview(selectedPatient.id, `Flagged by ${activeRole} for a second clinician review`);
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : 'Could not flag this visit.');
+    } finally {
+      setReviewPending(false);
+    }
+  };
+
+  const handleOverrideSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!overrideReason.trim()) return;
-    reviewTriage(selectedPatient.id, 'override', overridePriority, overrideReason);
-    setShowOverrideForm(false);
-    setOverrideReason('');
+    setReviewError(null);
+    setReviewPending(true);
+    try {
+      await reviewTriage(selectedPatient.id, 'override', overridePriority, overrideReason);
+      setShowOverrideForm(false);
+      setOverrideReason('');
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : 'Could not save the nurse override.');
+    } finally {
+      setReviewPending(false);
+    }
   };
 
   return (
@@ -51,6 +88,8 @@ export const PatientDrawer: React.FC = () => {
 
       {/* Drawer Panel */}
       <aside 
+        role="dialog"
+        aria-modal="true"
         aria-label={`Encounter Details: ${selectedPatient.name}`}
         className="relative w-full max-w-xl bg-surface text-text shadow-2xl h-full flex flex-col z-10 border-l border-border animate-in slide-in-from-right duration-200"
       >
@@ -66,7 +105,7 @@ export const PatientDrawer: React.FC = () => {
                 <span className="text-xs text-slate-300 font-mono">({selectedPatient.mrn})</span>
               </div>
               <p className="text-xs text-slate-300">
-                {selectedPatient.age} yrs â€¢ {selectedPatient.gender} â€¢ <strong className="text-green-300">{selectedPatient.department}</strong>
+                {selectedPatient.age} yrs • {selectedPatient.gender} • <strong className="text-green-300">{selectedPatient.department}</strong>
               </p>
             </div>
           </div>
@@ -98,20 +137,22 @@ export const PatientDrawer: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <PriorityBadge priority={selectedPatient.acuityPriority} className="text-sm px-3 py-1.5" />
+              {unassessed
+                ? <span className="rounded border border-red-300 bg-red-100 px-3 py-1.5 text-sm font-bold text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200">Nurse review</span>
+                : <PriorityBadge priority={selectedPatient.acuityPriority} className="text-sm px-3 py-1.5" />}
               <div>
                 <p className="font-semibold text-text text-sm">
-                  {levelMeta.label}
+                  {unassessed ? 'No level assigned. Seen with Level 2 until a nurse assesses.' : levelMeta.label}
                 </p>
                 <p className="text-xs text-text-muted">
-                  Arrival: {selectedPatient.arrivalTime} â€¢ Current: <span className="font-medium text-text">{selectedPatient.status}</span>
+                  Arrival: {new Date(selectedPatient.arrivalTime).toLocaleString()} • Current: <span className="font-medium text-text">{selectedPatient.status}</span>
                 </p>
               </div>
             </div>
 
             {selectedPatient.triageNotes && (
-              <div className="mt-3 text-xs bg-white p-2.5 rounded-lg border border-slate-200 text-slate-700">
-                <span className="font-semibold text-green-700">Decision Support Notes: </span>
+              <div className="mt-3 text-xs bg-surface p-2.5 rounded-lg border border-border text-text">
+                <span className="font-semibold text-green-700 dark:text-green-300">Decision Support Notes: </span>
                 {selectedPatient.triageNotes}
               </div>
             )}
@@ -142,7 +183,8 @@ export const PatientDrawer: React.FC = () => {
             {/* Clinician Review Actions (Doctor or Nurse role) */}
             <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center gap-2">
               <button
-                onClick={() => markTriageReviewStatus(selectedPatient.id, 'Clinician Confirmed', `Reviewed and approved by ${activeRole}`)}
+                onClick={handleConfirmReview}
+                disabled={reviewPending}
                 className={`min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold shadow-xs transition-colors ${
                   selectedPatient.clinicianReviewStatus === 'Clinician Confirmed'
                     ? 'bg-[#15803D] text-white'
@@ -155,7 +197,8 @@ export const PatientDrawer: React.FC = () => {
               </button>
 
               <button
-                onClick={() => markTriageReviewStatus(selectedPatient.id, 'Needs Clinician Review', `Flagged by ${activeRole} for secondary physician review`)}
+                onClick={() => void handleFlag()}
+                disabled={reviewPending}
                 className={`min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                   selectedPatient.clinicianReviewStatus === 'Needs Clinician Review'
                     ? 'bg-amber-100 border-amber-300 text-amber-900 font-bold dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800'
@@ -176,6 +219,7 @@ export const PatientDrawer: React.FC = () => {
                 <span>Override Level</span>
               </button>
             </div>
+            {reviewError && <p role="alert" className="mt-2 rounded-lg border border-danger/30 bg-danger/5 p-2 text-sm text-danger">{reviewError}</p>}
 
             {/* Inline Override Form */}
             {showOverrideForm && (
@@ -217,9 +261,10 @@ export const PatientDrawer: React.FC = () => {
                   </button>
                   <button
                     type="submit"
+                    disabled={reviewPending}
                     className="min-h-[44px] px-4 py-2 text-xs bg-primary text-primary-contrast font-semibold rounded-lg hover:opacity-90"
                   >
-                    Submit Clinical Override
+                    {reviewPending ? 'Saving review…' : 'Submit Clinical Override'}
                   </button>
                 </div>
               </form>
@@ -228,19 +273,19 @@ export const PatientDrawer: React.FC = () => {
 
           {/* Chief Complaint */}
           <div>
-            <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Chief Complaint & Intake</h3>
-            <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-slate-800 space-y-2">
-              <p>{selectedPatient.chiefComplaint}</p>
+            <h3 className="text-xs font-bold text-text-muted uppercase tracking-wider mb-1.5">Chief Complaint & Intake</h3>
+            <div className="bg-surface-muted border border-border p-3 rounded-xl text-text space-y-2">
+              <p>{selectedPatient.chiefComplaint || 'No complaint recorded'}</p>
               {(selectedPatient.knownConditions?.length || selectedPatient.currentMedicines?.length) ? (
-                <div className="pt-2 border-t border-slate-200 flex flex-wrap gap-3 text-xs text-slate-600">
+                <div className="pt-2 border-t border-border flex flex-wrap gap-3 text-xs text-text-muted">
                   {selectedPatient.knownConditions && selectedPatient.knownConditions.length > 0 && (
                     <span>
-                      <strong className="text-slate-700">Conditions:</strong> {selectedPatient.knownConditions.join(', ')}
+                      <strong className="text-text">Conditions:</strong> {selectedPatient.knownConditions.join(', ')}
                     </span>
                   )}
                   {selectedPatient.currentMedicines && selectedPatient.currentMedicines.length > 0 && (
                     <span>
-                      <strong className="text-slate-700">Medicines:</strong> {selectedPatient.currentMedicines.join(', ')}
+                      <strong className="text-text">Medicines:</strong> {selectedPatient.currentMedicines.join(', ')}
                     </span>
                   )}
                 </div>
@@ -276,83 +321,83 @@ export const PatientDrawer: React.FC = () => {
           {/* Vital Signs Grid */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-xs font-bold text-text-muted uppercase tracking-wider flex items-center gap-1.5">
                 <Heart className="w-3.5 h-3.5 text-rose-500" />
                 <span>Physiological Parameters (Sanitized Triage Vitals)</span>
               </h3>
-              <span className="text-xs text-slate-400">Captured on intake</span>
+              <span className="text-xs text-text-muted">Captured on intake</span>
             </div>
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
-                <span className="text-xs text-slate-400 block">Heart Rate</span>
+              <div className="bg-surface-muted border border-border rounded-xl p-2.5 text-center">
+                <span className="text-xs text-text-muted block">Heart Rate</span>
                 {selectedPatient.vitals.heartRate > 0 ? (
-                  <span className={`text-base font-bold ${selectedPatient.vitals.heartRate > 110 || selectedPatient.vitals.heartRate < 50 ? 'text-rose-600' : 'text-slate-800'}`}>
-                    {selectedPatient.vitals.heartRate} <span className="text-xs font-normal text-slate-500">bpm</span>
+                  <span className={`text-base font-bold ${selectedPatient.vitals.heartRate > 110 || selectedPatient.vitals.heartRate < 50 ? 'text-rose-600 dark:text-rose-400' : 'text-text'}`}>
+                    {selectedPatient.vitals.heartRate} <span className="text-xs font-normal text-text-muted">bpm</span>
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-amber-700">Missing</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">Missing</span>
                 )}
               </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
-                <span className="text-xs text-slate-400 block">Blood Pressure</span>
+              <div className="bg-surface-muted border border-border rounded-xl p-2.5 text-center">
+                <span className="text-xs text-text-muted block">Blood Pressure</span>
                 {selectedPatient.vitals.bloodPressureSys > 0 && selectedPatient.vitals.bloodPressureDia > 0 ? (
-                  <span className={`text-base font-bold ${selectedPatient.vitals.bloodPressureSys < 90 || selectedPatient.vitals.bloodPressureSys > 180 ? 'text-rose-600' : 'text-slate-800'}`}>
+                  <span className={`text-base font-bold ${selectedPatient.vitals.bloodPressureSys < 90 || selectedPatient.vitals.bloodPressureSys > 180 ? 'text-rose-600 dark:text-rose-400' : 'text-text'}`}>
                     {selectedPatient.vitals.bloodPressureSys}/{selectedPatient.vitals.bloodPressureDia}
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-amber-700">Missing</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">Missing</span>
                 )}
               </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
-                <span className="text-xs text-slate-400 block">SpO2 (Pulse Ox)</span>
+              <div className="bg-surface-muted border border-border rounded-xl p-2.5 text-center">
+                <span className="text-xs text-text-muted block">SpO2 (Pulse Ox)</span>
                 {selectedPatient.vitals.spO2 > 0 ? (
-                  <span className={`text-base font-bold ${selectedPatient.vitals.spO2 < 92 ? 'text-rose-600' : 'text-emerald-700'}`}>
+                  <span className={`text-base font-bold ${selectedPatient.vitals.spO2 < 92 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-300'}`}>
                     {selectedPatient.vitals.spO2}%
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-amber-700">Missing</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">Missing</span>
                 )}
               </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
-                <span className="text-xs text-slate-400 block">Resp Rate</span>
+              <div className="bg-surface-muted border border-border rounded-xl p-2.5 text-center">
+                <span className="text-xs text-text-muted block">Resp Rate</span>
                 {selectedPatient.vitals.respiratoryRate > 0 ? (
-                  <span className={`text-base font-bold ${selectedPatient.vitals.respiratoryRate > 24 ? 'text-amber-700' : 'text-slate-800'}`}>
-                    {selectedPatient.vitals.respiratoryRate} <span className="text-xs font-normal text-slate-500">/min</span>
+                  <span className={`text-base font-bold ${selectedPatient.vitals.respiratoryRate > 24 ? 'text-amber-700 dark:text-amber-300' : 'text-text'}`}>
+                    {selectedPatient.vitals.respiratoryRate} <span className="text-xs font-normal text-text-muted">/min</span>
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-amber-700">Missing</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">Missing</span>
                 )}
               </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
-                <span className="text-xs text-slate-400 block">Core Temp</span>
+              <div className="bg-surface-muted border border-border rounded-xl p-2.5 text-center">
+                <span className="text-xs text-text-muted block">Core Temp</span>
                 {selectedPatient.vitals.temperatureC > 0 ? (
-                  <span className={`text-base font-bold ${selectedPatient.vitals.temperatureC >= 38.5 ? 'text-rose-600' : 'text-slate-800'}`}>
-                    {selectedPatient.vitals.temperatureC}Â°C
+                  <span className={`text-base font-bold ${selectedPatient.vitals.temperatureC >= 38.5 ? 'text-rose-600 dark:text-rose-400' : 'text-text'}`}>
+                    {selectedPatient.vitals.temperatureC}°C
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-amber-700">Missing</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">Missing</span>
                 )}
               </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
-                <span className="text-xs text-slate-400 block">Glasgow Coma</span>
+              <div className="bg-surface-muted border border-border rounded-xl p-2.5 text-center">
+                <span className="text-xs text-text-muted block">Glasgow Coma</span>
                 {selectedPatient.vitals.gcs ? (
-                  <span className={`text-base font-bold ${selectedPatient.vitals.gcs < 14 ? 'text-amber-700' : 'text-slate-800'}`}>
-                    {selectedPatient.vitals.gcs} <span className="text-xs font-normal text-slate-500">/15</span>
+                  <span className={`text-base font-bold ${selectedPatient.vitals.gcs < 14 ? 'text-amber-700 dark:text-amber-300' : 'text-text'}`}>
+                    {selectedPatient.vitals.gcs} <span className="text-xs font-normal text-text-muted">/15</span>
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-amber-700">Missing</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">Missing</span>
                 )}
               </div>
             </div>
           </div>
 
           {/* Bed Allocation Status */}
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+          <div className="bg-surface-muted border border-border rounded-xl p-3.5 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <BedDouble className="w-5 h-5 text-green-600" />
               <div>
-                <span className="text-xs font-bold text-slate-700 block">Bed Assignment</span>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs font-bold text-text block">Bed Assignment</span>
+                <span className="text-xs text-text-muted">
                   {assignedBed ? `${assignedBed.code} (${assignedBed.ward})` : 'No permanent inpatient bed assigned yet'}
                 </span>
               </div>
@@ -370,12 +415,12 @@ export const PatientDrawer: React.FC = () => {
 
           {/* Patient Journey Timeline */}
           <div>
-            <h3 className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5 mb-3">
+            <h3 className="text-xs font-bold text-text-muted uppercase tracking-wider flex items-center gap-1.5 mb-3">
               <Clock className="w-3.5 h-3.5 text-green-600" />
               <span>Care Pathway Journey Timeline</span>
             </h3>
 
-            <div className="relative pl-6 space-y-4 border-l-2 border-slate-200 ml-2">
+            <div className="relative pl-6 space-y-4 border-l-2 border-border ml-2">
               {selectedPatient.journey.map((event, idx) => (
                 <div key={event.id || idx} className="relative group">
                   <span className={`absolute -left-[31px] top-0.5 w-4 h-4 rounded-full border-2 bg-white flex items-center justify-center ${
@@ -388,16 +433,16 @@ export const PatientDrawer: React.FC = () => {
                     )}
                   </span>
                   
-                  <div className="bg-white p-3 rounded-lg border border-slate-200 shadow-xs">
+                  <div className="bg-surface-muted p-3 rounded-lg border border-border shadow-xs">
                     <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-bold text-slate-800">{event.stage}</span>
-                      <span className="text-slate-400 font-mono text-xs">{event.timestamp}</span>
+                      <span className="font-bold text-text">{event.stage}</span>
+                      <span className="text-text-muted font-mono text-xs">{event.timestamp}</span>
                     </div>
-                    <p className="text-xs text-slate-600 mb-1">{event.notes}</p>
-                    <div className="text-xs text-slate-400 flex items-center gap-2">
-                      <span>Location: <strong className="text-slate-600">{event.location}</strong></span>
-                      <span>â€¢</span>
-                      <span>Staff: <strong className="text-slate-600">{event.performer}</strong></span>
+                    <p className="text-xs text-text-muted mb-1">{event.notes}</p>
+                    <div className="text-xs text-text-muted flex items-center gap-2">
+                      <span>Location: <strong className="text-text-muted">{event.location}</strong></span>
+                      <span>•</span>
+                      <span>Staff: <strong className="text-text-muted">{event.performer}</strong></span>
                     </div>
                   </div>
                 </div>

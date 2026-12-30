@@ -264,11 +264,11 @@ export const TriagePage: React.FC = () => {
 
     try {
       if (savedRecord?.patientId) {
-        reviewTriage(savedRecord.patientId, mode, chosenPriority, savedReason);
+        const finalPriority = await reviewTriage(savedRecord.patientId, mode, chosenPriority, savedReason);
         setSavedRecord({
           patientId: savedRecord.patientId,
           decision: mode === 'confirm' ? 'Accepted' : 'Overridden',
-          priority: chosenPriority,
+          priority: finalPriority,
           department: effectiveDepartment,
           reason: savedReason,
           abstained: evalResult.abstained,
